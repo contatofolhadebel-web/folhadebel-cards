@@ -8,11 +8,11 @@ CORTES = [
     # P1 0,0-7,3  "Desde a última sexta-feira..."
     ("IMG_5929.MOV", 0.0, 3.6, "cam"), ("IMG_5931.MOV", 0.6, 3.7, "cam"),
     # P2 7,3-15,7 "valores abaixo do normal... duzentos reais"
-    ("temp.mov", 18.0, 8.4, "zoom"),
+    ("_tmp/insta-p2-200reais.mp4", 0, 8.4, "arte"),
     # P3 15,7-21,8 "cobranças nas redes da prefeita"
-    ("temp.mov", 1.0, 2.2, "tela"), ("temp.mov", 24.0, 3.9, "zoom"),
+    ("_tmp/insta-p3-perfil.mp4", 0, 2.2, "arte"), ("_tmp/insta-p3-cobranca.mp4", 0, 3.9, "arte"),
     # P4 21,8-31,4 "Mariana respondeu neste domingo... regularizado a partir de hoje"
-    ("temp.mov", 14.3, 4.0, "zoom"), ("temp.mov", 20.6, 5.6, "zoomr"),
+    ("_tmp/insta-p4-resposta1.mp4", 0, 4.6, "arte"), ("_tmp/insta-p4-resposta2.mp4", 0, 5.0, "arte"),
     # P5 31,4-37,25 "um grupo convocava uma manifestação... porta da prefeitura"
     ("IMG_5930.MOV", 2.6, 3.0, "cam"), ("IMG_5929.MOV", 3.6, 2.85, "cam"),
     # P6 37,25-44,6 "esvaziado... poucas pessoas"
@@ -23,6 +23,7 @@ CORTES = [
     ("IMG_5929.MOV", 0.0, 4.4, "cam"),
 ]
 VF = {
+    "arte": "null",  # já sai pronto do tools/insta_tv.py (celular + comentário saindo da tela)
     "cam": "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
     "tela": "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
     # comentários: recorta a metade de baixo da tela (painel de comentários) e amplia com zoom lento
@@ -33,7 +34,7 @@ partes = []
 for k, (arq, ss, dur, tipo) in enumerate(CORTES):
     out = T / f"c{k:02d}.mp4"
     amb = "volume=0.10" if tipo == "cam" else "volume=0"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(ss), "-t", str(dur), "-i", str(B / arq),
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(ss), "-t", str(dur), "-i", str(arq if tipo == "arte" else B / arq),
                     "-f", "lavfi", "-t", str(dur), "-i", "anullsrc=r=48000:cl=stereo",
                     "-filter_complex", f"[0:v]{VF[tipo]},fps=30,setsar=1,format=yuv420p[v];"
                     f"[0:a]aresample=48000,aformat=channel_layouts=stereo,{amb}[a0];[a0][1:a]amix=inputs=2:duration=longest[a]",

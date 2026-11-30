@@ -1,0 +1,26 @@
+[
+ {"out": "_tmp/arte-p2-200reais.mp4", "dur": 8.4, "fundo": "../brutos/2026-11-30-protesto-prefeitura/IMG_5929.MOV", "fundo_t": 0.3,
+  "selo": "COMENTÁRIO NO PERFIL DA PREFEITA", "credito": "Reprodução/Instagram",
+  "cartoes": [{"autor": "Comentário de servidora", "sub": "Instagram de Mariana Canella",
+    "texto": "(...) Temos colegas que trabalharam até os dias 15 e 16, foram exonerados e receberam pouco mais de R$ 200. (...) Trabalhamos por necessidade, não por caridade!",
+    "marca": "receberam pouco mais de R$ 200", "entra": 0.1, "marca_em": 2.6, "marca_dur": 1.2}]},
+ {"out": "_tmp/arte-p3-cobrancas.mp4", "dur": 6.1, "fundo": "../brutos/2026-11-30-protesto-prefeitura/IMG_5929.MOV", "fundo_t": 0.3,
+  "selo": "COBRANÇAS NAS REDES", "credito": "Reprodução/Instagram",
+  "cartoes": [
+   {"autor": "Comentário no perfil da prefeita", "sub": "Instagram de Mariana Canella",
+    "texto": "Gostaria de saber se haverá um posicionamento sobre o pagamento dos salários dos servidores (...)",
+    "marca": "pagamento dos salários", "entra": 0.1, "marca_em": 1.0, "marca_dur": 0.9},
+   {"autor": "Comentário no perfil da prefeita", "sub": "Instagram de Mariana Canella",
+    "texto": "Prefeita, o que está acontecendo? (...)",
+    "marca": "o que está acontecendo?", "entra": 2.6, "marca_em": 3.4, "marca_dur": 0.8}]},
+ {"out": "_tmp/arte-p4-resposta1.mp4", "dur": 4.6, "fundo": "../brutos/2026-11-30-protesto-prefeitura/IMG_5929.MOV", "fundo_t": 0.3,
+  "selo": "RESPOSTA DA PREFEITA", "credito": "Reprodução/Instagram",
+  "cartoes": [{"autor": "marianacanellarj", "verificado": true, "sub": "Mariana Canella · Prefeita de Belford Roxo",
+    "texto": "Oi, pode ficar tranquila, porque ninguém que trabalhou vai ficar sem receber. A partir de amanhã já começamos a regularizar os pagamentos (...)",
+    "marca": "A partir de amanhã já começamos a regularizar os pagamentos", "entra": 0.1, "marca_em": 1.6, "marca_dur": 1.4}]},
+ {"out": "_tmp/arte-p4-resposta2.mp4", "dur": 5.0, "fundo": "../brutos/2026-11-30-protesto-prefeitura/IMG_5929.MOV", "fundo_t": 0.3,
+  "selo": "RESPOSTA DA PREFEITA", "credito": "Reprodução/Instagram",
+  "cartoes": [{"autor": "marianacanellarj", "verificado": true, "sub": "Mariana Canella · Prefeita de Belford Roxo",
+    "texto": "Oi, fica tranquila, porque quem trabalhou vai receber. A regularização começa amanhã, e estou acompanhando de perto até tudo estar resolvido. (...)",
+    "marca": "A regularização começa amanhã", "entra": 0.1, "marca_em": 1.4, "marca_dur": 1.0}]}
+]
