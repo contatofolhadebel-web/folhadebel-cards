@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__MLABS__list_profiles",
+      "mcp__MLABS__get_profile",
+      "mcp__MLABS__list_channels",
+      "mcp__MLABS__get_channel",
+      "mcp__MLABS__get_post_limits",
+      "mcp__MLABS__get_best_posting_times",
+      "mcp__MLABS__search_locations",
+      "mcp__MLABS__get_default_location",
+      "mcp__MLABS__list_scheduled_posts",
+      "mcp__MLABS__list_posts_by_date",
+      "mcp__MLABS__get_post",
+      "mcp__MLABS__get_post_info",
+      "mcp__MLABS__prepare_media_upload",
+      "mcp__MLABS__upload_media",
+      "mcp__MLABS__get_media_upload",
+      "mcp__MLABS__attach_media",
+      "mcp__MLABS__create_post",
+      "mcp__MLABS__update_post"
+    ]
+  }
+}
