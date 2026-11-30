@@ -1,1 +1,5 @@
 tools/out/
+trabalho/scripts/
+trabalho/**/*.mp4
+trabalho/**/embed.html
+trabalho/**/url.txt
