@@ -5,22 +5,22 @@ B = pathlib.Path("../brutos/2026-11-30-protesto-prefeitura")
 T = pathlib.Path("_tmp"); T.mkdir(exist_ok=True)
 # (arquivo, início no bruto, duração, tipo) | tipo: cam = vídeo do ato; tela = print cheio; zoom = comentários ampliados
 CORTES = [
-    # P1 0,0-7,3  "Desde a última sexta-feira..."
-    ("IMG_5929.MOV", 0.0, 3.6, "cam"), ("IMG_5931.MOV", 0.6, 3.7, "cam"),
-    # P2 7,3-15,7 "valores abaixo do normal... duzentos reais"
-    ("_tmp/insta-p2-200reais.mp4", 0, 8.4, "arte"),
-    # P3 15,7-21,8 "cobranças nas redes da prefeita"
-    ("_tmp/insta-p3-perfil.mp4", 0, 2.2, "arte"), ("_tmp/insta-p3-cobranca.mp4", 0, 3.9, "arte"),
-    # P4 21,8-31,4 "Mariana respondeu neste domingo... regularizado a partir de hoje"
-    ("_tmp/insta-p4-resposta1.mp4", 0, 4.6, "arte"), ("_tmp/insta-p4-resposta2.mp4", 0, 5.0, "arte"),
-    # P5 31,4-37,25 "um grupo convocava uma manifestação... porta da prefeitura"
-    ("IMG_5930.MOV", 2.6, 3.0, "cam"), ("IMG_5929.MOV", 3.6, 2.85, "cam"),
-    # P6 37,25-44,6 "esvaziado... poucas pessoas"
-    ("IMG_5934.MOV", 0.0, 4.0, "cam"), ("IMG_5933.MOV", 41.8, 3.35, "cam"),
-    # P7 44,6-59,6 "Quem esteve no local atribuiu..."
-    ("IMG_5932.MOV", 10.0, 5.0, "cam"), ("IMG_5934.MOV", 5.5, 4.4, "cam"), ("IMG_5933.MOV", 8.0, 5.6, "cam"),
-    # P8 59,6-63,8 "A Folha de Bel seguirá acompanhando..."
-    ("IMG_5929.MOV", 0.0, 4.4, "cam"),
+    # P1 0,0-9,6  "Na manhã desta segunda-feira... correção dos salários de novembro"
+    ("IMG_5929.MOV", 0.0, 3.6, "cam"), ("IMG_5931.MOV", 0.3, 3.7, "cam"), ("IMG_5932.MOV", 45.0, 2.3, "cam"),
+    # P2 9,6-15,1 "No entanto... teve baixa adesão"
+    ("IMG_5934.MOV", 0.0, 4.0, "cam"), ("IMG_5933.MOV", 41.8, 1.5, "cam"),
+    # P3a 15,1-19,9 "O motivo do esvaziamento ainda é incerto, e há duas hipóteses"
+    ("IMG_5934.MOV", 4.0, 4.8, "cam"),
+    # P3b 19,9-27,05 "Um servidor exonerado avaliou..."
+    # sem pessoas identificáveis: a fonte é anônima e não pode ser confundida com quem discursou
+    ("IMG_5930.MOV", 0.0, 3.6, "cam"), ("IMG_5929.MOV", 3.5, 3.55, "cam"),
+    # P3c 27,05-37,5 "Já apoiadores da manifestação atribuíram..."
+    ("IMG_5932.MOV", 15.0, 4.0, "cam"), ("IMG_5933.MOV", 8.0, 3.5, "cam"), ("IMG_5930.MOV", 6.0, 2.95, "cam"),
+    # P4 37,5-47,7 "Nas redes sociais, a prefeita Mariana Canella..."
+    ("_tmp/insta-p3-perfil.mp4", 0, 2.2, "arte"), ("_tmp/insta-p4-resposta1.mp4", 0, 4.6, "arte"),
+    ("_tmp/insta-p4-resposta2.mp4", 0, 3.4, "arte"),
+    # P5 47,7-52,1 "A Folha de Bel seguirá acompanhando..."
+    ("IMG_5929.MOV", 0.0, 4.6, "cam"),
 ]
 VF = {
     "arte": "null",  # já sai pronto do tools/insta_tv.py (celular + comentário saindo da tela)
@@ -43,7 +43,7 @@ for k, (arq, ss, dur, tipo) in enumerate(CORTES):
     partes.append(out)
 lista = T / "lista.txt"; lista.write_text("".join(f"file '{p.name}'\n" for p in partes))
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy", str(T / "imagens.mp4")], check=True)
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(T / "imagens.mp4"), "-i", "narracao-kore.m4a",
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(T / "imagens.mp4"), "-i", "narracao-v3-kore.m4a",
                 "-filter_complex", "[1:a]aresample=48000,aformat=channel_layouts=stereo,apad[n];[0:a][n]amix=inputs=2:duration=first:normalize=0[a]",
                 "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                 "protesto-prefeitura-base.mp4"], check=True)
