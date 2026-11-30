@@ -1,0 +1,62 @@
+[
+  {
+    "n": 1,
+    "arquivo": "fotos/busca/arcos-da-lapa/01.jpg",
+    "data": "2026-11-29",
+    "veiculo": "dm.com.br",
+    "titulo": "Violência e tráfico avançam na Lapa, no Rio de Janeiro",
+    "materia": "https://www.dm.com.br/brasil/violencia-e-trafico-avancam-na-lapa-no-rio-de-janeiro/",
+    "foto_url": "https://www.dm.com.br/wp-content/uploads/2026/11/AFP__20261101__D62W4ZT__v1__MidRes__BrazilFeatureTransport-620x620-1.jpg",
+    "tamanho": "620x620"
+  },
+  {
+    "n": 2,
+    "arquivo": "fotos/busca/arcos-da-lapa/02.jpg",
+    "data": "2026-11-29",
+    "veiculo": "www1.folha.uol.com.br",
+    "titulo": "Casos de violência no entorno da Lapa, no Rio, expõem clima de insegurança e presença de facção",
+    "materia": "https://www1.folha.uol.com.br/cotidiano/2026/11/casos-de-violencia-no-entorno-da-lapa-no-rio-expoem-clima-de-inseguranca-e-presenca-de-faccao.shtml",
+    "foto_url": "https://f.i.uol.com.br/fotografia/2026/11/26/17957003956b0836abd2c9e_1795700395_3x2_rt.jpg",
+    "tamanho": "2400x1600"
+  },
+  {
+    "n": 3,
+    "arquivo": "fotos/busca/arcos-da-lapa/03.jpg",
+    "data": "2026-11-29",
+    "veiculo": "tribunalivrebrasil.com.br",
+    "titulo": "Violência na Lapa: agressão e morte expõem insegurança no Rio",
+    "materia": "https://tribunalivrebrasil.com.br/violencia-na-lapa-agressao-e-morte-expoem-inseguranca-no-rio/",
+    "foto_url": "https://tribunalivrebrasil.com.br/wp-content/uploads/2026/11/violencia-na-lapa-agressao-e-morte-no-centro-do-rio-discover.webp",
+    "tamanho": "1200x675"
+  },
+  {
+    "n": 4,
+    "arquivo": "fotos/busca/arcos-da-lapa/04.jpg",
+    "data": "2026-11-23",
+    "veiculo": "record.r7.com",
+    "titulo": "Polícia procura os homens que balearam o turista norte-americano na Lapa, no Rio",
+    "materia": "https://record.r7.com/balanco-geral-rj/video/policia-procura-os-homens-que-balearam-o-turista-norte-americano-na-lapa-no-rio-23112026/",
+    "foto_url": "https://newr7-r7-prod.web.arc-cdn.net/resizer/v2/https%3A%2F%2Fd22yf0mxeu0gma.cloudfront.net%2F11-23-2026%2Ft_5e292f677dc44461985934ae65c167be_name_Captura_de_tela_2026_11_23_150536.png?smart=true&auth=73ca8acc85e80c817530c1d7984582539b898702630122136db7f38a50d227b2&width=1200&height=630",
+    "tamanho": "1200x630"
+  },
+  {
+    "n": 5,
+    "arquivo": "fotos/busca/arcos-da-lapa/05.jpg",
+    "data": "2026-09-16",
+    "veiculo": "agendadopoder.com.br",
+    "titulo": "Arcos da Lapa estreia iluminação permanente na abertura da Semana de Arte do Rio",
+    "materia": "https://agendadopoder.com.br/arcos-da-lapa-ganham-iluminacao-permanente-na-abertura-da-semana-de-arte-do-rio/",
+    "foto_url": "https://agendadopoder.com.br/wp-content/uploads/2026/09/arcosluz_resized.png",
+    "tamanho": "1280x960"
+  },
+  {
+    "n": 6,
+    "arquivo": "fotos/busca/arcos-da-lapa/06.jpg",
+    "data": "2026-08-25",
+    "veiculo": "vejario.abril.com.br",
+    "titulo": "CV nos Arcos da Lapa: a novela de limpeza e vandalismo (vídeo) | Lu Lacerda",
+    "materia": "https://vejario.abril.com.br/coluna/lu-lacerda/cv-nos-arcos-da-lapa-a-novela-de-limpeza-e-vandalismo-video/",
+    "foto_url": "https://vejario.abril.com.br/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-12.04.17.jpeg?quality=70&strip=info&resize=1200,630&crop=1",
+    "tamanho": "1200x630"
+  }
+]
