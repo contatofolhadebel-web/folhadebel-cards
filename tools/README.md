@@ -11,3 +11,11 @@ python3 tools/card_noticia.py --foto foto1.jpg foto2.jpg --tag "POLÍCIA | CIDAD
 - `--pb` tons de cinza (luto, tragédia, polícia). `--urgente` selo URGENTE no lugar da tag.
 
 Fontes: Saira (SIL OFL 1.1, ver `tools/OFL.txt`).
+
+## Busca de fotos recentes (Google via Gemini)
+```
+python3 tools/buscar_fotos.py "Eduardo Paes" "Douglas Ruas" --out fotos/busca
+```
+Para cada pessoa: `01.jpg`, `02.jpg`..., `painel.jpg` numerado (veículo e data) e `fontes.json`
+(link da matéria, para crédito). `--n` fotos por pessoa (padrão 8), `--dias` idade máxima
+da matéria (padrão 180). Precisa da chave do Gemini como segredo de rede do ambiente.
