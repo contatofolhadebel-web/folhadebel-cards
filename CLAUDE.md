@@ -1,5 +1,8 @@
 # Folha de Bel: regras do projeto
 
+## Idioma
+Responder sempre em português, em todas as mensagens ao usuário.
+
 ## Foto de pessoa: o usuário envia ou o Claude busca
 Sempre que um post (card estático, card duplo ou referência para arte gerada com Gemini)
 precisar de foto de pessoa e o usuário ainda não tiver mandado a imagem, perguntar antes
