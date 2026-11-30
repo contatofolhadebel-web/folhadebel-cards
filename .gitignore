@@ -1,3 +1,4 @@
 tools/out/
 __pycache__/
 videos/brutos/
+videos/*/_tmp/
