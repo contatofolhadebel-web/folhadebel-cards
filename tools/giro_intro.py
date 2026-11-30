@@ -6,11 +6,12 @@ Roteiro:
   0,7-3,7 s  roleta 3D de fotos do Rio e de Belford Roxo, acelerando (whoosh a cada foto),
              faixa "RIO • BAIXADA • BELFORD ROXO • BRASIL" correndo embaixo
   3,7-4,2 s  clarão azul (som crescente + batida)
-  4,2-7,6 s  tela final: selo GIRO DE NOTÍCIAS em faixa azul, data, "Veja agora as principais
-             notícias", quantidade de notícias, assinatura (locução)
+  4,2 s-fim  tela final: selo GIRO DE NOTÍCIAS em faixa azul, data, "Fique por dentro do que
+             importa hoje", assinatura (locução: "Começou o giro de notícias! Fique por dentro do
+             que importa hoje."). A duração total se ajusta ao tamanho da locução (mínimo 7,6 s).
 
 Uso:
-  python3 giro_intro.py --qtd 3 --data "SEGUNDA, 30/11" --voz stories/intro-giro/vozes/voz-orus.wav \
+  python3 giro_intro.py --data "SEGUNDA, 30/11" --voz stories/intro-giro/vozes/voz-kore.wav \
       --out stories/2026-11-30-giro-0-abertura.mp4
 As fotos da roleta ficam em FOTOS (abaixo); troque à vontade (caminho, foco_x, foco_y).
 """
@@ -53,7 +54,7 @@ def angulo(u):
     return 640 * u ** 2.3
 
 
-def html_intro(paineis, qtd, data):
+def html_intro(paineis, data):
     fonts = "".join(
         f"@font-face{{font-family:Saira;src:url('{(BASE/'fonts'/f'Saira-{n}.ttf').as_uri()}');font-weight:{w}}}"
         for n, w in [("Regular", 400), ("Medium", 500), ("Bold", 700), ("ExtraBold", 800), ("Black", 900)])
@@ -61,7 +62,6 @@ def html_intro(paineis, qtd, data):
     marca = (BASE / "assets" / "marca-dagua.png").as_uri()
     imgs = "".join(f'<div class="p" id="p{i}"><img src="{p.as_uri()}"><i></i></div>' for i, p in enumerate(paineis))
     faixa = " • ".join(["RIO", "BAIXADA", "BELFORD ROXO", "BRASIL"] * 4)
-    pontos = "".join("<b></b>" for _ in range(qtd))
     ig = ('<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>'
           '<circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" fill="#fff" stroke="none"/></svg>')
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{fonts}
@@ -96,9 +96,6 @@ body{{width:{W}px;height:{H}px;overflow:hidden;font-family:Saira,sans-serif;colo
 #l1 span{{font-size:250px;letter-spacing:-.01em}}
 #l2 span{{font-size:118px}}
 #veja{{margin-top:56px;font-weight:600;font-size:54px;line-height:1.2}}
-#qtd{{margin-top:36px;display:flex;align-items:center;gap:22px;font-weight:700;font-size:34px;letter-spacing:.1em}}
-#qtd .d{{display:flex;gap:12px}}
-#qtd b{{width:16px;height:16px;border-radius:50%;background:#fff}}
 #ass{{position:absolute;left:0;right:0;bottom:250px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:31px;font-style:italic}}
 #ass b{{font-weight:700}} #ass svg{{width:38px;height:38px}}
 </style></head><body>
@@ -113,8 +110,7 @@ body{{width:{W}px;height:{H}px;overflow:hidden;font-family:Saira,sans-serif;colo
     <div class="tag" id="tag">{html.escape(data)}</div>
     <div class="l" id="l1"><span>GIRO</span></div>
     <div class="l" id="l2"><span>DE NOTÍCIAS</span></div>
-    <div id="veja">Veja agora as principais notícias</div>
-    <div id="qtd"><span class="d">{pontos}</span><span>{qtd} NOTÍCIAS</span></div>
+    <div id="veja">Fique por dentro do<br>que importa hoje</div>
   </div>
   <div id="ass">{ig}<span>Siga <b>@folhadebel</b> no Instagram</span></div>
 </div>
@@ -162,8 +158,6 @@ function setT(t){{
   $('l1').firstChild.style.transform=`translateX(${{-110*(1-eo(tf/0.35))}}%)`;
   $('l2').firstChild.style.transform=`translateX(${{-110*(1-eo((tf-0.12)/0.35))}}%)`;
   const veja=$('veja'); veja.style.opacity=cl((tf-0.6)/0.3); veja.style.transform=`translateY(${{30*(1-eo((tf-0.6)/0.4))}}px)`;
-  $('qtd').style.opacity=cl((tf-0.9)/0.3);
-  [...document.querySelectorAll('#qtd b')].forEach((b,k)=>{{b.style.transform=`scale(${{eback((tf-1.0-k*0.12)/0.3)}})`}});
   $('ass').style.opacity=cl((tf-1.1)/0.3);
   $('flogo').style.opacity=cl((tf-0.2)/0.3);
 }}
@@ -259,7 +253,10 @@ def salvar_wav(sig, destino):
         w.writeframes((np.clip(sig, -1, 1) * 32767).astype(np.int16).tobytes())
 
 
-def render(qtd, data, voz, out):
+def render(data, voz, out):
+    global DUR
+    if voz:
+        DUR = max(7.6, round(T_FINAL - 0.05 + len(ler_voz(voz)) / SR + 0.8, 2))
     from playwright.sync_api import sync_playwright
     tmp = BASE / "out" / "giro_intro"
     if tmp.exists(): shutil.rmtree(tmp)
@@ -267,7 +264,7 @@ def render(qtd, data, voz, out):
     paineis = []
     for i, (arq, fx, fy) in enumerate(FOTOS):
         d = tmp / f"p{i}.jpg"; painel(arq, fx, fy, d); paineis.append(d)
-    pag = tmp / "intro.html"; pag.write_text(html_intro(paineis, qtd, data), encoding="utf-8")
+    pag = tmp / "intro.html"; pag.write_text(html_intro(paineis, data), encoding="utf-8")
     exe = pathlib.Path("/opt/pw-browsers/chromium")
     with sync_playwright() as p:
         b = p.chromium.launch(**({"executable_path": str(exe)} if exe.exists() else {}))
@@ -289,9 +286,8 @@ def render(qtd, data, voz, out):
 if __name__ == "__main__":
     hoje = datetime.date.today()
     ap = argparse.ArgumentParser(description="Abertura animada do GIRO DE NOTÍCIAS")
-    ap.add_argument("--qtd", type=int, default=3, help="quantas notícias tem o giro")
     ap.add_argument("--data", default=f"{DIAS[hoje.weekday()]}, {hoje:%d/%m}")
     ap.add_argument("--voz", default=None, help="WAV da locução (sem voz se omitido)")
     ap.add_argument("--out", default="giro-abertura.mp4")
     a = ap.parse_args()
-    print(render(a.qtd, a.data, a.voz, a.out))
+    print(render(a.data, a.voz, a.out))
