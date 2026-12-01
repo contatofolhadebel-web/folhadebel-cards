@@ -122,6 +122,12 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
   - Stories (1080x1920): `stories/melhores-do-ano/duelos/p1-ia.jpg` .. `p5-ia.jpg` (e `-ia-guias`)
   - Cards de feed (1080x1350): `cards/melhores-do-ano/p1-ia.jpg` .. `p5-ia.jpg`
   - Versões antigas (fotos da Câmara / fotos reais do Instagram) ficaram ao lado, sem `-ia`.
+  - Feed: os 5 cards `-ia` agendados no mLabs para 1/12 às 21h (Instagram + Facebook), um post por
+    duelo, legenda com o @ dos dois vereadores (quando conhecido), "Imagens ilustrativas criadas com
+    inteligência artificial" e rótulo de IA ligado no Instagram. Modelo de legenda: abre com
+    "A ou B: quem é o vereador mais atuante de 2026?", explica enquete de 24h, cabeça de chave,
+    horário do resultado e fecha com "Vote agora nos stories da @folhadebel" + #BelfordRoxo
+    #MelhoresDoAno #VereadorDoAno #Baixada.
 
 ## Materiais
 - Fotos oficiais dos 25 (Câmara/SAPL): `fotos/melhores-do-ano/todos/` (lista em `lista.json`)
