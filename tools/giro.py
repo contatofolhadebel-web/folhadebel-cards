@@ -63,8 +63,8 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#221a14;font-family:Sa
 .conteudo{{position:absolute;left:64px;right:64px;bottom:360px}}
 .tag{{display:flex;align-items:center;gap:22px;font-weight:700;font-size:28px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:44px}}
 .tag::after{{content:"";width:72px;height:3px;background:#fff;flex:none}}
-.titulo{{font-weight:800;font-size:80px;line-height:1.16;text-transform:uppercase;letter-spacing:-.005em}}
-.titulo span{{background:{AZUL_FAIXA};padding:.02em .15em .07em;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
+.titulo{{font-weight:800;font-size:80px;line-height:1.26;text-transform:uppercase;letter-spacing:-.005em}}
+.titulo span{{background:{AZUL_FAIXA};padding:.02em .15em .03em;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
 .resumo{{margin-top:38px;font-weight:500;font-size:36px;line-height:1.3;color:rgba(255,255,255,.94)}}
 .assinatura{{position:absolute;left:0;right:0;bottom:250px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:31px;font-style:italic}}
 .assinatura b{{font-weight:700}}
