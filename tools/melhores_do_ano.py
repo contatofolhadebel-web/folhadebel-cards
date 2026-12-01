@@ -132,30 +132,60 @@ def titulo(txt):
 TOTAL = 3
 
 
-def faixas(fotos, topo=250, alt=330):
-    """Os 7 retratos visíveis: 4 numa faixa e 3 na de baixo, largura total, com fundo escuro."""
-    fundo = Image.new("RGB", (W, H), "#0a0a0a")
-    for k, linha in enumerate((CLASSIFICADOS[:4], CLASSIFICADOS[4:])):
-        lw = W // len(linha)
-        for i, (_, f) in enumerate(linha):
-            fundo.paste(retrato(fotos / f, lw, alt), (i * lw, topo + k * alt))
-    return tratar(fundo, escuro=0.06)
+CAMARA = BASE.parent / "fotos" / "2026-11-10-camara-belford-roxo.jpg"
+
+
+def fundo_camara(topo=-250):
+    """Fachada da Câmara Municipal no alto, tratada em tom azul escuro, sumindo no preto."""
+    ph = ImageOps.exif_transpose(Image.open(CAMARA)).convert("RGB")
+    ph = ph.resize((W, round(ph.height * W / ph.width)), Image.LANCZOS)
+    ph = ImageEnhance.Color(ph).enhance(0.75).filter(ImageFilter.GaussianBlur(1.6))
+    fundo = Image.new("RGB", (W, H), "#0a0a0a"); fundo.paste(ph, (0, topo))
+    a = np.asarray(fundo).astype(np.float32)
+    tinta = np.array([12, 32, 78], np.float32)  # azul-marinho
+    a = a * 0.52 + tinta * 0.30
+    return tratar(Image.fromarray(a.clip(0, 255).astype(np.uint8)), escuro=0.0, grao=12)
+
+
+# foto de grupo: 3 atrás (mais altos e menores) e 4 na frente
+GRUPO_FRENTE = [0, 2, 4, 6]   # Telminho, Ribeiro, Dudinho, Igo
+GRUPO_ATRAS = [1, 3, 5]       # Sidney, Regina, André
+
+
+def grupo(fotos):
+    rec = fotos / "recorte"
+    def img(i, cx, base, alt, z):
+        _, f = CLASSIFICADOS[i]
+        return (f'<img class="p{" tras" if z == 1 else ""}" style="left:{cx}px;top:{base - alt}px;height:{alt}px;z-index:{z}" '
+                f'src="{b64(rec / f.replace(".jpg", ".png"))}">')
+    atras = "".join(img(i, 270 * (k + 1), 800, 470, 1) for k, i in enumerate(GRUPO_ATRAS))
+    frente = "".join(img(i, 135 + 270 * k, 1070, 500, 2) for k, i in enumerate(GRUPO_FRENTE))
+    return f'<div class="grupo"><div class="luz"></div>{atras}{frente}<div class="chao"></div></div>'
 
 
 def story_abertura(fotos):
     corpo = f"""
-<div class="bloco" style="top:950px">
+{grupo(fotos)}
+<div class="bloco" style="top:1000px">
   <div class="chapeu">Política | Vereador do Ano</div>
   {titulo("7 vereadores avançam direto para as oitavas do Vereador do Ano")}
-  <p class="fina">Os 25 vereadores de Belford Roxo estão na disputa. Na primeira etapa, o público escolheu
-  os 7 mais votados no nosso post do feed.</p>
+  <p class="fina">Os 25 vereadores de Belford Roxo estão na disputa. Os 7 mais votados pelo público,
+  no nosso post do feed, já garantiram vaga.</p>
 </div>"""
     extra = """
-.sombra-topo{height:300px;background:linear-gradient(#0a0a0a 75%,rgba(10,10,10,0))}
-.sombra-base{height:1080px;background:linear-gradient(rgba(10,10,10,0) 0%,rgba(10,10,10,.85) 14%,#0a0a0a 24%)}
-.fina{font-size:33px}
+.sombra-topo{height:330px;background:linear-gradient(rgba(10,10,10,.7),rgba(10,10,10,0))}
+.sombra-base{height:1000px;background:linear-gradient(rgba(10,10,10,0) 0%,rgba(10,10,10,.9) 12%,#0a0a0a 22%)}
+.grupo{position:absolute;inset:0;z-index:1}
+.luz{position:absolute;left:60px;right:60px;top:300px;height:700px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(25,103,247,.55),rgba(25,103,247,0));filter:blur(10px)}
+.p{position:absolute;transform:translateX(-50%);filter:drop-shadow(0 14px 26px rgba(0,0,0,.55))}
+.tras{-webkit-mask-image:linear-gradient(#000 62%,transparent 92%);mask-image:linear-gradient(#000 62%,transparent 92%)}
+.chao{position:absolute;left:0;right:0;top:880px;height:220px;z-index:3;
+  background:linear-gradient(rgba(10,10,10,0),rgba(10,10,10,.85) 70%,#0a0a0a)}
+.titulo{font-size:76px}
+.fina{font-size:31px;margin-top:24px}
 """
-    return pagina(faixas(fotos), 1, TOTAL, corpo, extra, marca=False)
+    return pagina(fundo_camara(), 1, TOTAL, corpo, extra, marca=False)
 
 
 def story_classificados(fotos):
