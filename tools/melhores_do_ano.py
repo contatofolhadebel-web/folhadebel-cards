@@ -132,15 +132,30 @@ def titulo(txt):
 TOTAL = 3
 
 
+def faixas(fotos, topo=250, alt=330):
+    """Os 7 retratos visíveis: 4 numa faixa e 3 na de baixo, largura total, com fundo escuro."""
+    fundo = Image.new("RGB", (W, H), "#0a0a0a")
+    for k, linha in enumerate((CLASSIFICADOS[:4], CLASSIFICADOS[4:])):
+        lw = W // len(linha)
+        for i, (_, f) in enumerate(linha):
+            fundo.paste(retrato(fotos / f, lw, alt), (i * lw, topo + k * alt))
+    return tratar(fundo, escuro=0.06)
+
+
 def story_abertura(fotos):
     corpo = f"""
-<div class="bloco" style="top:860px">
+<div class="bloco" style="top:950px">
   <div class="chapeu">Política | Vereador do Ano</div>
   {titulo("7 vereadores avançam direto para as oitavas do Vereador do Ano")}
   <p class="fina">Os 25 vereadores de Belford Roxo estão na disputa. Na primeira etapa, o público escolheu
   os 7 mais votados no nosso post do feed.</p>
 </div>"""
-    return pagina(mosaico(fotos, escuro=0.10), 1, TOTAL, corpo)
+    extra = """
+.sombra-topo{height:300px;background:linear-gradient(#0a0a0a 75%,rgba(10,10,10,0))}
+.sombra-base{height:1080px;background:linear-gradient(rgba(10,10,10,0) 0%,rgba(10,10,10,.85) 14%,#0a0a0a 24%)}
+.fina{font-size:33px}
+"""
+    return pagina(faixas(fotos), 1, TOTAL, corpo, extra, marca=False)
 
 
 def story_classificados(fotos):
