@@ -79,6 +79,7 @@ Os dois vencedores restantes se enfrentam entre si.
 ## Pendências (decidir)
 - Confirmar o cruzamento das oitavas proposto acima.
 - Regra de empate na enquete (ex.: vence quem estava à frente às 20h59, ou desempate por votos no feed).
+  **Decidir antes do resultado de 2/12 às 21h.**
 
 ## Nomes (grafia oficial)
 Usar: **Dudino Meneses** (não "Dudinho"), **Sidney Canella** (dois L), **Igo Menezes** (sem R), **Telminho**.
@@ -117,6 +118,10 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 - Capa do reels: `videos/melhores-do-ano/capa-reels.jpg`
 - Story "Começa hoje às 21h" com os 25 vereadores e espaço para contagem e enquete:
   `stories/melhores-do-ano/05-comeca-hoje-25-vereadores.jpg` (e versão `-guias`)
+- **1/12 · duelos P1 a P5 (versão aprovada: retratos por IA, final `-ia`):**
+  - Stories (1080x1920): `stories/melhores-do-ano/duelos/p1-ia.jpg` .. `p5-ia.jpg` (e `-ia-guias`)
+  - Cards de feed (1080x1350): `cards/melhores-do-ano/p1-ia.jpg` .. `p5-ia.jpg`
+  - Versões antigas (fotos da Câmara / fotos reais do Instagram) ficaram ao lado, sem `-ia`.
 
 ## Materiais
 - Fotos oficiais dos 25 (Câmara/SAPL): `fotos/melhores-do-ano/todos/` (lista em `lista.json`)
@@ -126,3 +131,50 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 - Créditos: imagens aéreas ABM Drone (Praça de Heliópolis) e Altair Coutinho (vista da cidade);
   fotos dos vereadores: Câmara Municipal de Belford Roxo.
 - Visual: modelo de stories da Folha (selo azul da série, tarja azul no título, "Siga @folhadebel").
+
+## Padrão visual aprovado (1/12)
+- **Retrato padronizado por IA** de cada vereador: terno branco, camisa branca sem gravata, fundo de
+  palco de premiação azul-marinho e dourado (holofotes, bokeh), 4:5. Prompt em
+  `fotos/melhores-do-ano/ia/prompt.txt`. Modelo: `gemini-3-pro-image` (API do Gemini do ambiente).
+- Gerar sempre conferindo o rosto com a foto oficial (`fotos/melhores-do-ano/todos/`). Se não parecer,
+  refazer com `--oficial` (foto recente + oficial) ou `--so-oficial` (só a oficial) e `--versoes 2`.
+  Foi o que resolveu Amigo Binho (`--oficial`, v2) e Marcio Franco (`--so-oficial`, v2).
+- **Card de feed:** modelo estático da Folha (`tools/card_feed.py`, cópia da skill), fotos lado a lado
+  enquadradas pelo rosto (mesmo tamanho e altura), degradê forte, selo "Melhores do Ano", título
+  "Quem é o vereador mais atuante de 2026?", linha "A X B" (X amarelo), "Vote agora nos stories" e
+  "Siga @folhadebel no Instagram".
+- **Story do duelo:** "Preliminar · Duelo N de 9", "Melhores do Ano", os dois retratos com X amarelo,
+  "Quem avança? Vote!", espaço para a enquete e rodapé "O vencedor enfrenta o cabeça de chave
+  **Fulano** nas oitavas" (P8/P9: "o vencedor do P9/P8").
+- Sugestão pendente de resposta: avisar "montagem ilustrativa" na legenda (retratos feitos por IA).
+
+## Como fazer os próximos dias (passo a passo)
+1. **Pedir ao usuário os resultados do dia anterior** (vencedores) e preencher a tabela do chaveamento.
+2. **Fotos:** o usuário sobe as fotos dos vereadores do dia numa pasta do Google Drive e manda o link.
+   Baixar com `curl -sL "https://drive.usercontent.google.com/download?id=<ID>&export=download"`
+   (listar os IDs com o conector do Google Drive: `'<pasta>' in ancestors`). Os nomes vêm aleatórios:
+   identificar cada um comparando com a foto oficial (cuidado com fotos de duas pessoas).
+   Salvar em `fotos/melhores-do-ano/instagram/original/<slug>.jpg` (slug = nome do arquivo em `todos/`).
+   A busca no Google (`tools/buscar_fotos.py`) quase não acha foto desses vereadores; Instagram e
+   Facebook não abrem daqui (login).
+3. **Rosto na foto original:** detectar com OpenCV Haar (`haarcascade_frontalface_default`), conferir a
+   olho e gravar `[x, y, w, h]` em `fotos/melhores-do-ano/instagram/rostos.json`.
+4. **Retratos IA:** `python3 tools/retrato_ia.py <slug> <slug> ...` → `fotos/melhores-do-ano/ia/<slug>.png`.
+   Conferir os rostos (montar painel antes/depois). Depois detectar o rosto nos PNGs e gravar em
+   `fotos/melhores-do-ano/ia/rostos.json`.
+5. **Stories:** `python3 tools/melhores_do_ano_duelos.py --dia 2/12 --ia --guias`
+6. **Cards de feed:** `python3 tools/melhores_do_ano_feed.py --dia 2/12 --ia`
+7. Commit e push. Às 21h o usuário posta os stories e coloca a figurinha de enquete pelo app.
+- Para as oitavas em diante, acrescentar os confrontos O1..O8 em `DUELOS` no
+  `tools/melhores_do_ano_duelos.py` (hoje só tem P1..P9) e ajustar o texto do rodapé.
+- Dependências que a sessão nova pode não ter: `pip install playwright "opencv-python-headless<5"`
+  (não rodar `playwright install`; o Chromium já está em `/opt/pw-browsers`).
+
+## Status em 1/12 (fim do dia)
+- Sorteio P1–P9 feito e publicado na tabela acima.
+- Prontos para 1/12: stories e cards P1–P5 (versão `-ia`). Retratos IA prontos dos 10 de 1/12.
+- **Falta para 2/12 (P6–P9):** fotos de Matheus Igual a Você, Nuna, Teixeira do Carvão, Vitor do Gelo,
+  Filippe Jesus, Markinho Gandra, Juninho do Pica-Pau e Henrique Farofa.
+- Dúvida: a foto de camisa rosa enviada como "Amigo Binho" pode ser de outra pessoa (na oficial ele
+  tem barba grisalha). O retrato IA dele segue a foto oficial.
+- Trabalho na branch `claude/jolly-hawking-66kr2l` (espelhada em `claude/bold-tesla-rgj68h`).
