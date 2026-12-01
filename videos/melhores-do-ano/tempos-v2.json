@@ -1,0 +1,35 @@
+{
+  "transcricao": "Hoje é o grande dia! Começa o Melhores do Ano da Folha de Bel. Um prêmio decidido por você, por votação popular, para escolher o vereador mais atuante de Belford Roxo em 2026. São 25 vereadores na disputa, e só um vai sair com o título de Vereador do Ano. Na primeira etapa, vocês votaram no nosso post e sete vereadores já garantiram vaga direto nas oitavas: Telminho, Sidney Canella, Ribeiro, Regina do Valtinho, Dudino Meneses, André Feijão e Igo Menezes. E agora começa o mata-mata. Todo dia, às 9 da noite, tem duelo nos nossos stories, com enquete aberta por 24 horas. Hoje e amanhã é a fase preliminar: os 18 que sobraram se enfrentam em nove duelos. Depois vêm dois dias de oitavas, dois de quartas, dois de semifinal e, no dia 9 de dezembro, a grande final. Quem vai ser o Vereador do Ano de Belford Roxo? A decisão tá nas suas mãos. Siga a Folha de Bel e não perca nenhum duelo!",
+  "tempos": {
+    "Hoje é o grande dia": 0.67,
+    "Começa o Melhores do Ano": 1.88,
+    "Um prêmio decidido por você": 4.14,
+    "para escolher o vereador mais atuante": 7.39,
+    "São 25 vereadores": 12.78,
+    "E só um vai sair": 15.58,
+    "Na primeira etapa": 18.98,
+    "Telminho": 25.04,
+    "Sidney Canella": 25.86,
+    "Ribeiro": 27.18,
+    "Regina do Valtinho": 28.05,
+    "Dudino Meneses": 29.35,
+    "André Feijão": 30.82,
+    "Igo Menezes": 31.95,
+    "E agora começa o mata-mata": 33.48,
+    "Todo dia, às nove da noite": 35.48,
+    "com enquete aberta por 24 horas": 38.74,
+    "Hoje e amanhã é a fase preliminar": 41.48,
+    "os 18 que sobraram": 43.72,
+    "Depois vêm dois dias de oitavas": 46.91,
+    "dois de quartas": 49.2,
+    "dois de semifinal": 50.4,
+    "no dia 9 de dezembro, a grande final": 52.37,
+    "Quem vai ser o Vereador do Ano": 55.23,
+    "A decisão está nas suas mãos": 58.2,
+    "Siga a Folha de Bel": 60.18
+  },
+  "problemas": [
+    "O locutor fala o ano '2026' em vez do ano corrente",
+    "Em 'A decisão está nas suas mãos', o locutor pronuncia a forma coloquial 'tá' em vez de 'está'"
+  ]
+}

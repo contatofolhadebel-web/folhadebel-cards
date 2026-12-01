@@ -16,25 +16,29 @@ import melhores_do_ano as M  # noqa: E402
 
 BASE = M.BASE
 W, H, FPS = 1080, 1920, 30
-DUR = 53.0
+DUR = 66.0
 
 # cortes da base: (início no reels, fonte, início na fonte em s, pan x de 0..1 → 0..1)
-CORTES = [
+CORTES = [  # (início no reels, fonte, início na fonte em s, pan x)  · tempos da narração v2 (Fenrir)
     (0.00, "vista", 6.0, (0.20, 0.45)),
-    (4.15, "heliopolis", 46.0, (0.35, 0.60)),
-    (7.58, "heliopolis", 58.0, (0.55, 0.35)),
-    (11.80, None, 0, None),                      # Câmara (página)
-    (17.60, "vista", 52.0, (0.30, 0.55)),
-    (23.95, None, 0, None),                      # os 7 (página)
-    (31.40, "vista", 151.0, (0.15, 0.50)),
-    (39.00, "vista", 80.0, (0.60, 0.35)),
-    (43.75, "heliopolis", 2.0, (0.30, 0.55)),
-    (47.90, "heliopolis", 200.0, (0.45, 0.55)),
+    (4.34, "heliopolis", 46.0, (0.35, 0.60)),
+    (7.36, "heliopolis", 58.0, (0.55, 0.35)),
+    (12.72, None, 0, None),                      # Câmara (página)
+    (18.87, "vista", 52.0, (0.30, 0.55)),
+    (25.09, None, 0, None),                      # os 7 (página)
+    (33.01, "vista", 151.0, (0.15, 0.50)),
+    (41.34, "heliopolis", 70.0, (0.30, 0.55)),
+    (46.75, "vista", 80.0, (0.60, 0.35)),
+    (55.18, "heliopolis", 2.0, (0.30, 0.55)),
+    (59.89, "heliopolis", 200.0, (0.45, 0.55)),
 ]
-CUTS = [c[0] for c in CORTES[1:]] + [1.5]
+CUTS = [c[0] for c in CORTES[1:]] + [1.86]
 
-# momento em que a narração fala cada nome (narração Fenrir)
-NOMES_T = [24.04, 24.72, 25.75, 26.43, 27.65, 28.83, 29.82]
+# momento em que a narração fala cada nome
+NOMES_T = [25.09, 25.78, 26.94, 27.76, 28.91, 30.23, 31.26]
+FIM_NOMES = 33.0
+# na época do vídeo o nome oficial é Dudino Meneses (os stories já publicados ficam como estão)
+NOMES = ["Telminho", "Sidney Canella", "Ribeiro", "Regina do Valtinho", "Dudino Meneses", "André Feijão", "Igo Menezes"]
 
 
 def base_video(fontes, out, tmp):
@@ -72,7 +76,7 @@ def pagina(fotos):
     camara = M.b64(camara_cheia(), "JPEG")
     fundo7 = M.b64(M.tratar(M.fundo_camara(topo=-120).filter(M.ImageFilter.GaussianBlur(14)), escuro=0.25), "JPEG")
     recortes = [M.b64(fotos / "recorte" / f.replace(".jpg", ".png")) for _, f in M.CLASSIFICADOS]
-    nomes = [n for n, _ in M.CLASSIFICADOS]
+    nomes = NOMES
     vereadores = "".join(
         f'<div class="ver" id="v{i}"><img src="{src}"><div class="vn"><span>{html.escape(n)}</span></div>'
         f'<div class="vk">Classificado direto · {i + 1}/7</div></div>'
@@ -107,6 +111,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:transparent;font-
 .fase{{left:64px;right:64px;display:flex;align-items:center;gap:28px;background:rgba(10,10,10,.62);padding:12px 24px 12px 12px;font-weight:900;font-size:78px;text-transform:uppercase;line-height:1}}
 .fase i{{font-style:normal;flex:none;width:96px;height:96px;background:{M.AZUL};display:flex;align-items:center;justify-content:center;font-size:52px}}
 .fase.fim i{{background:#f5b800;color:#0a0a0a}}
+.fase b{{flex:1;font-weight:900}} .fase em{{font-style:normal;font-weight:800;font-size:54px;color:#f5b800}}
 .flash{{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}}
 .fimc{{background:linear-gradient(rgba(10,10,10,.55),rgba(10,10,10,.8))}}
 .siga{{left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px;font-size:44px;font-style:italic}}
@@ -134,13 +139,18 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:transparent;font-
 <div class="a k" id="k5" style="top:935px">1ª etapa · votação no feed</div>
 <div class="a t" id="t5" style="top:1040px;font-size:124px">{T("7 já estão nas oitavas")}</div>
 <div class="a c sh" id="mm" style="top:760px;font-size:190px">Mata-mata</div>
-<div class="a k" id="k6" style="top:975px">Fase preliminar</div>
-<div class="a t" id="t6" style="top:1080px;font-size:112px">{T("18 vereadores, 9 duelos")}</div>
-<div class="a t" id="t6b" style="top:1360px;font-size:72px">{T("Quem vence, avança")}</div>
-<div class="a fase" id="f1" style="top:700px"><i>1</i>Oitavas</div>
-<div class="a fase" id="f2" style="top:840px"><i>2</i>Quartas</div>
-<div class="a fase" id="f3" style="top:980px"><i>3</i>Semifinal</div>
-<div class="a fase fim" id="f4" style="top:1120px"><i>★</i>Grande final</div>
+<div class="a k" id="k6" style="top:665px">Todo dia</div>
+<div class="a t" id="t6" style="top:800px;font-size:190px">{T("às 21h")}</div>
+<div class="a t" id="t6b" style="top:1080px;font-size:74px">{T("Duelos nos nossos stories, com enquete aberta por 24 horas")}</div>
+<div class="a k" id="k7" style="top:770px">Hoje e amanhã</div>
+<div class="a t" id="t7" style="top:875px;font-size:130px">{T("Fase preliminar")}</div>
+<div class="a t" id="t7b" style="top:1200px;font-size:84px">{T("18 vereadores · 9 duelos")}</div>
+<div class="a k" id="kc" style="top:560px">Calendário</div>
+<div class="a fase" id="f1" style="top:640px"><i>1</i><b>Oitavas</b><em>3 e 4/12</em></div>
+<div class="a fase" id="f2" style="top:790px"><i>2</i><b>Quartas</b><em>5 e 6/12</em></div>
+<div class="a fase" id="f3" style="top:940px"><i>3</i><b>Semifinal</b><em>7 e 8/12</em></div>
+<div class="a fase fim" id="f4" style="top:1090px"><i>★</i><b>Final</b><em>9/12</em></div>
+<div class="a t" id="fh" style="top:1270px;font-size:60px">{T("Sempre às 21h")}</div>
 <div class="a k" id="k8" style="top:855px">Quem vai ser o</div>
 <div class="a t" id="t8" style="top:960px;font-size:132px">{T("Vereador do Ano?")}</div>
 <div class="a t" id="t9" style="top:1300px;font-size:76px">{T("A decisão está nas suas mãos")}</div>
@@ -153,7 +163,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:transparent;font-
 <div class="a selo" id="selo"><span>Melhores do Ano</span><b>2026</b></div>
 <div class="flash" id="flash"></div>
 <script>
-const NOMES_T={json.dumps(NOMES_T)}, CUTS={json.dumps(CUTS)};
+const NOMES_T={json.dumps(NOMES_T)}, CUTS={json.dumps(CUTS)}, FIM_NOMES={FIM_NOMES};
 const $=id=>document.getElementById(id);
 const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-x,3), back=x=>{{const c=1.7;x=x-1;return 1+(c+1)*x*x*x+c*x*x}};
 function show(id,t,a,b,tipo='up',din=.35,dout=.22){{
@@ -168,29 +178,32 @@ function show(id,t,a,b,tipo='up',din=.35,dout=.22){{
   e.style.transform=tr+(e.dataset.base||'');
 }}
 function render(t){{
-  show('logo',t,0,47.75,'none',.4); show('selo',t,4.15,47.75,'left');
-  show('k1',t,.05,1.45,'left'); show('t1',t,.15,1.45,'pop',.3);
-  show('m1',t,1.5,4.05,'zoom',.3); show('m2',t,1.62,4.05,'zoom',.3); show('m3',t,1.9,4.05,'pop',.35);
-  show('k2',t,4.3,7.45,'left'); show('t2',t,4.4,7.45,'up');
-  show('k3',t,7.7,11.7,'left'); show('t3',t,7.85,11.7,'up');
+  show('logo',t,0,59.75,'none',.4); show('selo',t,4.34,59.75,'left');
+  show('k1',t,.05,1.8,'left'); show('t1',t,.15,1.8,'pop',.3);
+  show('m1',t,1.86,4.25,'zoom',.3); show('m2',t,1.98,4.25,'zoom',.3); show('m3',t,2.25,4.25,'pop',.35);
+  show('k2',t,4.45,7.28,'left'); show('t2',t,4.55,7.28,'up');
+  show('k3',t,7.45,12.6,'left'); show('t3',t,7.6,12.6,'up');
   // Câmara
-  show('cam',t,11.8,17.6,'none',.01,.01); $('cam').style.transform=`scale(${{1.0+.022*(t-11.8)}})`;
-  show('n25',t,12.0,17.5,'pop',.3); $('n25').textContent=Math.max(1,Math.round(25*ease(cl((t-12.0)/1.3))));
-  show('n25b',t,12.3,17.5,'up'); show('t4',t,14.55,17.5,'pop',.3);
-  show('k5',t,17.8,23.85,'left'); show('t5',t,20.9,23.85,'pop',.3);
+  show('cam',t,12.72,18.87,'none',.01,.01); $('cam').style.transform=`scale(${{1.0+.02*(t-12.72)}})`;
+  show('n25',t,12.85,18.75,'pop',.3); $('n25').textContent=Math.max(1,Math.round(25*ease(cl((t-12.85)/1.3))));
+  show('n25b',t,13.1,18.75,'up'); show('t4',t,15.46,18.75,'pop',.3);
+  show('k5',t,19.0,24.95,'left'); show('t5',t,21.42,24.95,'pop',.3);
   // os 7
-  show('f7',t,23.95,31.4,'none',.01,.01); show('chao7',t,23.95,31.4,'none',.01,.01);
-  NOMES_T.forEach((a,i)=>{{const b=i<6?NOMES_T[i+1]:31.4; const e=$('v'+i);
+  show('f7',t,25.09,FIM_NOMES,'none',.01,.01); show('chao7',t,25.09,FIM_NOMES,'none',.01,.01);
+  NOMES_T.forEach((a,i)=>{{const b=i<6?NOMES_T[i+1]:FIM_NOMES; const e=$('v'+i);
     if(t<a-.02||t>=b){{e.style.opacity=0;return}} const p=cl((t-a)/.22); e.style.opacity=1;
     const img=e.querySelector('img'); img.style.transform=`translateX(-50%) translateY(${{(1-ease(p))*140}}px) scale(${{1+.03*(t-a)}})`;
     const n=e.querySelector('.vn'); n.style.transform=`translateX(${{-(1-ease(cl((t-a-.05)/.2)))*200}}px)`;
   }});
-  show('mm',t,31.45,35.9,'zoom',.3); show('k6',t,33.3,38.9,'left'); show('t6',t,33.4,38.9,'up');
-  show('t6b',t,36.45,38.9,'pop',.3);
-  if(t>=33.3) $('mm').style.opacity=0;
-  show('f1',t,39.05,43.7,'left'); show('f2',t,40.35,43.7,'left'); show('f3',t,41.35,43.7,'left'); show('f4',t,42.3,43.7,'pop',.3);
-  show('k8',t,43.85,47.8,'left'); show('t8',t,43.95,47.8,'up'); show('t9',t,46.15,47.8,'pop',.3);
-  show('fimbg',t,47.9,60,'none',.35); show('logoG',t,48.0,60,'pop',.4); show('e1',t,48.3,60,'up'); show('e2',t,48.5,60,'up'); show('e3',t,49.0,60,'up');
+  // mata-mata e calendário
+  show('mm',t,33.05,35.1,'zoom',.3);
+  show('k6',t,35.2,41.2,'left'); show('t6',t,35.3,41.2,'pop',.3); show('t6b',t,38.75,41.2,'up');
+  show('k7',t,41.38,46.6,'left'); show('t7',t,41.48,46.6,'up'); show('t7b',t,43.45,46.6,'pop',.3);
+  show('kc',t,46.8,55.0,'left');
+  show('f1',t,46.8,55.0,'left'); show('f2',t,48.81,55.0,'left'); show('f3',t,50.1,55.0,'left'); show('f4',t,51.5,55.0,'pop',.3);
+  show('fh',t,52.9,55.0,'up');
+  show('k8',t,55.25,59.8,'left'); show('t8',t,55.35,59.8,'up'); show('t9',t,58.05,59.8,'pop',.3);
+  show('fimbg',t,59.89,99,'none',.35); show('logoG',t,60.0,99,'pop',.4); show('e1',t,60.3,99,'up'); show('e2',t,60.5,99,'up'); show('e3',t,61.0,99,'up');
   let f=0; CUTS.forEach(c=>{{f=Math.max(f,1-Math.abs(t-c)/.11)}}); $('flash').style.opacity=f*.75;
 }}
 document.body.dataset.ok=1;
