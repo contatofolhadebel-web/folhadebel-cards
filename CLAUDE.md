@@ -18,3 +18,7 @@ com o seletor (AskUserQuestion), opções "Eu envio a foto" e "Pode buscar":
 
 A chave do Gemini é segredo de rede do ambiente "Folha" (header `x-goog-api-key`).
 Modelo de texto atual: `gemini-3.8-flash` (o `gemini-2.5-flash` não está mais disponível).
+
+## Melhores do Ano 2026 (Vereador do Ano)
+Regras, calendário, chaveamento, @ dos vereadores e materiais em `melhores-do-ano/PLANEJAMENTO.md`.
+Ler antes de qualquer post do prêmio e atualizar a tabela de duelos quando sair resultado.
