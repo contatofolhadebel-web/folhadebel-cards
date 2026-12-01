@@ -37,20 +37,20 @@ Teixeira do Carvão · Tuninho Medeiros · Vitor do Gelo
 > Marcio Franco está no lugar de **Dudu Canella** (afastado; Marcio é o suplente em exercício).
 
 ## Chaveamento
-**Preliminar (P1 a P9):** os 18 formam 9 duelos. **Confrontos ainda a definir (sugestão: sorteio).**
-Preencher aqui quando sair:
+**Preliminar (P1 a P9):** os 18 formam 9 duelos. **Definidos por sorteio em 1/12/2026** (lista dos 18 em ordem alfabética embaralhada com
+`random.seed(322002)` no Python, reproduzível). Preencher o vencedor quando sair:
 
 | Duelo | Dia | Vereador A | Vereador B | Vencedor |
 |---|---|---|---|---|
-| P1 | 1/12 | | | |
-| P2 | 1/12 | | | |
-| P3 | 1/12 | | | |
-| P4 | 1/12 | | | |
-| P5 | 1/12 | | | |
-| P6 | 2/12 | | | |
-| P7 | 2/12 | | | |
-| P8 | 2/12 | | | |
-| P9 | 2/12 | | | |
+| P1 | 1/12 | Armandinho Penélis | Marcio Franco | |
+| P2 | 1/12 | Tuninho Medeiros | Julio Piu | |
+| P3 | 1/12 | Amigo Binho | Rodrigo com a Força do Povo | |
+| P4 | 1/12 | Alex Abençoado | Anjinho (Angelo Ramos) | |
+| P5 | 1/12 | Rodrigo Gomes | Marcelo Irineu | |
+| P6 | 2/12 | Matheus Igual a Você | Nuna | |
+| P7 | 2/12 | Teixeira do Carvão | Vitor do Gelo | |
+| P8 | 2/12 | Filippe Jesus | Markinho Gandra | |
+| P9 | 2/12 | Juninho do Pica-Pau | Henrique Farofa | |
 
 **Oitavas (proposta, confirmar):** cada classificado direto enfrenta um vencedor da preliminar.
 Os dois vencedores restantes se enfrentam entre si.
@@ -77,7 +77,6 @@ Os dois vencedores restantes se enfrentam entre si.
 3. **21h do dia seguinte:** story com os resultados + novos duelos. Atualizar a tabela acima.
 
 ## Pendências (decidir)
-- Confrontos da preliminar (P1 a P9): sorteio?
 - Confirmar o cruzamento das oitavas proposto acima.
 - Regra de empate na enquete (ex.: vence quem estava à frente às 20h59, ou desempate por votos no feed).
 
