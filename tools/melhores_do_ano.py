@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 """Folha de Bel: stories do Melhores do Ano (Vereador do Ano), 1080x1920.
 
-Gera a sequência de stories de abertura: explicação, os classificados direto
-e como funcionam as próximas fases.
+Segue o modelo de stories da Folha (o mesmo do "Giro de notícias"): foto em tela cheia
+tratada, logo no alto à esquerda, selo azul da série com contador (1/3) à direita,
+marca d'água, chapéu com traço, título em CAIXA ALTA com tarja azul por linha,
+linha fina, "Siga @folhadebel no Instagram" e bolinhas de página.
 
 Uso:
   python3 tools/melhores_do_ano.py --fotos fotos/melhores-do-ano --out stories/melhores-do-ano
 """
-import argparse, base64, html, io, pathlib
-from PIL import Image, ImageOps
+import argparse, base64, glob, html, io, pathlib
+import numpy as np
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 BASE = pathlib.Path(__file__).parent
 W, H = 1080, 1920
+SERIE = "Melhores do Ano"
+AZUL = "#1967f7"
+TARJA = "rgba(52,104,214,.88)"
 
 CLASSIFICADOS = [  # (nome no card, arquivo da foto oficial da Câmara/SAPL)
     ("Telminho", "telminho.jpg"),
@@ -40,71 +46,101 @@ def retrato(foto, w=440, h=560):
     return ImageOps.fit(im, (w, h), Image.LANCZOS, centering=(0.5, 0.15))
 
 
+def tratar(im, escuro=0.12, grao=14, desfoque=0):
+    """Mesmo tratamento do story.py: contraste, nitidez, escurecer e grão."""
+    im = ImageEnhance.Contrast(im).enhance(1.10)
+    im = im.filter(ImageFilter.UnsharpMask(radius=1.4, percent=60, threshold=2))
+    if desfoque: im = im.filter(ImageFilter.GaussianBlur(desfoque))
+    a = np.asarray(im).astype(np.float32) * (1 - escuro)
+    n = np.random.default_rng(7).normal(0, 1, (im.height, im.width)).astype(np.float32)
+    a += n[..., None] * grao * 0.7
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
+def mosaico(fotos, desfoque=0, escuro=0.12):
+    """Fundo em tela cheia com os retratos dos classificados (4 em cima, 3 embaixo)."""
+    fundo = Image.new("RGB", (W, H), "#0a0a0a")
+    cima, baixo = CLASSIFICADOS[:4], CLASSIFICADOS[4:]
+    alt = H // 2
+    for linha, y in ((cima, 0), (baixo, alt)):
+        lw = W // len(linha)
+        for i, (_, f) in enumerate(linha):
+            fundo.paste(retrato(fotos / f, lw, alt), (i * lw, y))
+    return tratar(fundo, escuro=escuro, desfoque=desfoque)
+
+
 def css():
     fonts = "".join(
-        f"@font-face{{font-family:Saira;src:url('{(BASE/'fonts'/f'Saira-{n}.ttf').as_uri()}');font-weight:{w}}}"
-        for n, w in [("Regular", 400), ("Medium", 500), ("SemiBold", 600), ("Bold", 700), ("ExtraBold", 800), ("Black", 900)])
+        f"@font-face{{font-family:Saira;src:url('{(BASE/'fonts'/f'Saira-{n}.ttf').as_uri()}');font-weight:{w}{';font-style:'+s if s else ''}}}"
+        for n, w, s in [("Regular", 400, ""), ("Medium", 500, ""), ("SemiBold", 600, ""), ("Bold", 700, ""),
+                        ("ExtraBold", 800, ""), ("Black", 900, "")])
     return fonts + f"""
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{width:{W}px;height:{H}px;overflow:hidden;background:#0a0a0a;font-family:Saira,sans-serif;color:#fff}}
-.s{{position:relative;width:{W}px;height:{H}px;overflow:hidden;
-  background:radial-gradient(900px 700px at 85% 8%,rgba(25,103,247,.38),transparent 70%),
-             radial-gradient(800px 700px at 0% 100%,rgba(245,184,0,.16),transparent 70%),#0a0a0a}}
-.logo{{position:absolute;left:72px;top:150px;width:200px;z-index:5}}
-.marca{{position:absolute;left:0;right:0;height:24px;opacity:.55;
-  background:url('{b64(BASE/'assets'/'marca-dagua.png')}') left center/auto 24px repeat-x}}
-.selo{{display:inline-flex;align-items:center;gap:14px;padding:10px 26px 12px;border-radius:999px;
-  background:#f5b800;color:#0a0a0a;font-weight:800;font-size:30px;letter-spacing:.12em;text-transform:uppercase}}
-.kicker{{display:flex;align-items:center;gap:20px;font-weight:700;font-size:28px;letter-spacing:.14em;text-transform:uppercase}}
-.kicker::after{{content:"";width:80px;height:3px;background:#fff;flex:none}}
-h1{{font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.01em}}
-.ouro{{color:#f5b800}}
-.azul{{color:#5b95ff}}
-.site{{position:absolute;left:0;right:0;bottom:250px;display:flex;justify-content:center}}
-.site span{{display:inline-block;padding:10px 34px 12px;border-radius:999px;background:#1967f7;font-size:32px;line-height:1}}
-.site b{{font-weight:700}}
-.siga{{position:absolute;left:0;right:0;bottom:190px;text-align:center;font-size:28px;font-weight:500;opacity:.85}}
+.s{{position:relative;width:{W}px;height:{H}px;overflow:hidden}}
+.fundo{{position:absolute;inset:0;width:100%;height:100%}}
+.sombra-topo{{position:absolute;inset:0 0 auto 0;height:440px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))}}
+.sombra-base{{position:absolute;inset:auto 0 0 0;height:1250px;
+  background:linear-gradient(rgba(10,10,10,0) 0%,rgba(10,10,10,.45) 25%,rgba(10,10,10,.78) 50%,rgba(10,10,10,.92) 75%)}}
+.logo{{position:absolute;left:64px;top:150px;width:230px;z-index:3}}
+.selo{{position:absolute;right:64px;top:162px;display:flex;height:60px;z-index:3;font-weight:800;font-size:28px;
+  letter-spacing:.14em;text-transform:uppercase;line-height:60px}}
+.selo span{{background:{AZUL};padding:0 22px}}
+.selo b{{background:#fff;color:{AZUL};padding:0 18px;font-weight:800;letter-spacing:.06em}}
+.marca{{position:absolute;left:0;right:0;top:690px;height:26px;z-index:1;
+  background:url('{b64(BASE/'assets'/'marca-dagua.png')}') left center/auto 26px repeat-x}}
+.bloco{{position:absolute;left:64px;right:64px;z-index:2}}
+.chapeu{{display:flex;align-items:center;gap:22px;font-weight:700;font-size:28px;letter-spacing:.16em;
+  text-transform:uppercase;margin-bottom:28px}}
+.chapeu::after{{content:"";width:72px;height:3px;background:#fff;flex:none}}
+.titulo{{font-weight:800;font-size:84px;line-height:1.19;text-transform:uppercase;letter-spacing:-.005em}}
+.titulo span{{background:{TARJA};padding:0 14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}}
+.fina{{margin-top:30px;font-size:35px;line-height:1.38;font-weight:500;text-shadow:0 2px 10px rgba(0,0,0,.4)}}
+.siga{{position:absolute;left:0;right:0;top:1615px;display:flex;justify-content:center;align-items:center;gap:16px;
+  font-size:31px;font-style:italic;z-index:2}}
+.siga svg{{width:36px;height:36px;flex:none}}
+.siga b{{font-weight:800}}
+.dots{{position:absolute;left:0;right:0;top:1700px;display:flex;justify-content:center;gap:12px;z-index:2}}
+.dots i{{width:12px;height:12px;border-radius:6px;background:rgba(255,255,255,.55)}}
+.dots i.on{{width:40px;background:#fff}}
 """
 
 
-def pagina(corpo, extra_css=""):
+IG = ('<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/>'
+      '<circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg>')
+
+
+def pagina(fundo, n, total, corpo, extra_css="", marca=True):
+    dots = "".join(f'<i class="{"on" if i == n else ""}"></i>' for i in range(1, total + 1))
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{css()}{extra_css}</style></head>
 <body><div class="s">
+<img class="fundo" src="{b64(fundo, 'JPEG')}">
+<div class="sombra-topo"></div><div class="sombra-base"></div>
+{'<div class="marca"></div>' if marca else ''}
 <img class="logo" src="{b64(BASE/'assets'/'logo-folha-belford-roxo.png')}">
+<div class="selo"><span>{html.escape(SERIE)}</span><b>{n}/{total}</b></div>
 {corpo}
-<div class="siga">Siga <b>@folhadebel</b> e acompanhe</div>
+<div class="siga">{IG}<span>Siga <b>@folhadebel</b> no Instagram</span></div>
+<div class="dots">{dots}</div>
 </div><script>document.body.dataset.ok=1</script></body></html>"""
 
 
+def titulo(txt):
+    return f'<div class="titulo"><span>{html.escape(txt)}</span></div>'
+
+
+TOTAL = 3
+
+
 def story_abertura(fotos):
-    mosaico = "".join(f'<img src="{b64(retrato(fotos/f, 360, 460), "JPEG")}">' for _, f in CLASSIFICADOS)
     corpo = f"""
-<div class="mosaico">{mosaico}</div>
-<div class="veu"></div>
-<div class="marca" style="top:600px"></div>
-<div class="txt">
-  <div class="selo">★ Melhores do Ano 2026</div>
-  <h1>Vereador<br><span class="ouro">do Ano</span></h1>
-  <p class="lead">Os <b>25 vereadores</b> de Belford Roxo estão na disputa.</p>
-  <div class="caixa">
-    <p>Na primeira etapa, quem decidiu foi você: a <b>votação popular</b> no nosso post do feed.</p>
-    <p>Os <b class="ouro">7 mais votados</b> passam direto para as <b>oitavas de final</b>.</p>
-  </div>
-  <p class="prox">Veja quem são ➜</p>
+<div class="bloco" style="top:860px">
+  <div class="chapeu">Política | Vereador do Ano</div>
+  {titulo("7 vereadores avançam direto para as oitavas do Vereador do Ano")}
+  <p class="fina">Os 25 vereadores de Belford Roxo estão na disputa. Na primeira etapa, o público escolheu
+  os 7 mais votados no nosso post do feed.</p>
 </div>"""
-    extra = """
-.mosaico{position:absolute;left:-40px;right:-40px;top:0;height:1000px;display:grid;
-  grid-template-columns:repeat(4,1fr);gap:8px;transform:rotate(-4deg) scale(1.08);opacity:.55;filter:saturate(.8)}
-.mosaico img{width:100%;height:480px;object-fit:cover;border-radius:10px}
-.veu{position:absolute;inset:0;background:linear-gradient(rgba(10,10,10,.92) 0%,rgba(10,10,10,.8) 13%,rgba(10,10,10,.35) 24%,rgba(10,10,10,.55) 35%,#0a0a0a 52%)}
-.txt{position:absolute;left:72px;right:72px;top:760px}
-.txt h1{font-size:150px;margin:34px 0 30px}
-.lead{font-size:42px;font-weight:500;line-height:1.25;margin-bottom:34px}
-.caixa{border-left:6px solid #f5b800;padding:6px 0 6px 30px;display:flex;flex-direction:column;gap:22px}
-.caixa p{font-size:38px;line-height:1.28;font-weight:400}
-.prox{margin-top:50px;font-size:36px;font-weight:700;letter-spacing:.04em}
-"""
-    return pagina(corpo, extra)
+    return pagina(mosaico(fotos, escuro=0.10), 1, TOTAL, corpo)
 
 
 def story_classificados(fotos):
@@ -112,67 +148,56 @@ def story_classificados(fotos):
         f'<div class="c"><img src="{b64(retrato(fotos/f), "JPEG")}"><div class="n">{html.escape(n)}</div></div>'
         for n, f in CLASSIFICADOS)
     corpo = f"""
-<div class="topo">
-  <div class="selo">★ Melhores do Ano 2026</div>
-  <h1>Classificados<br><span class="ouro">direto</span> para<br>as oitavas</h1>
-  <p class="sub">Os 7 mais votados pelo público no nosso post do feed</p>
-</div>
 <div class="grade">{cards}</div>
+<div class="bloco" style="top:1140px">
+  <div class="chapeu">Classificados direto</div>
+  {titulo("Estes são os 7 mais votados")}
+  <p class="fina">Telminho, Sidney Canella, Ribeiro, Regina do Valtinho, Dudinho Menezes, André Feijão
+  e Igo Menezes já estão nas oitavas de final.</p>
+</div>"""
+    extra = f"""
+.grade{{position:absolute;left:52px;right:52px;top:300px;display:flex;flex-wrap:wrap;justify-content:center;gap:22px 16px;z-index:2}}
+.c{{width:230px;display:flex;flex-direction:column;align-items:center}}
+.c img{{width:230px;height:290px;object-fit:cover;display:block;border-bottom:6px solid {AZUL}}}
+.n{{margin-top:10px;font-weight:800;font-size:24px;line-height:1.1;text-transform:uppercase;text-align:center;
+  letter-spacing:.02em;min-height:54px}}
+.sombra-base{{height:1920px;background:linear-gradient(rgba(10,10,10,.55),rgba(10,10,10,.8) 40%,rgba(10,10,10,.93) 70%)}}
 """
-    extra = """
-.topo{position:absolute;left:72px;right:72px;top:300px}
-.topo h1{font-size:96px;margin:28px 0 18px}
-.sub{font-size:32px;font-weight:500;opacity:.85}
-.grade{position:absolute;left:56px;right:56px;top:860px;display:flex;flex-wrap:wrap;justify-content:center;gap:26px 18px}
-.c{width:227px;display:flex;flex-direction:column;align-items:center}
-.c img{width:227px;height:289px;object-fit:cover;border-radius:16px;border:4px solid #f5b800;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.n{margin-top:12px;font-weight:800;font-size:25px;line-height:1.1;text-transform:uppercase;text-align:center;min-height:56px}
-"""
-    return pagina(corpo, extra)
+    return pagina(mosaico(fotos, desfoque=22, escuro=0.35), 2, TOTAL, corpo, extra, marca=False)
 
 
-def story_fases():
+def story_fases(fotos):
     fases = [
-        ("1", "Preliminar", "Os <b>18 vereadores</b> que não passaram direto formam <b>9 duelos</b>. Quem vencer, avança."),
-        ("2", "Oitavas de final", "Os <b>7 classificados direto</b> + os <b>9 vencedores</b> da preliminar: <b>16 vereadores</b> em 8 duelos."),
-        ("3", "Quartas de final", "<b>8 vereadores</b> em 4 duelos."),
-        ("4", "Semifinal", "<b>4 vereadores</b> em 2 duelos."),
-        ("★", "Grande final", "<b>2 finalistas</b> e um campeão: o <b class='ouro'>Vereador do Ano</b> de Belford Roxo."),
+        ("1", "Preliminar", "Os 18 vereadores restantes formam 9 duelos. Quem vencer, avança."),
+        ("2", "Oitavas de final", "Os 7 classificados direto + os 9 vencedores da preliminar: 16 vereadores."),
+        ("3", "Quartas de final", "8 vereadores em 4 duelos."),
+        ("4", "Semifinal", "4 vereadores em 2 duelos."),
+        ("5", "Grande final", "Os 2 finalistas disputam o título de Vereador do Ano."),
     ]
-    itens = "".join(
-        f'<div class="f{" fim" if num == "★" else ""}"><div class="num">{num}</div>'
-        f'<div><h2>{t}</h2><p>{d}</p></div></div>' for num, t, d in fases)
+    itens = "".join(f'<div class="f"><div class="num">{k}</div><div><h2>{t}</h2><p>{d}</p></div></div>'
+                    for k, t, d in fases)
     corpo = f"""
-<div class="topo">
-  <div class="selo">★ Melhores do Ano 2026</div>
-  <h1>Como funcionam<br><span class="ouro">as próximas fases</span></h1>
+<div class="bloco" style="top:330px">
+  <div class="chapeu">Próximas fases</div>
+  {titulo("Como vai funcionar a disputa")}
 </div>
-<div class="lista">{itens}</div>
-<div class="voto">Em cada duelo, <b>quem decide é você</b>: o mais votado avança.</div>
+<div class="lista">{itens}</div>"""
+    extra = f"""
+.lista{{position:absolute;left:64px;right:64px;top:720px;display:flex;flex-direction:column;gap:18px;z-index:2}}
+.f{{display:flex;gap:26px;align-items:flex-start;background:rgba(10,10,10,.55);border-left:6px solid {AZUL};padding:20px 24px}}
+.num{{flex:none;width:64px;height:64px;background:{AZUL};display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:38px}}
+.f h2{{font-weight:800;font-size:38px;text-transform:uppercase;line-height:1.05;margin:2px 0 6px;letter-spacing:.01em}}
+.f p{{font-size:29px;line-height:1.3;font-weight:500}}
+.sombra-base{{height:1920px;background:linear-gradient(rgba(10,10,10,.5),rgba(10,10,10,.75) 35%,rgba(10,10,10,.9) 70%)}}
 """
-    extra = """
-.topo{position:absolute;left:72px;right:72px;top:300px}
-.topo h1{font-size:84px;margin-top:28px}
-.lista{position:absolute;left:72px;right:72px;top:590px;display:flex;flex-direction:column;gap:22px}
-.lista::before{content:"";position:absolute;left:39px;top:40px;bottom:60px;width:4px;background:rgba(255,255,255,.18)}
-.f{position:relative;display:flex;gap:28px;align-items:flex-start;background:rgba(255,255,255,.06);
-  border-radius:20px;padding:22px 26px 24px 0}
-.num{flex:none;width:82px;height:82px;margin-left:-2px;border-radius:50%;background:#1967f7;display:flex;align-items:center;
-  justify-content:center;font-weight:900;font-size:44px;box-shadow:0 0 0 8px #0a0a0a}
-.f h2{font-weight:800;font-size:40px;text-transform:uppercase;line-height:1.05;margin:6px 0 8px}
-.f p{font-size:29px;line-height:1.3;opacity:.92}
-.fim{background:rgba(245,184,0,.12);border:2px solid rgba(245,184,0,.6)}
-.fim .num{background:#f5b800;color:#0a0a0a}
-.voto{position:absolute;left:72px;right:72px;bottom:310px;text-align:center;font-size:32px;line-height:1.3}
-"""
-    return pagina(corpo, extra)
+    return pagina(mosaico(fotos, desfoque=22, escuro=0.35), 3, TOTAL, corpo, extra, marca=False)
 
 
 def _abrir(p):
     try:
         return p.chromium.launch()
     except Exception:
-        import glob
         exe = sorted(glob.glob("/opt/pw-browsers/chromium*/chrome-linux*/chrome")) or ["/opt/pw-browsers/chromium"]
         return p.chromium.launch(executable_path=exe[-1])
 
@@ -200,5 +225,5 @@ if __name__ == "__main__":
     a = ap.parse_args()
     fotos = pathlib.Path(a.fotos)
     for f in render([("01-abertura", story_abertura(fotos)), ("02-classificados", story_classificados(fotos)),
-                     ("03-fases", story_fases())], a.out):
+                     ("03-fases", story_fases(fotos))], a.out):
         print(f)
