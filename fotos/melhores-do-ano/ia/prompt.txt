@@ -1,0 +1,10 @@
+Edite esta foto mantendo o rosto da pessoa EXATAMENTE como está: mesmos traços, formato do rosto, tom de pele, cabelo, barba, idade e expressão. Não embeleze, não rejuvenesça e não mude a identidade. Precisa ser reconhecível como a mesma pessoa.
+
+Crie um retrato padronizado, como se fosse a foto oficial de um concorrente em uma premiação:
+
+- Enquadramento: da cintura para cima, de frente, centralizado, olhando para a câmera, com um leve sorriso confiante. A cabeça ocupa cerca de 1/5 da altura da imagem, com o topo da cabeça a mais ou menos 12% da borda de cima. Braços cruzados ou mãos juntas à frente.
+- Roupa: terno branco bem cortado, camisa social branca por baixo, sem gravata, gola aberta. Sem broches, logos ou acessórios.
+- Fundo: palco de premiação, desfocado, em tons de azul-marinho e dourado, com feixes de luz de holofote vindo de cima, brilhos dourados suaves (bokeh) e uma leve névoa, clima de "noite da grande final" e de quem está disputando um título. Sem textos, letras, troféus ou outras pessoas no fundo.
+- Luz: luz de estúdio principal suave vindo da frente, contraluz dourado nos ombros e no cabelo, separando a pessoa do fundo.
+- Estilo: fotografia realista, nítida, alta qualidade, cores naturais na pele. Nada de aparência de desenho ou 3D.
+- Formato: vertical 4:5.
