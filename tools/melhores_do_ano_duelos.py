@@ -93,7 +93,7 @@ def story(cod, guias=False, ia=False):
 .topo{{position:absolute;left:0;right:0;top:300px;text-align:center;z-index:2}}
 .fase{{font-weight:700;font-size:30px;letter-spacing:.32em;text-transform:uppercase}}
 .fase b{{color:{AMARELO};font-weight:800}}
-.premio{{font-weight:800;font-size:96px;line-height:1;margin-top:14px;text-transform:uppercase;letter-spacing:-.005em}}
+.premio{{font-weight:800;font-size:68px;line-height:1.08;margin:18px auto 0;width:960px;text-transform:uppercase;letter-spacing:-.005em}}
 .ed{{display:inline-block;margin-top:18px;background:{m.AZUL};padding:6px 26px;font-weight:800;font-size:29px;letter-spacing:.2em}}
 .duelo{{position:absolute;left:40px;right:40px;top:560px;display:flex;justify-content:space-between;z-index:2}}
 .v{{width:478px;display:flex;flex-direction:column;align-items:center}}
@@ -122,9 +122,8 @@ def story(cod, guias=False, ia=False):
 <div class="véu"></div>
 <img class="logo" src="{m.b64(BASE/'assets'/'logo-folha-belford-roxo.png')}">
 <div class="topo">
-  <div class="fase">{fase} · <b>Duelo {num}</b> de {total}</div>
-  <div class="premio">Melhores do Ano</div>
-  <div class="ed">EDIÇÃO VEREADORES 2026</div>
+  <div class="fase">{fase} · <b>Melhores do Ano</b></div>
+  <div class="premio">Quem é o vereador mais atuante de 2026?</div>
 </div>
 <div class="duelo">{lado(a)}{lado(b)}</div>
 <div class="x">X</div>

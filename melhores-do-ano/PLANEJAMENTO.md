@@ -143,7 +143,8 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
   enquadradas pelo rosto (mesmo tamanho e altura), degradê forte, selo "Melhores do Ano", título
   "Quem é o vereador mais atuante de 2026?", linha "A X B" (X amarelo), "Vote agora nos stories" e
   "Siga @folhadebel no Instagram".
-- **Story do duelo:** "Preliminar · Duelo N de 9", "Melhores do Ano", os dois retratos com X amarelo,
+- **Story do duelo:** "Preliminar · Melhores do Ano" (fase em branco, série em amarelo), título
+  "Quem é o vereador mais atuante de 2026?" (decidido "Quem é", não "Quem foi"), os dois retratos com X amarelo,
   "Quem avança? Vote!", espaço para a enquete e rodapé "O vencedor enfrenta o cabeça de chave
   **Fulano** nas oitavas" (P8/P9: "o vencedor do P9/P8").
 - Sugestão pendente de resposta: avisar "montagem ilustrativa" na legenda (retratos feitos por IA).
