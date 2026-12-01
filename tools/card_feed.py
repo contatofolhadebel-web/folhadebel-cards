@@ -68,12 +68,16 @@ def montar_base(fotos, foco_x, foco_y):
     return base
 
 
-def sombras(card):
+DEGRADE = {"normal": (620, [0, 0.3, 0.62, 1], [0, 0.34, 0.72, 0.92]),
+           "forte": (820, [0, 0.22, 0.5, 1], [0, 0.5, 0.88, 0.98])}
+
+
+def sombras(card, nivel="normal"):
     """Degradê castanho escuro só na base, sem escurecer o topo. Começa na altura ~54% do quadro."""
     alfa = np.zeros((H, W), np.float32)
-    base = 620
+    base, xs, ys = DEGRADE[nivel]
     f = np.linspace(0, 1, base)
-    alfa_base = np.interp(f, [0, 0.3, 0.62, 1], [0, 0.34, 0.72, 0.92])
+    alfa_base = np.interp(f, xs, ys)
     alfa[H - base:] = alfa_base[:, None]
     cor = np.zeros((H, W, 4), np.uint8)
     cor[..., 0], cor[..., 1], cor[..., 2] = 34, 26, 20
@@ -137,7 +141,7 @@ def titulo_ajustado(draw, pasta, texto, largura):
     return f, linhas, tam
 
 
-def gerar(fotos, titulo, pasta, out, tag="", urgente=False, foco_x=(0.5,), foco_y=(0.35,), duelo=None, cta=""):
+def gerar(fotos, titulo, pasta, out, tag="", urgente=False, foco_x=(0.5,), foco_y=(0.35,), duelo=None, cta="", degrade="normal"):
     pasta = pathlib.Path(pasta)
     fotos = list(fotos)
     if len(fotos) > 2:
@@ -145,7 +149,7 @@ def gerar(fotos, titulo, pasta, out, tag="", urgente=False, foco_x=(0.5,), foco_
     fx = list(foco_x) * (2 if len(fotos) == 2 and len(foco_x) == 1 else 1)
     fy = list(foco_y) * (2 if len(fotos) == 2 and len(foco_y) == 1 else 1)
     card = montar_base(fotos, fx, fy)
-    card = sombras(card)
+    card = sombras(card, degrade)
     card = listras(card)
     draw = ImageDraw.Draw(card)
     largura_util = W - 2 * MARGEM
@@ -261,5 +265,6 @@ if __name__ == "__main__":
     ap.add_argument("--foco-y", type=float, nargs="+", default=[0.35], help="0 a 1, um valor por foto")
     ap.add_argument("--duelo", nargs=2, metavar=("A", "B"), help='linha "A X B" abaixo do título')
     ap.add_argument("--cta", default="", help="chamada curta abaixo do duelo, ex.: VOTE AGORA NOS STORIES")
+    ap.add_argument("--degrade", choices=list(DEGRADE), default="normal", help="forte: degradê mais alto e mais escuro")
     a = ap.parse_args()
-    print(gerar(a.foto, a.titulo, a.fontes, a.out, a.tag, a.urgente, a.foco_x, a.foco_y, a.duelo, a.cta))
+    print(gerar(a.foto, a.titulo, a.fontes, a.out, a.tag, a.urgente, a.foco_x, a.foco_y, a.duelo, a.cta, a.degrade))
