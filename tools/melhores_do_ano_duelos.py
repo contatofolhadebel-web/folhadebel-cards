@@ -66,7 +66,8 @@ def story(cod, guias=False):
     def lado(n):
         return (f'<div class="v"><img src="{m.b64(retrato(n), "JPEG")}">'
                 f'<div class="n"><span>{html.escape(n)}</span></div></div>')
-    prox_txt = (f'O vencedor enfrenta <b>{html.escape(prox)}</b> nas oitavas'
+    cabeca = "<br>" if prox.startswith("o vencedor") else "o cabeça de chave<br>"
+    prox_txt = (f'O vencedor enfrenta {cabeca}<b>{html.escape(prox)}</b> nas oitavas'
                 if cod[0] == "P" else f'O vencedor avança e enfrenta <b>{html.escape(prox)}</b>')
     caixa = ('<div class="enq g">ENQUETE</div>' if guias else '<div class="enq"></div>')
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{m.css()}
@@ -92,14 +93,14 @@ def story(cod, guias=False):
 .chama{{position:absolute;left:0;right:0;top:1300px;text-align:center;font-weight:800;font-size:40px;
   text-transform:uppercase;letter-spacing:.06em;z-index:2}}
 .chama b{{color:{AMARELO}}}
-.enq{{position:absolute;left:170px;right:170px;top:1370px;height:230px;z-index:2}}
+.enq{{position:absolute;left:170px;right:170px;top:1365px;height:215px;z-index:2}}
 .enq.g{{border:3px dashed rgba(255,255,255,.45);border-radius:28px;display:flex;align-items:center;justify-content:center;
   font-size:32px;letter-spacing:.2em;color:rgba(255,255,255,.55);font-weight:600}}
-.rodape{{position:absolute;left:60px;right:60px;top:1630px;text-align:center;font-size:32px;line-height:1.35;
+.rodape{{position:absolute;left:60px;right:60px;top:1605px;text-align:center;font-size:32px;line-height:1.35;
   font-weight:500;z-index:2}}
 .rodape b{{font-weight:800}}
 .rodape small{{display:block;margin-top:6px;font-size:28px;color:rgba(255,255,255,.75)}}
-.siga{{top:1760px}}
+.siga{{top:1790px}}
 </style></head>
 <body><div class="s">
 <img class="fundo" src="{m.b64(m.fundo_camara(topo=-120), 'JPEG')}">
