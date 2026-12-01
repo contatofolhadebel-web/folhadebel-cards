@@ -59,12 +59,27 @@ def retrato(nome, w=470, h=600):
     return ImageOps.fit(im, (w, h), Image.LANCZOS, centering=(0.5, 0.2))
 
 
-def story(cod, guias=False):
+IA = BASE.parent / "fotos" / "melhores-do-ano" / "ia"
+
+
+def retrato_ia(nome, w=470, h=600, rosto_frac=0.42, rosto_cy=0.36):
+    """Retrato padronizado por IA, recortado pelo rosto: mesmo tamanho e altura em todos."""
+    import json
+    slug = FOTO[nome].removesuffix(".jpg").replace("dudino", "dudino-meneses")
+    x, y, fw, fh = json.loads((IA / "rostos.json").read_text())[slug]
+    im = Image.open(IA / f"{slug}.png").convert("RGB")
+    ch = fh / rosto_frac; cw = ch * w / h
+    cx, cy = x + fw / 2, y + fh / 2
+    x0 = min(max(cx - cw / 2, 0), im.width - cw); y0 = min(max(cy - ch * rosto_cy, 0), im.height - ch)
+    return im.crop((round(x0), round(y0), round(x0 + cw), round(y0 + ch))).resize((w, h), Image.LANCZOS)
+
+
+def story(cod, guias=False, ia=False):
     dia, a, b, prox = DUELOS[cod]
     fase, total = FASE[cod[0]]
     num = int(cod[1:])
     def lado(n):
-        return (f'<div class="v"><img src="{m.b64(retrato(n), "JPEG")}">'
+        return (f'<div class="v"><img src="{m.b64(retrato_ia(n) if ia else retrato(n), "JPEG")}">'
                 f'<div class="n"><span>{html.escape(n)}</span></div></div>')
     cabeca = "<br>" if prox.startswith("o vencedor") else "o cabeça de chave<br>"
     prox_txt = (f'O vencedor enfrenta {cabeca}<b>{html.escape(prox)}</b> nas oitavas'
@@ -125,12 +140,14 @@ if __name__ == "__main__":
     ap.add_argument("--dia", help="gera todos os duelos do dia, ex.: 1/12")
     ap.add_argument("--duelos", nargs="*", default=[])
     ap.add_argument("--guias", action="store_true", help="também gera versão com a área da enquete marcada")
+    ap.add_argument("--ia", action="store_true", help="usa os retratos padronizados por IA (fotos/melhores-do-ano/ia)")
     ap.add_argument("--out", default="stories/melhores-do-ano/duelos")
     a = ap.parse_args()
     cods = a.duelos or [c for c, d in DUELOS.items() if d[0] == a.dia]
     pags = []
     for c in cods:
-        pags.append((f"{c.lower()}", story(c)))
-        if a.guias: pags.append((f"{c.lower()}-guias", story(c, guias=True)))
+        suf = "-ia" if a.ia else ""
+        pags.append((f"{c.lower()}{suf}", story(c, ia=a.ia)))
+        if a.guias: pags.append((f"{c.lower()}{suf}-guias", story(c, guias=True, ia=a.ia)))
     for f in m.render(pags, a.out):
         print(f)
