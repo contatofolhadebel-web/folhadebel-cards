@@ -199,6 +199,7 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 - **Reels de resultado do 1º dia** (57 s de narração, voz Fenrir): vencedores de P1–P5, duelos de hoje,
   "cadê o Telminho? cadê a Regina?" explicando os 7 cabeças de chave (arte `02-classificados` + recortes)
   e chamada para os stories. `videos/melhores-do-ano/resultado-1-12/reels-resultado.mp4`
+  Capa: `videos/melhores-do-ano/resultado-1-12/capa-reels.jpg` (grade com os 5 vencedores + `tools/capa_reels.py`).
   Gerador: `python3 tools/melhores_do_ano_resultado.py --pasta <pasta>` (pasta com `narracao.wav` e
   `tempos.json`; `--quadro 2 13 40` gera só prévias). Para outro dia, trocar VENCEDORES/HOJE no topo do script.
   TTS: o Gemini tende a falar "Dudinho"; resolveu pôr no estilo "o nome 'Dudino' se pronuncia Du-DI-no,
