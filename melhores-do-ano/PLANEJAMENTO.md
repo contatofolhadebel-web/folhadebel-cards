@@ -157,7 +157,9 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 
 ## Como fazer os próximos dias (passo a passo)
 1. **Pedir ao usuário os resultados do dia anterior** (vencedores) e preencher a tabela do chaveamento.
-2. **Fotos:** o usuário sobe as fotos dos vereadores do dia numa pasta do Google Drive e manda o link.
+2. **Fotos:** o usuário sobe as fotos dos vereadores do dia na pasta do Google Drive
+   https://drive.google.com/drive/folders/1jwH-BjZ9HxTYxnfN2SF_XPLtNlpR5UrK (ID `1jwH-BjZ9HxTYxnfN2SF_XPLtNlpR5UrK`;
+   as 10 fotos de 1/12 já estão lá e já foram usadas: pegar só as novas, pelo `createdTime`).
    Baixar com `curl -sL "https://drive.usercontent.google.com/download?id=<ID>&export=download"`
    (listar os IDs com o conector do Google Drive: `'<pasta>' in ancestors`). Os nomes vêm aleatórios:
    identificar cada um comparando com a foto oficial (cuidado com fotos de duas pessoas).
