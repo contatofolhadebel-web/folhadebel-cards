@@ -18,3 +18,10 @@ com o seletor (AskUserQuestion), opções "Eu envio a foto" e "Pode buscar":
 
 A chave do Gemini é segredo de rede do ambiente "Folha" (header `x-goog-api-key`).
 Modelo de texto atual: `gemini-3.8-flash` (o `gemini-2.5-flash` não está mais disponível).
+
+## Narração com o Gemini (TTS)
+- Modelo: `gemini-3.8-flash-tts`, voz Charon. Instruções de tom vão no formato
+  `# AUDIO PROFILE / ## DIRECTOR'S NOTES / #### TRANSCRIPT`; texto solto antes da fala é lido em voz alta.
+- **Pronúncia de Belford Roxo: "BELFORROXO"**, numa palavra só, sem o D. No texto do TTS escrever
+  `Belforrôxo` e, nas notas, "se pronuncia 'bél-fôr-RÔ-xo', sem pronunciar o D". Na legenda continua "Belford Roxo".
+- O modelo às vezes repete a frase inteira duas vezes: conferir a duração e a transcrição de cada bloco e gerar de novo se vier dobrado.
