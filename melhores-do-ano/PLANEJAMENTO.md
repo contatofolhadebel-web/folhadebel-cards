@@ -204,3 +204,4 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
   `tempos.json`; `--quadro 2 13 40` gera só prévias). Para outro dia, trocar VENCEDORES/HOJE no topo do script.
   TTS: o Gemini tende a falar "Dudinho"; resolveu pôr no estilo "o nome 'Dudino' se pronuncia Du-DI-no,
   com N simples" e conferir o trecho com transcrição em IPA.
+- Reels de resultado agendado no mLabs para 2/12 às 21h (IG Reels com 16 marcações e rótulo de IA, FB Reels, TikTok).
