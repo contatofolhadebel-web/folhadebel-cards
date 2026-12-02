@@ -1,0 +1,14 @@
+Crie uma capa vertical (9:16) fotorrealista para uma notícia de jornal, no estilo de montagem editorial de portal de notícias brasileiro.
+
+IMAGEM 1: retrato do ex-prefeito Waguinho. Mantenha EXATAMENTE o mesmo rosto, traços, cabelo, tom de pele, idade e expressão séria da foto. Não embeleze, não rejuvenesça, não mude a identidade. Ele é calvo na frente, cabelo grisalho curto nas laterais, SEM barba e sem bigode. Mesma roupa (paletó escuro, camisa azul-clara). Só existe UMA pessoa na IMAGEM 1.
+IMAGEM 2: plenário real da Câmara Municipal de Belford Roxo (mesa diretora, painel branco com letras azuis "CÂMARA MUNICIPAL", brasão, bandeiras).
+
+COMPOSIÇÃO:
+- Fundo: o plenário da IMAGEM 2, ocupando a tela toda, levemente desfocado (profundidade de campo), luz fria, tons azul e branco, clima de sessão oficial.
+- Primeiro plano: Waguinho da IMAGEM 1, do peito para cima, recortado e integrado ao fundo como montagem jornalística (não como se ele estivesse sentado na sessão). Rosto voltado levemente para o lado, expressão séria/preocupada, luz lateral dramática combinando com o fundo.
+- Enquadramento MAIS ABERTO, do meio do peito para cima, com bastante fundo visível. Posição exata: topo da cabeça a 27% da altura da imagem e queixo a 50% da altura (a cabeça ocupa só cerca de 23% da altura). Os ombros terminam por volta de 62%. Abaixo de 55% a imagem escurece num degradê azul-marinho até ficar quase sólida a partir de 65%, para receber o título depois.
+- Atmosfera séria, de crise política, contraste alto, nitidez de foto profissional.
+
+O letreiro do fundo deve ficar bem desfocado e parcialmente encoberto pela cabeça dele; não reescreva, não corrija e não invente letras no letreiro.
+
+PROIBIDO: qualquer texto novo, letras, legendas, logotipos, marcas d'água, molduras. Não invente pessoas extras em primeiro plano. Não altere o rosto.
