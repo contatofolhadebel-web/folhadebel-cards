@@ -1,0 +1,41 @@
+{
+ "tempos": {
+  "Terminou o primeiro dia": 0.0,
+  "os vencedores da primeira noite são": 4.25,
+  "Marcio Franco": 6.4,
+  "Julio Piu": 7.45,
+  "Amigo Binho": 8.35,
+  "Alex Abençoado": 9.3,
+  "Marcelo Irineu": 10.7,
+  "Os cinco estão nas oitavas": 11.85,
+  "E hoje tem o segundo dia": 13.9,
+  "Matheus Igual a Você": 17.5,
+  "Nuna": 19.1,
+  "Teixeira do Carvão": 19.85,
+  "Vitor do Gelo": 21.4,
+  "Filippe Jesus": 22.5,
+  "Markinho Gandra": 23.75,
+  "Juninho do Pica-Pau": 24.7,
+  "Henrique Farofa": 26.3,
+  "E se você está perguntando": 27.4,
+  "Calma": 30.8,
+  "Na primeira etapa": 31.5,
+  "como cabeças de chave": 37.3,
+  "Telminho (2ª vez, na lista)": 39.0,
+  "Sidney Canella": 39.9,
+  "Ribeiro": 41.05,
+  "Regina do Valtinho": 41.95,
+  "Dudino Meneses": 43.15,
+  "André Feijão": 44.2,
+  "Igo Menezes": 45.3,
+  "Quem vence a fase preliminar": 46.6,
+  "Os duelos de hoje": 50.45,
+  "Vote e siga": 54.85
+ },
+ "transcricao": "Terminou o primeiro dia do Melhores do Ano da Folha de Bel! E os vencedores da primeira noite são Márcio Franco, Júlio Piu, Amigo Binho, Alex Abençoado e Marcelo Irineu. Os cinco tão nas oitavas de final! E hoje tem o segundo dia da fase preliminar, com mais quatro duelos: Matheus Igual a Você contra Nuna, Teixeira do Carvão contra Vitor do Gelo, Filippe Jesus contra Marquinho Gandra, e Juninho do Pica-Pau contra Henrique Farofa. E se você tá perguntando, cadê o Telminho, cadê a Regina? Calma! Na primeira etapa, por votação popular no nosso post do feed, sete vereadores conquistaram vaga direto nas oitavas, como cabeças de chave: Telminho, Sidney Canela, Ribeiro, Regina do Valtinho, Dudino Menezes, André Feijão e Igo Menezes. Quem vence a fase preliminar se junta a eles nas oitavas, que começam amanhã. Os duelos de hoje já tão nos nossos stories, com enquete aberta por 24 horas. Vote e siga a Folha de Bel!",
+ "problemas": [
+  "Falou 'tão' em vez de 'estão' em 'Os cinco estão nas oitavas'",
+  "Falou 'tá' em vez de 'está' em 'E se você está perguntando'",
+  "Falou 'já tão' em vez de 'já estão' em 'já estão nos nossos stories'"
+ ]
+}

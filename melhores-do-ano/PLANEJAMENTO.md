@@ -42,11 +42,11 @@ Teixeira do Carvão · Tuninho Medeiros · Vitor do Gelo
 
 | Duelo | Dia | Vereador A | Vereador B | Vencedor |
 |---|---|---|---|---|
-| P1 | 1/12 | Armandinho Penélis | Marcio Franco | |
-| P2 | 1/12 | Tuninho Medeiros | Julio Piu | |
-| P3 | 1/12 | Amigo Binho | Rodrigo com a Força do Povo | |
-| P4 | 1/12 | Alex Abençoado | Anjinho (Angelo Ramos) | |
-| P5 | 1/12 | Rodrigo Gomes | Marcelo Irineu | |
+| P1 | 1/12 | Armandinho Penélis | Marcio Franco | **Marcio Franco** |
+| P2 | 1/12 | Tuninho Medeiros | Julio Piu | **Julio Piu** |
+| P3 | 1/12 | Amigo Binho | Rodrigo com a Força do Povo | **Amigo Binho** |
+| P4 | 1/12 | Alex Abençoado | Anjinho (Angelo Ramos) | **Alex Abençoado** |
+| P5 | 1/12 | Rodrigo Gomes | Marcelo Irineu | **Marcelo Irineu** |
 | P6 | 2/12 | Matheus Igual a Você | Nuna | |
 | P7 | 2/12 | Teixeira do Carvão | Vitor do Gelo | |
 | P8 | 2/12 | Filippe Jesus | Markinho Gandra | |
@@ -185,7 +185,7 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 - Trabalho na branch `claude/jolly-hawking-66kr2l` (espelhada em `claude/bold-tesla-rgj68h`).
 
 ## Status em 2/12
-- **Resultados de 1/12 (P1–P5): ainda não informados.** Preencher a tabela do chaveamento.
+- Resultados de 1/12 na tabela: Marcio Franco, Julio Piu, Amigo Binho, Alex Abençoado, Marcelo Irineu.
 - Retratos IA de P6–P9 feitos **só com a foto oficial** (`--so-oficial --versoes 2`, sem foto do
   Instagram). Escolhidos: Matheus v1, Nuna v1, Teixeira v2, Vitor v1, Filippe v2, Markinho v2,
   Juninho v1, Henrique v2 (copiados para `<slug>.png`). Painéis: `fotos/melhores-do-ano/ia/_painel-2-12-a.jpg` e `-b.jpg`.
@@ -196,3 +196,10 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 - Feed: 4 posts agendados no mLabs para 2/12 às 21h (Instagram + Facebook), mesmo modelo de legenda
   de 1/12, rótulo de IA ligado no Instagram. P8/P9: "enfrenta o vencedor do duelo entre X e Y".
 - @ ainda a levantar: Matheus Igual a Você e Markinho Gandra (ficaram sem @ na legenda).
+- **Reels de resultado do 1º dia** (57 s de narração, voz Fenrir): vencedores de P1–P5, duelos de hoje,
+  "cadê o Telminho? cadê a Regina?" explicando os 7 cabeças de chave (arte `02-classificados` + recortes)
+  e chamada para os stories. `videos/melhores-do-ano/resultado-1-12/reels-resultado.mp4`
+  Gerador: `python3 tools/melhores_do_ano_resultado.py --pasta <pasta>` (pasta com `narracao.wav` e
+  `tempos.json`; `--quadro 2 13 40` gera só prévias). Para outro dia, trocar VENCEDORES/HOJE no topo do script.
+  TTS: o Gemini tende a falar "Dudinho"; resolveu pôr no estilo "o nome 'Dudino' se pronuncia Du-DI-no,
+  com N simples" e conferir o trecho com transcrição em IPA.
