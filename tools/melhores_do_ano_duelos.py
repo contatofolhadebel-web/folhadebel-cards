@@ -79,8 +79,10 @@ def story(cod, guias=False, ia=False):
     fase, total = FASE[cod[0]]
     num = int(cod[1:])
     def lado(n):
+        # nome longo (ex.: Matheus Igual a Você) reduz a fonte para caber numa linha
+        tam = ' style="font-size:30px"' if len(n) > 19 else ''
         return (f'<div class="v"><img src="{m.b64(retrato_ia(n) if ia else retrato(n), "JPEG")}">'
-                f'<div class="n"><span>{html.escape(n)}</span></div></div>')
+                f'<div class="n"{tam}><span>{html.escape(n)}</span></div></div>')
     cabeca = "<br>" if prox.startswith("o vencedor") else "o cabeça de chave<br>"
     prox_txt = (f'O vencedor enfrenta {cabeca}<b>{html.escape(prox)}</b> nas oitavas'
                 if cod[0] == "P" else f'O vencedor avança e enfrenta <b>{html.escape(prox)}</b>')
@@ -99,7 +101,7 @@ def story(cod, guias=False, ia=False):
 .v{{width:478px;display:flex;flex-direction:column;align-items:center}}
 .v img{{width:470px;height:600px;object-fit:cover;display:block;border:4px solid #fff;
   box-shadow:0 18px 40px rgba(0,0,0,.55)}}
-.n{{margin-top:-34px;width:440px;text-align:center;font-weight:800;font-size:36px;line-height:1.12;
+.n{{margin-top:-34px;width:470px;white-space:nowrap;text-align:center;font-weight:800;font-size:36px;line-height:1.12;
   text-transform:uppercase;letter-spacing:.01em}}
 .n span{{background:{m.AZUL};padding:4px 14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}}
 .x{{position:absolute;left:50%;top:790px;transform:translateX(-50%);width:132px;height:132px;border-radius:66px;

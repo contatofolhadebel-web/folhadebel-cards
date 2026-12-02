@@ -180,8 +180,19 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 ## Status em 1/12 (fim do dia)
 - Sorteio P1–P9 feito e publicado na tabela acima.
 - Prontos para 1/12: stories e cards P1–P5 (versão `-ia`). Retratos IA prontos dos 10 de 1/12.
-- **Falta para 2/12 (P6–P9):** fotos de Matheus Igual a Você, Nuna, Teixeira do Carvão, Vitor do Gelo,
-  Filippe Jesus, Markinho Gandra, Juninho do Pica-Pau e Henrique Farofa.
 - Dúvida: a foto de camisa rosa enviada como "Amigo Binho" pode ser de outra pessoa (na oficial ele
   tem barba grisalha). O retrato IA dele segue a foto oficial.
 - Trabalho na branch `claude/jolly-hawking-66kr2l` (espelhada em `claude/bold-tesla-rgj68h`).
+
+## Status em 2/12
+- **Resultados de 1/12 (P1–P5): ainda não informados.** Preencher a tabela do chaveamento.
+- Retratos IA de P6–P9 feitos **só com a foto oficial** (`--so-oficial --versoes 2`, sem foto do
+  Instagram). Escolhidos: Matheus v1, Nuna v1, Teixeira v2, Vitor v1, Filippe v2, Markinho v2,
+  Juninho v1, Henrique v2 (copiados para `<slug>.png`). Painéis: `fotos/melhores-do-ano/ia/_painel-2-12-a.jpg` e `-b.jpg`.
+- Stories P6–P9 (`stories/melhores-do-ano/duelos/p6-ia.jpg` .. `p9-ia.jpg`, e `-guias`) e cards de feed
+  (`cards/melhores-do-ano/p6-ia.jpg` .. `p9-ia.jpg`) prontos.
+- Correção no gerador de stories: nome com mais de 19 letras (Matheus Igual a Você) usa fonte 30px
+  numa linha só (antes quebrava e a 2ª linha ficava fora da tarja azul).
+- Feed: 4 posts agendados no mLabs para 2/12 às 21h (Instagram + Facebook), mesmo modelo de legenda
+  de 1/12, rótulo de IA ligado no Instagram. P8/P9: "enfrenta o vencedor do duelo entre X e Y".
+- @ ainda a levantar: Matheus Igual a Você e Markinho Gandra (ficaram sem @ na legenda).
