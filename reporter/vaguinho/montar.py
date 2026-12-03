@@ -40,8 +40,6 @@ def fundo_desfocado(img):
 
 
 FUNDO_PRINT = fundo_desfocado(PRINT)
-MSG_COBRAR = PRINT.crop((712, 15, 1527, 315))    # "Tô até meio bolado..." + "Coloca pra cobrar desarmado"
-MSG_ABERTA = PRINT.crop((712, 375, 1527, 645))   # "Mensagem aberta" (visualização única)
 FOTO_RUA = PRINT.crop((0, 0, 700, 676))         # vereador na rua (lado esquerdo da montagem)
 FUNDO_FOTO = fundo_desfocado(FOTO)
 
@@ -59,103 +57,172 @@ def entra(t, t0, dur=0.35):
     return ease((t - t0) / dur)
 
 
-def credito(d, txt):
-    d.text((W - 40, 1238), txt, font=fonte("Regular", 26), fill=(255, 255, 255, 200), anchor="rs")
+def quebra(d, txt, f, largura):
+    linhas, cur = [], ""
+    for p in txt.split():
+        tst = (cur + " " + p).strip()
+        if d.textlength(tst, font=f) <= largura or not cur:
+            cur = tst
+        else:
+            linhas.append(cur); cur = p
+    return linhas + [cur]
 
 
-# ---------- cenas: função(t_local, dur, marcas) -> Image RGB ----------
-# marcas: tempo (s, local ao trecho) em que cada palavra começa, para sincronizar letreiros
-
-def cena_print(t, dur, m, recorte, rotulo, sub=None):
-    img = FUNDO_PRINT.copy()
-    z = 1.0 + 0.06 * (t / dur)
-    w = int(1020 * z); h = int(recorte.height * w / recorte.width)
-    card = ImageOps.expand(recorte.resize((w, h), Image.LANCZOS), border=6, fill=BRANCO)
-    img.paste(card, ((W - card.width) // 2, 820 - card.height // 2))
-    d = ImageDraw.Draw(img, "RGBA")
-    a = entra(t, 0.2)
-    if a > 0:
-        tarja(d, (30, int(820 - card.height // 2 - 90 - 20 * (1 - a))), rotulo, fonte("ExtraBold", 40), VERM)
-    if sub and t > sub[1]:
-        tarja(d, (30, 820 + card.height // 2 + 24), sub[0], fonte("Bold", 38), AZUL)
-    credito(d, "Imagem: reprodução/Tempo Real RJ")
-    return img
+# degradê escuro embaixo (e leve em cima) para o texto ler bem sobre a foto
+_g = Image.new("L", (1, H))
+for y in range(H):
+    a = 0.0
+    if y > 760:
+        a = min(1.0, (y - 760) / 700) * 215
+    if y < 300:
+        a = max(a, (300 - y) / 300 * 90)
+    _g.putpixel((0, y), int(a))
+DEGRADE = Image.merge("RGBA", (Image.new("L", (W, H), 6), Image.new("L", (W, H), 10), Image.new("L", (W, H), 30), _g.resize((W, H))))
 
 
-def cena_foto(t, dur, m, textos, pb=False, foto=None, cred="Foto: reprodução/Folha de S.Paulo"):
-    foto = foto or FOTO
-    img = FUNDO_FOTO.copy()
-    z = 1.05 + 0.08 * (t / dur)
-    f = cobrir(foto, W, 760, zoom=z, foco=(0.5, 0.35))
+def tela_cheia(foto, t, dur, foco=(0.5, 0.3), pb=False, escurece=0.0):
+    z = 1.04 + 0.08 * (t / dur)
+    f = cobrir(foto, W, H, zoom=z, foco=foco).filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
     if pb:
         f = ImageOps.grayscale(f).convert("RGB")
-    img.paste(f, (0, 380))
+    f = f.convert("RGBA")
+    if escurece:
+        f.alpha_composite(Image.new("RGBA", (W, H), (8, 14, 40, int(255 * escurece))))
+    f.alpha_composite(DEGRADE)
+    return f
+
+
+def credito(d, txt, y=330):
+    d.text((W - 36, y), txt, font=fonte("Regular", 26), fill=(255, 255, 255, 210), anchor="rs")
+
+
+def bloco(d, t, itens, y=1030):
+    """Texto de manchete no terço de baixo. itens: (texto, t0, tipo) com tipo tag | tit | alerta | sub."""
+    for txt, t0, tipo in itens:
+        if t < t0:
+            continue
+        a = entra(t, t0)
+        yy = int(y + 26 * (1 - a))
+        if tipo == "tag":
+            y = tarja(d, (44, yy), txt, fonte("ExtraBold", 38), VERM) + 18
+        elif tipo == "alerta":
+            y = tarja(d, (44, yy), txt, fonte("Black", 62), VERM) + 16
+        elif tipo == "tit":
+            f = fonte("Black", 76)
+            for ln in quebra(d, txt.upper(), f, W - 100):
+                d.text((44, yy), ln, font=f, fill=BRANCO)
+                yy += 84
+            y = yy + 12
+        else:
+            f = fonte("SemiBold", 42)
+            for ln in quebra(d, txt, f, W - 100):
+                d.text((46, yy), ln, font=f, fill=(225, 232, 255))
+                yy += 54
+            y = yy + 10
+    return y
+
+
+def balao(img, d, txt, y, verde=True, hora=None, icone=False, t=0, t0=0):
+    """Balão de WhatsApp (reconstituição) — verde = enviada pelo celular apreendido."""
+    if t < t0:
+        return y
+    a = entra(t, t0, 0.3)
+    f = fonte("Medium", 50)
+    larg = 860
+    linhas = quebra(d, txt, f, larg - 80)
+    h = 40 + 64 * len(linhas) + (30 if hora else 0)
+    x1 = W - 70 - larg if verde else 70
+    yy = int(y + 30 * (1 - a))
+    cor = (217, 253, 211) if verde else (255, 255, 255)
+    d.rounded_rectangle((x1, yy, x1 + larg, yy + h), radius=26, fill=cor + (int(255 * a),))
+    tx = x1 + 34
+    if icone:
+        cx, cy, r = tx + 22, yy + 20 + 32, 20
+        for k in range(0, 360, 45):
+            d.arc((cx - r, cy - r, cx + r, cy + r), k, k + 28, fill=(80, 90, 95), width=5)
+        tx += 64
+    for i, ln in enumerate(linhas):
+        d.text((tx, yy + 20 + 64 * i), ln, font=f, fill=(17, 27, 33))
+    if hora:
+        d.text((x1 + larg - 30, yy + h - 14), hora, font=fonte("Regular", 30), fill=(100, 110, 115), anchor="rs")
+    return yy + h + 26
+
+
+def cena_msgs(t, dur, baloes, itens, rotulo, y0=560):
+    img = FUNDO_PRINT.copy().convert("RGBA")
+    img.alpha_composite(DEGRADE)
     d = ImageDraw.Draw(img, "RGBA")
-    d.rectangle((0, 1140, W, 1142), fill=VERM)
+    if t >= 0.1:
+        tarja(d, (70, y0 - 84), rotulo, fonte("ExtraBold", 34), VERM)
+    y = y0
+    for b in baloes:
+        y = balao(img, d, t=t, y=y, **b)
+    bloco(d, t, itens, y=max(y + 30, 1030))
+    credito(d, "Reprodução das mensagens citadas na denúncia do MPRJ", y=y0 - 100)
+    return img.convert("RGB")
+
+
+def cena_foto(t, dur, foto, itens, foco=(0.5, 0.3), pb=False, cred="Foto: reprodução/Folha de S.Paulo", y=1030):
+    img = tela_cheia(foto, t, dur, foco=foco, pb=pb)
+    d = ImageDraw.Draw(img, "RGBA")
     credito(d, cred)
-    y = 1180
-    for (txt, t0, peso, tam, cor) in textos:
-        if t >= t0:
-            a = entra(t, t0)
-            yy = int(y + 30 * (1 - a))
-            y = tarja(d, (40, yy), txt, fonte(peso, tam), cor) + 14
-    return img
+    bloco(d, t, itens, y=y)
+    return img.convert("RGB")
 
 
-def cena_lista(t, dur, m, titulo, grupos):
-    img = FUNDO_FOTO.copy()
+def cena_lista(t, dur, foto, tag, grupos, foco):
+    img = tela_cheia(foto, t, dur, foco=foco, escurece=0.55)
     d = ImageDraw.Draw(img, "RGBA")
-    tarja(d, (40, 470), titulo, fonte("ExtraBold", 46), VERM)
-    y = 610
-    for (cab, itens) in grupos:
-        if t >= itens[0][1] - 0.3:
-            d.text((44, y), cab, font=fonte("Bold", 34), fill=(190, 205, 255))
-            y += 56
+    tarja(d, (44, 440), tag, fonte("ExtraBold", 40), VERM)
+    y = 560
+    for cab, itens in grupos:
+        if t >= itens[0][1] - 0.4:
+            d.text((48, y), cab, font=fonte("SemiBold", 40), fill=(200, 212, 255)); y += 64
             for nome, t0 in itens:
                 if t >= t0:
                     a = entra(t, t0, 0.25)
-                    x = int(44 - 40 * (1 - a))
-                    d.rectangle((x, y + 18, x + 18, y + 36), fill=VERM)
-                    d.text((x + 40, y), nome.upper(), font=fonte("ExtraBold", 64), fill=BRANCO)
-                y += 86
-            y += 30
-    return img
+                    d.text((int(48 - 40 * (1 - a)), y), nome.upper(), font=fonte("Black", 90), fill=BRANCO)
+                y += 104
+            y += 36
+    credito(d, "Imagem: reprodução/Tempo Real RJ")
+    return img.convert("RGB")
 
 
-def cena_numeros(t, dur, m, linhas):
-    img = FUNDO_FOTO.copy()
+def cena_numeros(t, dur, linhas):
+    img = tela_cheia(FOTO, t, dur, pb=True, escurece=0.7)
     d = ImageDraw.Draw(img, "RGBA")
-    y = 480
-    for (txt, t0, peso, tam, cor) in linhas:
-        if t >= t0:
-            a = entra(t, t0)
-            yy = int(y + 30 * (1 - a))
-            if cor:
-                y = tarja(d, (40, yy), txt, fonte(peso, tam), cor) + 26
-            else:
-                d.text((44, yy), txt, font=fonte(peso, tam), fill=BRANCO)
-                b = d.textbbox((44, yy), txt, font=fonte(peso, tam))
-                y = b[3] + 26
-    return img
+    y = 430
+    for txt, t0, tam, cor in linhas:
+        if t < t0:
+            continue
+        a = entra(t, t0)
+        yy = int(y + 26 * (1 - a))
+        if cor:
+            y = tarja(d, (44, yy), txt, fonte("Black", tam), cor) + 22
+        else:
+            d.text((40, yy), txt, font=fonte("Black", tam), fill=BRANCO)
+            y = d.textbbox((40, yy), txt, font=fonte("Black", tam))[3] + 24
+    credito(d, "Foto: reprodução/Folha de S.Paulo")
+    return img.convert("RGB")
 
 
-def cena_final(t, dur, m, linhas, pergunta, t_perg):
-    img = cena_foto(t, dur, m, [], pb=True)
+def cena_final(t, dur, linhas, pergunta, t_perg):
+    img = tela_cheia(FOTO, t, dur, pb=True, escurece=0.6)
     d = ImageDraw.Draw(img, "RGBA")
-    d.rectangle((0, 380, W, 1140), fill=(14, 26, 72, 150))
-    y = 1180
+    credito(d, "Foto: reprodução/Folha de S.Paulo")
+    y = 500
     for txt, t0 in linhas:
         if t >= t0:
-            y = tarja(d, (40, y), txt, fonte("Bold", 38), AZUL) + 14
+            y = tarja(d, (44, y), txt, fonte("ExtraBold", 46), AZUL) + 18
     if t >= t_perg:
         a = entra(t, t_perg, 0.4)
-        f = fonte("Black", 78)
-        yy = int(560 + 40 * (1 - a))
+        f = fonte("Black", 92)
+        yy = int(820 + 40 * (1 - a))
         for ln in pergunta:
-            d.text((W // 2, yy), ln, font=f, fill=BRANCO, anchor="mt", stroke_width=2, stroke_fill=AZUL_ESC)
-            yy += 92
-        d.text((W // 2, yy + 20), "COMENTA AQUI", font=fonte("ExtraBold", 50), fill=(255, 210, 60), anchor="mt")
-    return img
+            d.text((W // 2, yy), ln, font=f, fill=BRANCO, anchor="mt")
+            yy += 104
+        tarja(d, (W // 2 - 190, yy + 24), "COMENTA AQUI", fonte("Black", 56), VERM)
+    return img.convert("RGB")
 
 
 # ---------- roteiro visual ----------
@@ -174,41 +241,51 @@ def marca(pal, alvo, n=1):
     raise SystemExit(f"palavra não achada: {alvo}")
 
 
+RUA = (0.33, 0.25)
+
+
 def cenas(P):
+    MSG1 = dict(txt="Tô até meio bolado de botar os mlk pra cobrar.", t0=0.15)
+    MSG2 = dict(txt="Coloca pra cobrar desarmado", t0=0.9)
     return {
-        "s1": lambda t, d: cena_print(t, d, P["s1"], MSG_COBRAR, "MENSAGEM NA DENÚNCIA DO MPRJ"),
-        "s2": lambda t, d: cena_foto(t, d, P["s2"], [
-            ("VAGUINHO NEGUINHO (PRD)", 0.0, "ExtraBold", 50, AZUL),
-            ("13.587 VOTOS EM 2024", marca(P["s2"], "treze"), "Black", 64, AZUL_ESC),
-            ("PRESO EM FORTALEZA", marca(P["s2"], "preso"), "Black", 64, VERM)]),
-        "s3": lambda t, d: cena_foto(t, d, P["s3"], [
-            ("SEGUNDO O MPRJ:", 0.0, "Bold", 40, AZUL),
-            ("BRAÇO POLÍTICO DA MILÍCIA", marca(P["s3"], "braço"), "Black", 56, VERM),
-            ("DE JUNINHO VARÃO, FORAGIDO", marca(P["s3"], "Juninho"), "ExtraBold", 44, AZUL_ESC)],
-            foto=FOTO_RUA, cred="Imagem: reprodução/Tempo Real RJ"),
-        "s4": lambda t, d: cena_lista(t, d, P["s4"], "COBRANÇA DE TAXA", [
-            ("Comerciantes, mototaxistas e vans em:", [("Grama", marca(P["s4"], "Grama")),
-                                                       ("Miguel Couto", marca(P["s4"], "Miguel")),
-                                                       ("Figueira", marca(P["s4"], "Figueira"))]),
+        # gancho: fica entre o logo e o título da intro de 5 s
+        "s1": lambda t, d: cena_msgs(t, d, [MSG1, MSG2], [], "MENSAGENS NA DENÚNCIA DO MPRJ", y0=600),
+        "s2": lambda t, d: cena_foto(t, d, FOTO, [
+            ("VAGUINHO NEGUINHO (PRD)", 0.0, "tag"),
+            ("13.587 votos em 2024", marca(P["s2"], "treze"), "tit"),
+            ("PRESO EM FORTALEZA", marca(P["s2"], "preso"), "alerta")]),
+        "s3": lambda t, d: cena_foto(t, d, FOTO_RUA, [
+            ("SEGUNDO O MPRJ", 0.0, "tag"),
+            ("Braço político da milícia", marca(P["s3"], "braço"), "tit"),
+            ("de Juninho Varão, que segue foragido", marca(P["s3"], "Juninho"), "sub")],
+            foco=RUA, cred="Imagem: reprodução/Tempo Real RJ"),
+        "s4": lambda t, d: cena_lista(t, d, FOTO_RUA, "COBRANÇA DE TAXA", [
+            ("Comércio, mototáxi e vans em:", [("Grama", marca(P["s4"], "Grama")),
+                                               ("Miguel Couto", marca(P["s4"], "Miguel")),
+                                               ("Figueira", marca(P["s4"], "Figueira"))]),
             ("E queria chegar em:", [("Vila de Cava", marca(P["s4"], "Vila")),
                                      ("Posse", marca(P["s4"], "Posse")),
-                                     ("Cerâmica", marca(P["s4"], "Cerâmica"))])]),
-        "s5": lambda t, d: cena_print(t, d, P["s5"], MSG_ABERTA, "RESPOSTAS DE VISUALIZAÇÃO ÚNICA",
-                                      sub=("Segundo o MPRJ, do vereador ao chefe local", marca(P["s5"], "vereador"))),
-        "s6": lambda t, d: cena_numeros(t, d, P["s6"], [
-            ("25", 0.0, "Black", 220, None),
-            ("DENUNCIADOS", 0.2, "Black", 72, VERM),
-            ("4 PMs", marca(P["s6"], "quatro"), "ExtraBold", 64, AZUL),
-            ("1 policial civil", marca(P["s6"], "um"), "ExtraBold", 64, AZUL),
-            ("2 policiais penais", marca(P["s6"], "dois"), "ExtraBold", 64, AZUL),
-            ("R$ 190 MIL APREENDIDOS", marca(P["s6"], "cento"), "Black", 64, VERM)]),
-        "s7": lambda t, d: cena_foto(t, d, P["s7"], [
-            ("SETEMBRO DE 2026", 0.0, "Bold", 40, AZUL),
-            ("TRE-RJ BARROU A CANDIDATURA", marca(P["s7"], "barrado"), "Black", 52, VERM),
-            ("indícios de ligação com o crime organizado", marca(P["s7"], "indícios"), "Bold", 38, AZUL_ESC)], pb=True),
-        "s8": lambda t, d: cena_final(t, d, P["s8"], [
+                                     ("Cerâmica", marca(P["s4"], "Cerâmica"))])], foco=RUA),
+        "s5": lambda t, d: cena_msgs(t, d, [
+            dict(txt="Mensagem aberta", verde=False, hora="09:46", icone=True, t0=0.2),
+            dict(txt="Mensagem aberta", verde=False, hora="09:47", icone=True, t0=0.6)],
+            [("SEGUNDO O MPRJ", marca(P["s5"], "vereador"), "tag"),
+             ("O vereador respondia com visualização única", marca(P["s5"], "vereador"), "tit")],
+            "RESPOSTAS AO CHEFE LOCAL DO GRUPO", y0=600),
+        "s6": lambda t, d: cena_numeros(t, d, [
+            ("25", 0.0, 260, None),
+            ("DENUNCIADOS", 0.2, 80, VERM),
+            ("4 PMs", marca(P["s6"], "quatro"), 72, AZUL),
+            ("1 policial civil", marca(P["s6"], "um"), 72, AZUL),
+            ("2 policiais penais", marca(P["s6"], "dois"), 72, AZUL),
+            ("R$ 190 MIL APREENDIDOS", marca(P["s6"], "cento"), 66, VERM)]),
+        "s7": lambda t, d: cena_foto(t, d, FOTO, [
+            ("SETEMBRO DE 2026", 0.0, "tag"),
+            ("TRE-RJ barrou a candidatura", marca(P["s7"], "barrado"), "tit"),
+            ("por indícios de ligação com o crime organizado", marca(P["s7"], "indícios"), "sub")], pb=True),
+        "s8": lambda t, d: cena_final(t, d, [
             ("Defesa não se manifestou", 0.0), ("Câmara não vai comentar", marca(P["s8"], "Câmara"))],
-            ["A CÂMARA TEM QUE", "AFASTAR O", "VEREADOR?"], marca(P["s8"], "aí")),
+            ["A CÂMARA TEM", "QUE AFASTAR O", "VEREADOR?"], marca(P["s8"], "aí")),
     }
 
 
@@ -224,7 +301,7 @@ def legenda(P, inicios, caminho):
               "[V4+ Styles]",
               "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
               "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-              "Style: L,Saira ExtraBold,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,60,60,330,1",
+              "Style: L,Saira ExtraBold,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,60,60,250,1",
               "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     for sid, t0 in inicios.items():
         pal = P[sid]
@@ -236,10 +313,14 @@ def legenda(P, inicios, caminho):
                 blocos.append(cur); cur = []
         if cur:
             blocos.append(cur)
-        for b in blocos:
+        for k, b in enumerate(blocos):
+            prox = blocos[k + 1][0]["s"] if k + 1 < len(blocos) else None
             for i, p in enumerate(b):
                 ini = t0 + p["s"]
-                fim = t0 + (b[i + 1]["s"] if i + 1 < len(b) else p["e"] + 0.15)
+                if i + 1 < len(b):
+                    fim = t0 + b[i + 1]["s"]
+                else:
+                    fim = t0 + (min(p["e"] + 0.15, prox) if prox is not None else p["e"] + 0.15)
                 txt = " ".join(("{\\c&H3CD2FF&}" + q["w"].upper() + "{\\c&HFFFFFF&}") if j == i else q["w"].upper()
                                for j, q in enumerate(b))
                 linhas.append(f"Dialogue: 0,{ass_tempo(ini)},{ass_tempo(fim)},L,,0,0,0,,{txt}")
