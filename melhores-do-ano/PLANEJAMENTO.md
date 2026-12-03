@@ -219,3 +219,4 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
   `tools/melhores_do_ano_resultado.py`. Tempos e conferência da narração: `tools/tempos_narracao.py` (com `--ipa`).
 - TTS: instrução longa no estilo fez o Gemini LER as instruções. Funcionou com o estilo entre colchetes
   "[INSTRUÇÕES DE LOCUÇÃO, NÃO LEIA EM VOZ ALTA: ...] Leia em voz alta apenas o texto a seguir".
+- Feed O1–O4 agendado no mLabs para 3/12 às 21h (Instagram + Facebook, rótulo de IA no Instagram); legenda: 'enfrenta quem vencer o duelo entre X e Y' nas quartas, resultado sexta (4) às 21h.
