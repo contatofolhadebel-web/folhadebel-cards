@@ -359,6 +359,11 @@ def main():
                            "-r", str(FPS), "-i", "-", "-i", str(audio),
                            "-vf", f"subtitles={ass}:fontsdir={FONTES}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
                            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", str(bruto)], stdin=subprocess.PIPE)
+    sys.path.insert(0, str(RAIZ / "tools")); sys.path.insert(0, str(D))
+    from explicativo import Explicativo
+    import cenas_explicativas as CE
+    EXP = {sid: f(P[sid]) for sid, f in CE.CENAS.items()}
+    ex = Explicativo().__enter__()
     ordem = [s["id"] for s in R]
     n = int(total * FPS)
     for i in range(n):
@@ -369,12 +374,13 @@ def main():
                 atual = sid
         tl = tt - inicios[atual]
         dur = durs[atual]
-        ff.stdin.write(C[atual](max(0.0, tl), dur).tobytes())
+        quadro = ex.quadro(EXP[atual], max(0.0, tl)) if atual in EXP else C[atual](max(0.0, tl), dur)
+        ff.stdin.write(quadro.tobytes())
         if i % (FPS * 10) == 0:
             print(f"  {tt:.0f}s / {total:.0f}s", flush=True)
     ff.stdin.close(); ff.wait()
+    ex.__exit__(None, None, None)
 
-    sys.path.insert(0, str(RAIZ / "tools"))
     import reels
     camadas = D / "camadas"
     final = D / "reels_vaguinho.mp4"
