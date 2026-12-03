@@ -2,15 +2,15 @@
 """Repórter virtual da Folha de Bel: sincroniza a boca da repórter com uma narração (lip sync).
 
 Usa o MuseTalk 1.5 (MIT, Tencent Music) rodando em CPU, numa versão enxuta:
-- rosto achado pelo detector Haar do OpenCV (no lugar do mmpose/DWPose);
-- máscara suave de boca e queixo (no lugar do modelo de face parsing).
+- 68 pontos do rosto pelo face-alignment (no lugar do mmpose/DWPose), mesmo recorte do MuseTalk;
+- máscara suave dentro do contorno da mandíbula (no lugar do modelo de face parsing).
 
 O vídeo base (a repórter olhando para a câmera) é repetido em vai-e-volta até cobrir a narração.
 
 Precisa de:
   - código do MuseTalk:  git clone https://github.com/TMElyralab/musetalk  (MUSETALK_DIR)
   - pesos em MUSETALK_MODELS: musetalkV15/{musetalk.json,unet.pth}, sd-vae/, whisper/ (whisper-tiny)
-  - venv com torch (CPU), diffusers, transformers, einops, librosa, soundfile, opencv-python-headless<5
+  - venv com torch (CPU), diffusers, transformers, einops, librosa, soundfile, opencv-python-headless<5, face-alignment
 
   python tools/reporter_lipsync.py --video base.mp4 --audio narracao.wav --out saida.mp4
 """
@@ -35,39 +35,47 @@ def ler_frames(video):
     return frames, fps
 
 
-def caixas_rosto(frames):
-    """Caixa no formato do MuseTalk: do meio do nariz para cima na mesma distância até o queixo."""
-    det = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-    brutas, ultima = [], None
+def pontos_rosto(frames):
+    """68 pontos do rosto (padrão iBUG) em cada quadro, suavizados no tempo para a boca não tremer."""
+    import face_alignment
+    fa = face_alignment.FaceAlignment(face_alignment.LandmarksType.TWO_D, device="cpu")
+    pts, ultimo = [], None
     for f in frames:
-        g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
-        fs = det.detectMultiScale(g, 1.1, 5, minSize=(80, 80))
-        if len(fs):
-            ultima = max(fs, key=lambda r: r[2] * r[3])
-        if ultima is None:
+        r = fa.get_landmarks(f[:, :, ::-1])
+        if r:
+            ultimo = max(r, key=lambda p: np.ptp(p[:, 0]) * np.ptp(p[:, 1]))
+        if ultimo is None:
             raise SystemExit("nenhum rosto encontrado no vídeo base")
-        brutas.append(ultima)
-    b = np.array(brutas, dtype=float)
-    # suaviza a caixa ao longo do tempo para a boca não tremer
-    k = 7
-    pad = np.pad(b, ((k // 2, k // 2), (0, 0)), mode="edge")
-    b = np.stack([pad[i:i + k].mean(0) for i in range(len(brutas))])
-    caixas = []
-    H = frames[0].shape[0]
-    for x, y, w, h in b:
-        nariz, queixo = y + 0.62 * h, y + 1.08 * h
-        y1 = max(0, int(nariz - (queixo - nariz)))
-        y2 = min(H, int(queixo) + 10)
-        caixas.append((int(x), y1, int(x + w), y2))
-    return caixas
+        pts.append(ultimo)
+    p = np.array(pts, dtype=float)
+    k = 5
+    pad = np.pad(p, ((k // 2, k // 2), (0, 0), (0, 0)), mode="edge")
+    return np.stack([pad[i:i + k].mean(0) for i in range(len(pts))])
 
 
-def mascara_boca(w, h):
-    """Máscara suave cobrindo a metade de baixo do rosto (boca, bochechas e queixo)."""
+def caixa_musetalk(lm, H, margem=10):
+    """Mesmo recorte do MuseTalk 1.5: do nariz para cima na mesma distância do nariz ao queixo."""
+    meio = lm[29, 1]
+    dist = lm[:, 1].max() - meio
+    y1 = int(max(0, meio - dist))
+    x1, x2 = int(lm[:, 0].min()), int(lm[:, 0].max())
+    y2 = int(min(H, lm[:, 1].max() + margem))
+    return x1, y1, x2, y2
+
+
+def mascara_boca(lm, caixa):
+    """Máscara suave dentro do contorno da mandíbula, da altura do nariz para baixo."""
+    x1, y1, x2, y2 = caixa
+    w, h = x2 - x1, y2 - y1
     m = np.zeros((h, w), np.float32)
-    cv2.ellipse(m, (w // 2, int(h * 0.70)), (int(w * 0.40), int(h * 0.33)), 0, 0, 360, 1.0, -1)
-    m[: int(h * 0.45)] = 0
-    m = cv2.GaussianBlur(m, (0, 0), sigmaX=w * 0.05)
+    topo = lm[33, 1] - 0.15 * (lm[8, 1] - lm[33, 1])  # um pouco acima da base do nariz
+    contorno = [(lm[i, 0], max(lm[i, 1], topo)) for i in range(2, 15)]
+    contorno += [(lm[14, 0], topo), (lm[2, 0], topo)]
+    poly = np.array([(px - x1, py - y1) for px, py in contorno], np.int32)
+    cv2.fillPoly(m, [poly], 1.0)
+    # encolhe um pouco e suaviza a borda para não marcar a junção
+    m = cv2.erode(m, np.ones((5, 5), np.uint8), iterations=max(1, w // 60))
+    m = cv2.GaussianBlur(m, (0, 0), sigmaX=max(2, w * 0.03))
     return m[..., None]
 
 
@@ -96,7 +104,9 @@ def main():
     whisper = WhisperModel.from_pretrained(os.path.join(MODELS, "whisper")).to(dev).eval()
 
     frames, fps = ler_frames(x.video)
-    caixas = caixas_rosto(frames)
+    H0 = frames[0].shape[0]
+    pts = pontos_rosto(frames)
+    caixas = [caixa_musetalk(lm, H0) for lm in pts]
     print(f"{len(frames)} quadros a {fps:.0f} fps, modelos em {time.time()-t0:.0f}s", flush=True)
 
     with torch.no_grad():
@@ -109,6 +119,7 @@ def main():
             latentes.append(vae.get_latents_for_unet(crop))
         # vai-e-volta para cobrir narrações maiores que o vídeo base
         frames_c, caixas_c, lat_c = frames + frames[::-1], caixas + caixas[::-1], latentes + latentes[::-1]
+        pts_c = list(pts) + list(pts[::-1])
 
         Hh, Ww = frames[0].shape[:2]
         tmp = x.out + ".semaudio.mp4"
@@ -123,7 +134,7 @@ def main():
                 x1, y1, x2, y2 = caixas_c[i % len(caixas_c)]
                 base = frames_c[i % len(frames_c)].copy()
                 r = cv2.resize(rosto.astype(np.uint8), (x2 - x1, y2 - y1))
-                m = mascara_boca(x2 - x1, y2 - y1)
+                m = mascara_boca(pts_c[i % len(pts_c)], (x1, y1, x2, y2))
                 reg = base[y1:y2, x1:x2].astype(np.float32)
                 base[y1:y2, x1:x2] = (r * m + reg * (1 - m)).astype(np.uint8)
                 ff.stdin.write(base.tobytes())
