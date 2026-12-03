@@ -220,3 +220,4 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 - TTS: instrução longa no estilo fez o Gemini LER as instruções. Funcionou com o estilo entre colchetes
   "[INSTRUÇÕES DE LOCUÇÃO, NÃO LEIA EM VOZ ALTA: ...] Leia em voz alta apenas o texto a seguir".
 - Feed O1–O4 agendado no mLabs para 3/12 às 21h (Instagram + Facebook, rótulo de IA no Instagram); legenda: 'enfrenta quem vencer o duelo entre X e Y' nas quartas, resultado sexta (4) às 21h.
+- Reels de fechamento da preliminar agendado no mLabs para 3/12 às 21h (IG Reels 372907496, FB Reels 372907497, TikTok 372907498), rótulo de IA e marcação de 13 vereadores. Capa a trocar manualmente no mLabs.
