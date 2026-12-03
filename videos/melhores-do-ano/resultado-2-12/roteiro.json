@@ -1,0 +1,38 @@
+{
+ "cenas": [
+  {"tipo": "titulo", "fundo": "camara", "kicker": "Melhores do Ano · 2º dia", "titulo": "Fim da preliminar",
+   "sub": "Os vencedores", "sub_em": "os vencedores da segunda noite são"},
+  {"tipo": "retratos", "de": "Nuna", "itens": [
+   {"nome": "Nuna", "rotulo": "Venceu o P6", "em": "Nuna"},
+   {"nome": "Teixeira do Carvão", "rotulo": "Venceu o P7", "em": "Teixeira do Carvão"},
+   {"nome": "Markinho Gandra", "rotulo": "Venceu o P8", "em": "Markinho Gandra"},
+   {"nome": "Juninho do Pica-Pau", "rotulo": "Venceu o P9", "em": "Juninho do Pica-Pau"}]},
+  {"tipo": "grade", "de": "Eles se juntam", "kicker": "Os 9 classificados da preliminar",
+   "nomes": ["Marcio Franco", "Julio Piu", "Amigo Binho", "Alex Abençoado", "Marcelo Irineu",
+             "Nuna", "Teixeira do Carvão", "Markinho Gandra", "Juninho do Pica-Pau"]},
+  {"tipo": "titulo", "de": "E agora entram na disputa", "fundo": "navy", "kicker": "Vaga direto pela votação no feed",
+   "titulo": "Os 7 cabeças de chave", "sub": "Entram nas oitavas", "sub_em": "E agora entram na disputa+1.6"},
+  {"tipo": "arte", "de": "E agora entram na disputa+4.2", "src": "stories/melhores-do-ano/02-classificados.jpg"},
+  {"tipo": "retratos", "de": "Telminho", "itens": [
+   {"nome": "Telminho", "rotulo": "Cabeça de chave · 1/7", "em": "Telminho"},
+   {"nome": "Sidney Canella", "rotulo": "Cabeça de chave · 2/7", "em": "Sidney Canella"},
+   {"nome": "Ribeiro", "rotulo": "Cabeça de chave · 3/7", "em": "Ribeiro"},
+   {"nome": "Regina do Valtinho", "rotulo": "Cabeça de chave · 4/7", "em": "Regina do Valtinho"},
+   {"nome": "Dudino Meneses", "rotulo": "Cabeça de chave · 5/7", "em": "Dudino Meneses"},
+   {"nome": "André Feijão", "rotulo": "Cabeça de chave · 6/7", "em": "André Feijão"},
+   {"nome": "Igo Menezes", "rotulo": "Cabeça de chave · 7/7", "em": "Igo Menezes"}]},
+  {"tipo": "titulo", "de": "Hoje começam as oitavas", "fundo": "navy", "kicker": "Hoje · 3/12",
+   "titulo": "Oitavas de final", "sub": "4 duelos", "sub_em": "Hoje começam as oitavas+1.8"},
+  {"tipo": "duelos", "de": "Telminho contra Marcio Franco", "itens": [
+   {"cod": "O1", "em": "Telminho contra Marcio Franco"},
+   {"cod": "O2", "em": "Sidney Canella contra Julio Piu"},
+   {"cod": "O3", "em": "Ribeiro contra Amigo Binho"},
+   {"cod": "O4", "em": "Regina do Valtinho contra Alex Abençoado"}]},
+  {"tipo": "lista", "de": "Amanhã tem mais quatro duelos", "kicker": "Amanhã · 4/12", "titulo": "Fecham as oitavas",
+   "itens": ["Dudino Meneses x Marcelo Irineu", "André Feijão x Nuna", "Igo Menezes x Teixeira do Carvão",
+             "Markinho Gandra x Juninho do Pica-Pau"]},
+  {"tipo": "stories", "de": "Os duelos de hoje", "kicker": "Vote agora", "titulo": "Duelos de hoje nos stories",
+   "sub": "Enquete aberta por 24 horas", "codigos": ["O1", "O2", "O3", "O4"]},
+  {"tipo": "fim", "de": "Vote e siga"}
+ ]
+}

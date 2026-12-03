@@ -47,24 +47,24 @@ Teixeira do Carvão · Tuninho Medeiros · Vitor do Gelo
 | P3 | 1/12 | Amigo Binho | Rodrigo com a Força do Povo | **Amigo Binho** |
 | P4 | 1/12 | Alex Abençoado | Anjinho (Angelo Ramos) | **Alex Abençoado** |
 | P5 | 1/12 | Rodrigo Gomes | Marcelo Irineu | **Marcelo Irineu** |
-| P6 | 2/12 | Matheus Igual a Você | Nuna | |
-| P7 | 2/12 | Teixeira do Carvão | Vitor do Gelo | |
-| P8 | 2/12 | Filippe Jesus | Markinho Gandra | |
-| P9 | 2/12 | Juninho do Pica-Pau | Henrique Farofa | |
+| P6 | 2/12 | Matheus Igual a Você | Nuna | **Nuna** |
+| P7 | 2/12 | Teixeira do Carvão | Vitor do Gelo | **Teixeira do Carvão** |
+| P8 | 2/12 | Filippe Jesus | Markinho Gandra | **Markinho Gandra** |
+| P9 | 2/12 | Juninho do Pica-Pau | Henrique Farofa | **Juninho do Pica-Pau** |
 
-**Oitavas (proposta, confirmar):** cada classificado direto enfrenta um vencedor da preliminar.
+**Oitavas (confirmado em 3/12):** cada classificado direto enfrenta um vencedor da preliminar.
 Os dois vencedores restantes se enfrentam entre si.
 
 | Duelo | Dia | Confronto |
 |---|---|---|
-| O1 | 3/12 | Telminho x vencedor P1 |
-| O2 | 3/12 | Sidney Canella x vencedor P2 |
-| O3 | 3/12 | Ribeiro x vencedor P3 |
-| O4 | 3/12 | Regina do Valtinho x vencedor P4 |
-| O5 | 4/12 | Dudino Meneses x vencedor P5 |
-| O6 | 4/12 | André Feijão x vencedor P6 |
-| O7 | 4/12 | Igo Menezes x vencedor P7 |
-| O8 | 4/12 | vencedor P8 x vencedor P9 |
+| O1 | 3/12 | Telminho x Marcio Franco |
+| O2 | 3/12 | Sidney Canella x Julio Piu |
+| O3 | 3/12 | Ribeiro x Amigo Binho |
+| O4 | 3/12 | Regina do Valtinho x Alex Abençoado |
+| O5 | 4/12 | Dudino Meneses x Marcelo Irineu |
+| O6 | 4/12 | André Feijão x Nuna |
+| O7 | 4/12 | Igo Menezes x Teixeira do Carvão |
+| O8 | 4/12 | Markinho Gandra x Juninho do Pica-Pau |
 
 **Quartas:** Q1 = O1 x O2 · Q2 = O3 x O4 (5/12) · Q3 = O5 x O6 · Q4 = O7 x O8 (6/12)
 **Semifinal:** S1 = Q1 x Q2 (7/12) · S2 = Q3 x Q4 (8/12)
@@ -77,7 +77,6 @@ Os dois vencedores restantes se enfrentam entre si.
 3. **21h do dia seguinte:** story com os resultados + novos duelos. Atualizar a tabela acima.
 
 ## Pendências (decidir)
-- Confirmar o cruzamento das oitavas proposto acima.
 - Regra de empate na enquete (ex.: vence quem estava à frente às 20h59, ou desempate por votos no feed).
   **Decidir antes do resultado de 2/12 às 21h.**
 
@@ -205,3 +204,18 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
   TTS: o Gemini tende a falar "Dudinho"; resolveu pôr no estilo "o nome 'Dudino' se pronuncia Du-DI-no,
   com N simples" e conferir o trecho com transcrição em IPA.
 - Reels de resultado agendado no mLabs para 2/12 às 21h (IG Reels com 16 marcações e rótulo de IA, FB Reels, TikTok).
+
+## Status em 3/12
+- Resultados de 2/12 na tabela: Nuna, Teixeira do Carvão, Markinho Gandra, Juninho do Pica-Pau. Oitavas confirmadas.
+- Regra de empate: o usuário vai decidir depois.
+- Retratos IA dos 7 cabeças de chave (só foto oficial, `--so-oficial --versoes 2`). Escolhidos: Telminho v1,
+  Sidney v1, Ribeiro v2, Regina v2, Dudino v1 (salvo como `dudino-meneses.png`), André v1, Igo v1.
+  Painéis: `fotos/melhores-do-ano/ia/_painel-3-12-a.jpg` e `-b.jpg`.
+- O1–O8 em `DUELOS` (tools/melhores_do_ano_duelos.py). Rodapé das oitavas: "O vencedor enfrenta nas quartas X ou Y".
+- Prontos para 3/12: stories `stories/melhores-do-ano/duelos/o1-ia.jpg` .. `o4-ia.jpg` (e `-guias`) e cards
+  `cards/melhores-do-ano/o1-ia.jpg` .. `o4-ia.jpg`. Para 4/12 basta `--dia 4/12` (retratos já prontos).
+- Reels de fechamento da preliminar: `videos/melhores-do-ano/resultado-2-12/reels-resultado.mp4` (62 s) e `capa-reels.jpg`.
+- Gerador do reels agora lê `roteiro.json` (cenas presas a trechos da narração); ver docstring de
+  `tools/melhores_do_ano_resultado.py`. Tempos e conferência da narração: `tools/tempos_narracao.py` (com `--ipa`).
+- TTS: instrução longa no estilo fez o Gemini LER as instruções. Funcionou com o estilo entre colchetes
+  "[INSTRUÇÕES DE LOCUÇÃO, NÃO LEIA EM VOZ ALTA: ...] Leia em voz alta apenas o texto a seguir".

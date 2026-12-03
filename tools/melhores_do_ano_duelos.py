@@ -45,6 +45,15 @@ DUELOS = {
     "P7": ("2/12", "Teixeira do Carvão", "Vitor do Gelo", "Igo Menezes"),
     "P8": ("2/12", "Filippe Jesus", "Markinho Gandra", "o vencedor do P9"),
     "P9": ("2/12", "Juninho do Pica-Pau", "Henrique Farofa", "o vencedor do P8"),
+    # Oitavas (cruzamento confirmado em 3/12); 4º campo = adversário nas quartas
+    "O1": ("3/12", "Telminho", "Marcio Franco", "Sidney Canella ou Julio Piu"),
+    "O2": ("3/12", "Sidney Canella", "Julio Piu", "Telminho ou Marcio Franco"),
+    "O3": ("3/12", "Ribeiro", "Amigo Binho", "Regina do Valtinho ou Alex Abençoado"),
+    "O4": ("3/12", "Regina do Valtinho", "Alex Abençoado", "Ribeiro ou Amigo Binho"),
+    "O5": ("4/12", "Dudino Meneses", "Marcelo Irineu", "André Feijão ou Nuna"),
+    "O6": ("4/12", "André Feijão", "Nuna", "Dudino Meneses ou Marcelo Irineu"),
+    "O7": ("4/12", "Igo Menezes", "Teixeira do Carvão", "Markinho Gandra ou Juninho do Pica-Pau"),
+    "O8": ("4/12", "Markinho Gandra", "Juninho do Pica-Pau", "Igo Menezes ou Teixeira do Carvão"),
 }
 FASE = {"P": ("Preliminar", 9), "O": ("Oitavas de final", 8), "Q": ("Quartas de final", 4), "S": ("Semifinal", 2)}
 
@@ -85,7 +94,7 @@ def story(cod, guias=False, ia=False):
                 f'<div class="n"{tam}><span>{html.escape(n)}</span></div></div>')
     cabeca = "<br>" if prox.startswith("o vencedor") else "o cabeça de chave<br>"
     prox_txt = (f'O vencedor enfrenta {cabeca}<b>{html.escape(prox)}</b> nas oitavas'
-                if cod[0] == "P" else f'O vencedor avança e enfrenta <b>{html.escape(prox)}</b>')
+                if cod[0] == "P" else f'O vencedor enfrenta nas quartas<br><b>{html.escape(prox)}</b>')
     caixa = ('<div class="enq g">ENQUETE</div>' if guias else '<div class="enq"></div>')
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{m.css()}
 .s{{background:#0a0a0a}}
