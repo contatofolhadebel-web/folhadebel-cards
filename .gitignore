@@ -3,3 +3,4 @@ tools/out/
 # intermediários do lip sync da repórter virtual
 *.semaudio.mp4
 __pycache__/
+reporter/vaguinho/tmp/
