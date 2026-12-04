@@ -1,0 +1,29 @@
+{
+ "tempos": {
+  "Saíram os primeiros": 0.08,
+  "E os cabeças de chave": 5.1,
+  "Telminho (1ª vez)": 8.56,
+  "Sidney Canella (1ª vez)": 9.52,
+  "Ribeiro (1ª vez)": 10.74,
+  "Regina do Valtinho (1ª vez)": 11.85,
+  "Nas quartas": 14.34,
+  "Hoje tem mais quatro duelos": 19.46,
+  "Dudino Meneses contra Marcelo Irineu": 22.02,
+  "André Feijão contra Nuna": 24.46,
+  "Igo Menezes contra Teixeira do Carvão": 26.17,
+  "Markinho Gandra contra Juninho do Pica-Pau": 28.4,
+  "Atenção": 31.06,
+  "Os duelos de hoje": 36.14,
+  "Vote e siga": 40.81
+ },
+ "transcricao": "Saíram os primeiros resultados das oitavas de final do Melhores do Ano da Folha de Bel! E os cabeças de chave fizeram valer o favoritismo: Telminho, Sidney Canella, Ribeiro e Regina do Valtinho tão nas quartas de final. Nas quartas, Telminho enfrenta Sidney Canella, e Ribeiro enfrenta Regina do Valtinho. Hoje tem mais quatro duelos pra fechar as oitavas: Dudino Meneses contra Marcelo Irineu, André Feijão contra Nuna, Igo Menezes contra Teixeira do Carvão, e Markinho Gandra contra Juninho do Pica-Pau. Atenção: pra evitar bots e robôs, só valem os votos de quem segue a Folha de Bel. Os duelos de hoje já estão nos nossos stories, com enquete aberta por 24 horas. Vote e siga a Folha de Bel!",
+ "problemas": [
+  "\"estão nas quartas\" foi falado como \"tão nas quartas\"",
+  "\"para fechar\" foi falado como \"pra fechar\"",
+  "\"para evitar\" foi falado como \"pra evitar\""
+ ],
+ "duracao": 42.831667,
+ "ipa": {
+  "21.5:24.5": "a.zoj.ˈta.vɐz du ˈdʒi.nu me.ˈne.zis ˈkõ.tɾɐ maʁ.ˈsɛ.lu i.ɾi.ˈnew"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "tempos": {
+  "Saíram os primeiros": 0.0,
+  "E teve surpresa": 5.86,
+  "Marcio Franco (1ª vez)": 7.15,
+  "Também estão nas quartas": 12.46,
+  "Sidney Canella (1ª vez)": 14.48,
+  "Ribeiro (1ª vez)": 15.65,
+  "Regina do Valtinho (1ª vez)": 16.63,
+  "Nas quartas": 18.15,
+  "Hoje tem mais quatro duelos": 24.18,
+  "Dudino Meneses contra Marcelo Irineu": 27.26,
+  "André Feijão contra Nuna": 30.02,
+  "Igo Menezes contra Teixeira do Carvão": 31.43,
+  "Markinho Gandra contra Juninho do Pica-Pau": 33.84,
+  "Atenção": 36.63,
+  "Os duelos de hoje": 42.06,
+  "Vote e siga": 46.85
+ },
+ "transcricao": "Saíram os primeiros resultados das oitavas de final do Melhores do Ano, da Folha de Bel. E teve surpresa: Marcio Franco, que veio da preliminar, eliminou o cabeça de chave Telminho. Também estão nas quartas de final: Sidney Canella, Ribeiro e Regina do Valtinho. Nas quartas, Marcio Franco enfrenta Sidney Canella e Ribeiro enfrenta Regina do Valtinho. Hoje tem mais quatro duelos pra fechar as oitavas: Dudino Meneses contra Marcelo Irineu, André Feijão contra Nuna, Igo Menezes contra Teixeira do Carvão, e Markinho Gandra contra Juninho do Pica-Pau. Atenção: pra evitar bots e robôs, só valem os votos de quem segue a Folha de Bel. Os duelos de hoje já tão nos nossos stories, com enquete aberta por 24 horas. Vote e siga a Folha de Bel!",
+ "problemas": [
+  "\"para fechar\" foi falado como \"pra fechar\"",
+  "\"para evitar\" foi falado como \"pra evitar\"",
+  "\"já estão\" foi falado como \"já tão\""
+ ],
+ "duracao": 49.321667,
+ "ipa": {
+  "26:34": "pɾa fe.ˈʃa.zoj.ˈta.vɐs ˈdʒi.nu me.ˈne.zis ˈkõ.tɾɐ maʁ.ˈsɛ.lu i.ɾi.ˈnew ɐ̃.ˈdɾɛ fej.ˈʒɐ̃w̃ ˈkõ.tɾɐ ˈnu.nɐ ˈi.gu me.ˈne.zis ˈkõ.tɾɐ tej.ˈʃej.ɾɐ du kaʁ.ˈvɐ̃w̃ i ˈmaʁ"
+ }
+}

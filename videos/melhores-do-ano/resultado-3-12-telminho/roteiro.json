@@ -1,0 +1,101 @@
+{
+ "cenas": [
+  {
+   "tipo": "titulo",
+   "fundo": "camara",
+   "kicker": "Melhores do Ano · Oitavas",
+   "titulo": "Primeiros resultados",
+   "sub": "Favoritismo confirmado",
+   "sub_em": "E os cabeças de chave"
+  },
+  {
+   "tipo": "retratos",
+   "de": "Telminho (1ª vez)",
+   "itens": [
+    {
+     "nome": "Telminho",
+     "rotulo": "Venceu o O1",
+     "em": "Telminho (1ª vez)"
+    },
+    {
+     "nome": "Sidney Canella",
+     "rotulo": "Venceu o O2",
+     "em": "Sidney Canella (1ª vez)"
+    },
+    {
+     "nome": "Ribeiro",
+     "rotulo": "Venceu o O3",
+     "em": "Ribeiro (1ª vez)"
+    },
+    {
+     "nome": "Regina do Valtinho",
+     "rotulo": "Venceu o O4",
+     "em": "Regina do Valtinho (1ª vez)"
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "de": "Nas quartas",
+   "kicker": "Sábado · 5/12",
+   "titulo": "Quartas de final",
+   "itens": [
+    "Telminho x Sidney Canella",
+    "Ribeiro x Regina do Valtinho"
+   ]
+  },
+  {
+   "tipo": "titulo",
+   "de": "Hoje tem mais quatro duelos",
+   "fundo": "navy",
+   "kicker": "Hoje · 4/12",
+   "titulo": "Oitavas de final",
+   "sub": "4 duelos",
+   "sub_em": "Hoje tem mais quatro duelos+1.2"
+  },
+  {
+   "tipo": "duelos",
+   "de": "Dudino Meneses contra Marcelo Irineu",
+   "itens": [
+    {
+     "cod": "O5",
+     "em": "Dudino Meneses contra Marcelo Irineu"
+    },
+    {
+     "cod": "O6",
+     "em": "André Feijão contra Nuna"
+    },
+    {
+     "cod": "O7",
+     "em": "Igo Menezes contra Teixeira do Carvão"
+    },
+    {
+     "cod": "O8",
+     "em": "Markinho Gandra contra Juninho do Pica-Pau"
+    }
+   ]
+  },
+  {
+   "tipo": "arte",
+   "de": "Atenção",
+   "src": "stories/melhores-do-ano/06-aviso-so-seguidores.jpg"
+  },
+  {
+   "tipo": "stories",
+   "de": "Os duelos de hoje",
+   "kicker": "Vote agora",
+   "titulo": "Duelos de hoje nos stories",
+   "sub": "Enquete aberta por 24 horas",
+   "codigos": [
+    "O5",
+    "O6",
+    "O7",
+    "O8"
+   ]
+  },
+  {
+   "tipo": "fim",
+   "de": "Vote e siga"
+  }
+ ]
+}

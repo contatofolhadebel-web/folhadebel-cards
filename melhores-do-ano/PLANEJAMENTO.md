@@ -221,3 +221,10 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
   "[INSTRUÇÕES DE LOCUÇÃO, NÃO LEIA EM VOZ ALTA: ...] Leia em voz alta apenas o texto a seguir".
 - Feed O1–O4 agendado no mLabs para 3/12 às 21h (Instagram + Facebook, rótulo de IA no Instagram); legenda: 'enfrenta quem vencer o duelo entre X e Y' nas quartas, resultado sexta (4) às 21h.
 - Reels de fechamento da preliminar agendado no mLabs para 3/12 às 21h (IG Reels 372907496, FB Reels 372907497, TikTok 372907498), rótulo de IA e marcação de 13 vereadores. Capa a trocar manualmente no mLabs.
+
+## Status em 4/12
+- Resultados de 3/12: O2 Sidney Canella, O3 Ribeiro, O4 Regina do Valtinho. **O1 (Telminho x Marcio Franco) ainda indefinido** (disputa apertada).
+- Quartas (5/12): Q1 = vencedor do O1 x Sidney Canella · Q2 = Ribeiro x Regina do Valtinho.
+- Stories O5–O8 gerados; feed O5–O8 agendado no mLabs para 4/12 às 21h (IG + FB), legenda com aviso "só valem os votos de quem segue a @folhadebel".
+- Reels de resultado em duas versões: `videos/melhores-do-ano/resultado-3-12-telminho/` e `resultado-3-12-marcio/` (narração, tempos, roteiro, vídeo, capa). Usar a versão do vencedor do O1.
+- Story de aviso `stories/melhores-do-ano/06-aviso-so-seguidores.jpg` (regra nova: só votos de seguidores).
