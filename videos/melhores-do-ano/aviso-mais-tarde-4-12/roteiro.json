@@ -1,0 +1,15 @@
+{"cenas": [
+ {"tipo": "titulo", "fundo": "camara", "kicker": "Melhores do Ano · Oitavas", "titulo": "Atenção!",
+  "sub": "Duelos de hoje mais tarde", "sub_em": "Os duelos de hoje+1.5"},
+ {"tipo": "textos", "de": "Já passamos de seis mil visualizações", "itens": [
+  {"texto": "+6 mil", "tarja": true, "tam": 170, "altura": 250, "em": "Já passamos de seis mil visualizações+0.5"},
+  {"texto": "visualizações", "tam": 80, "altura": 200, "em": "Já passamos de seis mil visualizações+1.2"},
+  {"texto": "+6 mil", "tarja": true, "tam": 170, "altura": 250, "em": "e seis mil votos"},
+  {"texto": "votos nas enquetes", "tam": 80, "altura": 200, "em": "e seis mil votos+0.6"}]},
+ {"tipo": "duelos", "de": "E ainda tem duelo muito acirrado", "itens": [
+  {"cod": "O1", "em": "E ainda tem duelo muito acirrado"}]},
+ {"tipo": "titulo", "de": "Por isso", "fundo": "navy", "kicker": "Resultado", "titulo": "Último minuto",
+  "sub": "Quem são os vencedores?", "sub_em": "Por isso+2.4"},
+ {"tipo": "titulo", "de": "Obrigado pelo carinho", "fundo": "navy", "kicker": "Folha de Bel", "titulo": "Obrigado pelo carinho!"},
+ {"tipo": "fim", "de": "Siga a Folha de Bel"}
+]}

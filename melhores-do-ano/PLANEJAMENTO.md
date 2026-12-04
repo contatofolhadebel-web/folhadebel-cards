@@ -228,3 +228,4 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 - Stories O5–O8 gerados; feed O5–O8 agendado no mLabs para 4/12 às 21h (IG + FB), legenda com aviso "só valem os votos de quem segue a @folhadebel".
 - Reels de resultado em duas versões: `videos/melhores-do-ano/resultado-3-12-telminho/` e `resultado-3-12-marcio/` (narração, tempos, roteiro, vídeo, capa). Usar a versão do vencedor do O1.
 - Story de aviso `stories/melhores-do-ano/06-aviso-so-seguidores.jpg` (regra nova: só votos de seguidores).
+- Story em vídeo 'duelos de hoje mais tarde' (+6 mil visualizações e votos, O1 acirrado): `videos/melhores-do-ano/aviso-mais-tarde-4-12/`.
