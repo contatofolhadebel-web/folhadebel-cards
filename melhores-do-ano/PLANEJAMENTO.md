@@ -223,10 +223,10 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 - Reels de fechamento da preliminar agendado no mLabs para 3/12 às 21h (IG Reels 372907496, FB Reels 372907497, TikTok 372907498), rótulo de IA e marcação de 13 vereadores. Capa a trocar manualmente no mLabs.
 
 ## Status em 4/12
-- Resultados de 3/12: O2 Sidney Canella, O3 Ribeiro, O4 Regina do Valtinho. O1 Telminho, por 381 a 374 (7 votos de diferença; story com 4.463 visualizações).
+- Resultados de 3/12: O2 Sidney Canella, O3 Ribeiro, O4 Regina do Valtinho. O1 Telminho, por 385 a 376 (9 votos de diferença, placar final; story com 4.463 visualizações).
 - Quartas (5/12): Q1 = Telminho x Sidney Canella · Q2 = Ribeiro x Regina do Valtinho.
 - Stories O5–O8 gerados; feed O5–O8 foi agendado para 4/12 às 21h (IG + FB) e depois retirado a pedido (duelos vão abrir mais tarde; reagendar quando houver horário), legenda com aviso "só valem os votos de quem segue a @folhadebel".
 - Reels de resultado em duas versões: `videos/melhores-do-ano/resultado-3-12-telminho/` e `resultado-3-12-marcio/` (narração, tempos, roteiro, vídeo, capa). Usar a versão do vencedor do O1.
 - Story de aviso `stories/melhores-do-ano/06-aviso-so-seguidores.jpg` (regra nova: só votos de seguidores).
 - Story em vídeo 'duelos de hoje mais tarde' (+6 mil visualizações e votos, O1 acirrado): `videos/melhores-do-ano/aviso-mais-tarde-4-12/`.
-- Card de feed do resultado do O1 (prints da enquete e das visualizações): `cards/melhores-do-ano/resultados/o1-telminho-7-votos.jpg`. Reels do dia 3: usar a versão Telminho.
+- Card de feed do resultado do O1 (prints da enquete e das visualizações): `cards/melhores-do-ano/resultados/o1-telminho-9-votos.jpg`. Reels do dia 3: usar a versão Telminho.
