@@ -230,3 +230,4 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 - Story de aviso `stories/melhores-do-ano/06-aviso-so-seguidores.jpg` (regra nova: só votos de seguidores).
 - Story em vídeo 'duelos de hoje mais tarde' (+6 mil visualizações e votos, O1 acirrado): `videos/melhores-do-ano/aviso-mais-tarde-4-12/`.
 - Card de feed do resultado do O1 (prints da enquete e das visualizações): `cards/melhores-do-ano/resultados/o1-telminho-9-votos.jpg`. Reels do dia 3: usar a versão Telminho.
+- Card do resultado do O1 agendado no mLabs para 4/12 às 21h10 (IG 373123809, FB 373123810).
