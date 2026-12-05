@@ -232,3 +232,4 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 - Card de feed do resultado do O1 (prints da enquete e das visualizações): `cards/melhores-do-ano/resultados/o1-telminho-9-votos.jpg`. Reels do dia 3: usar a versão Telminho.
 - Card do resultado do O1 agendado no mLabs para 4/12 às 21h10 (IG 373123809, FB 373123810).
 - Feed O5–O8 reagendado para 4/12 às 21h12 (IG 373123909/920/933/953, FB 373123910/921/934/954).
+- Reels do dia 3 (versão Telminho) agendado para 4/12 às 21h15 (IG Reels 373124378, FB Reels 373124379, TikTok 373124380). Capa a trocar no mLabs.
