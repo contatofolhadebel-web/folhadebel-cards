@@ -31,6 +31,9 @@ Regras da cena:
   Se o vídeo acabar antes, congela o último quadro. Cena de foto aproxima devagar.
 - sem "fala": usa de/ate e o áudio original em "volume" (padrão 1.0). Sem legenda na tela.
 - "crop" (w:h:x:y) recorta antes de encher a tela (tirar borda e marca d'água de outra página).
+- "cobrir" (vídeo de outro veículo): {"logo": [x, y, w, h], "baixo": y, "ate_fonte": seg} em pixels da tela
+  final (1080x1920). Apaga a logo (delogo), borra tudo abaixo de y e põe degradê escuro por cima (onde
+  entra a nossa legenda). "ate_fonte" = segundo do vídeo original em que as marcas deles somem.
 - "print": aparece por cima, com fundo escurecido e crédito, de "de_palavra" até "ate_palavra" + 1,6 s.
 
 Depois da base, chama reels.py (título, topo FOLHA, faixa FOLHADEBEL, assinatura) e cola a intro no fim.
@@ -157,6 +160,18 @@ def montar_print(p, pasta, n):
     saida = pasta / f"print{n}.png"; c.save(saida); return saida
 
 
+def degrade(y0, pasta):
+    """PNG com degradê escuro que começa 220 px acima de y0 e fica em 85% até o pé da tela."""
+    saida = pasta / f"degrade-{y0}.png"
+    if not saida.exists():
+        from PIL import Image
+        import numpy as np
+        a = np.clip((np.arange(H) - (y0 - 220)) / 260.0, 0, 1) * 0.85 * 255
+        rgba = np.zeros((H, W, 4), np.uint8); rgba[..., 3] = a.astype(np.uint8)[:, None]
+        Image.fromarray(rgba, "RGBA").save(saida)
+    return saida
+
+
 def legenda_ass(palavras, saida):
     """palavras: (texto, inicio, fim) já no tempo do vídeo."""
     paginas, cur, linhas = [], [], [[]]
@@ -231,7 +246,26 @@ def main():
             entradas += ["-i", c["arquivo"]]
             crop = f"crop={c['crop']}," if c.get("crop") else ""
             pad = f",tpad=stop_mode=clone:stop_duration={dur - fonte_dur + 0.1:.3f}" if fonte_dur < dur else ""
-            filtros.append(f"[{idx}:v]trim=start={de}:duration={min(dur, fonte_dur):.3f},setpts=PTS-STARTPTS,{crop}{COBRIR}{pad},trim=0:{dur:.3f}[v{n}]")
+            cob = c.get("cobrir")
+            saida_v = f"b{n}" if cob else f"v{n}"
+            filtros.append(f"[{idx}:v]trim=start={de}:duration={min(dur, fonte_dur):.3f},setpts=PTS-STARTPTS,{crop}{COBRIR}{pad},trim=0:{dur:.3f}[{saida_v}]")
+            if cob:
+                # tapa marca de outro veículo: logo (delogo) e tarja de título embaixo (borrão + degradê escuro)
+                ate = cob.get("ate_fonte")
+                en = f":enable='lt(t,{float(ate) - de:.2f})'" if ate is not None else ""
+                cur = f"b{n}"
+                if cob.get("logo"):
+                    x, y, w, h = cob["logo"]
+                    filtros.append(f"[{cur}]delogo=x={x}:y={y}:w={w}:h={h}{en}[l{n}]"); cur = f"l{n}"
+                if cob.get("baixo"):
+                    y0 = int(cob["baixo"])
+                    filtros.append(f"[{cur}]split[s{n}a][s{n}b];[s{n}b]crop={W}:{H - y0}:0:{y0},boxblur=28:3[s{n}c];"
+                                   f"[s{n}a][s{n}c]overlay=0:{y0}{en}[k{n}]"); cur = f"k{n}"
+                    entradas += ["-loop", "1", "-t", f"{dur:.3f}", "-i", degrade(y0, tmp)]
+                    i_g = sum(1 for x in entradas if x == "-i") - 1
+                    filtros.append(f"[{cur}][{i_g}:v]overlay=0:0,format=yuv420p[v{n}]")
+                else:
+                    filtros.append(f"[{cur}]null[v{n}]")
             vol = c.get("fundo", 0.18) if fala else c.get("volume", 1.0)
             if tem_audio(c["arquivo"]):
                 filtros.append(f"[{idx}:a]atrim=start={de}:duration={min(dur, fonte_dur):.3f},asetpts=PTS-STARTPTS,{AF},volume={vol},apad,atrim=0:{dur:.3f}[o{n}]")

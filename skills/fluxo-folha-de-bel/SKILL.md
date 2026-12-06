@@ -28,8 +28,9 @@ Guarde tudo num **objeto de pauta** único, que alimenta todas as etapas: tipo (
    Regras: atribuir o que vem de outras páginas ("segundo páginas da região"); fala de morador não vira afirmação nossa; não chamar ninguém de criminoso sem fonte oficial.
 3. **Checagem antes da voz:** pergunte **"Faço busca para conferir mortos, nomes e versão oficial?"** Se sim, confira os números e a grafia dos nomes antes de gerar a narração. Em 06/12/2026 a busca corrigiu "2 mortos" para 3 e "Michael" para Michel.
 4. **Voz:** padrão **Fernando** (carioca, ElevenLabs, modelo `eleven_v3`). As vozes antigas da conta e o modelo `multilingual_v2` soam robóticos. Se o usuário quiser trocar, gere prévias com `--so-vozes`. Para nome estrangeiro, use `"pronuncia"` no roteiro (ex.: `{"Michael": "Máicol"}`): a voz lê do jeito certo e a legenda mostra o nome original.
-5. **Print de outra página** (quando o usuário pedir): aparece por cima, com fundo escurecido e o crédito "Reprodução: Instagram @pagina", da palavra em que o nome é dito até o fim da frase. Corte o cabeçalho e os ícones do Instagram com `"recorte"`.
-6. **Montagem:** escreva o `roteiro.json` (modelo em `scripts/autoral-exemplo.json`) e rode
+5. **Vídeo de outro veículo** (quando é o único material): use `"cobrir"` na cena para apagar a logo (`"logo": [x, y, w, h]`), borrar e escurecer a tarja de título deles (`"baixo": y`) até o segundo em que somem (`"ate_fonte"`). Confira num frame antes de montar e dê o crédito da imagem original na legenda do post (ex.: "Imagens: Divulgação").
+6. **Print de outra página** (quando o usuário pedir): aparece por cima, com fundo escurecido e o crédito "Reprodução: Instagram @pagina", da palavra em que o nome é dito até o fim da frase. Corte o cabeçalho e os ícones do Instagram com `"recorte"`.
+7. **Montagem:** escreva o `roteiro.json` (modelo em `scripts/autoral-exemplo.json`) e rode
    `python3 scripts/autoral.py roteiro.json --out-dir saida`
    O script já faz tudo:
    - uma narração só, com tempo de cada palavra;
@@ -37,7 +38,7 @@ Guarde tudo num **objeto de pauta** único, que alimenta todas as etapas: tipo (
    - trilha instrumental tensa gerada no ElevenLabs Music (volume 0.22, em loop, com fade no fim);
    - modelo Folha (título 5 s, faixa, assinatura) e **intro no fim do vídeo**.
    Saídas: `<nome>-final.mp4`, `<nome>-capa.jpg` (capa do mLabs) e `<nome>-site.jpg`.
-7. Envie o vídeo e pergunte **"Aprova?"**. Os ajustes mais comuns são volume da trilha (`musica_volume`), texto de uma fala, ordem das cenas e duração do print.
+8. Envie o vídeo e pergunte **"Aprova?"**. Os ajustes mais comuns são volume da trilha (`musica_volume`), texto de uma fala, ordem das cenas e duração do print.
 
 ---
 
