@@ -1,1 +1,3 @@
-Interrompemos a nossa programação para uma informação urgente! Uma Kombi acaba de pegar fogo na Avenida Retiro da Imprensa, na altura da Nova Piam, em Belfôrroxo, perto da padaria La Boulangerie. Não temos informações de feridos, e a Folha de Bel seguirá acompanhando o caso. Siga a Folha de Bel!
+Interrompemos a nossa programação para uma informação urgente! Uma Kombi acaba de pegar fogo na Avenida Retiro da Imprensa, na altura da Nova Piam, em Belford Roxo, perto da padaria La Boulangerie. Não temos informações de feridos, e a Folha de Bel seguirá acompanhando o caso. Siga a Folha de Bel!
+
+Voz: Gemini gemini-3.8-flash-tts, Kore. Trilha: ElevenLabs Music (autoral).
