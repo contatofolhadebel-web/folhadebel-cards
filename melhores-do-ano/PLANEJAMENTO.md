@@ -241,3 +241,4 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 - Q1–Q4 em `DUELOS`; rodapé das quartas: "O vencedor enfrenta na semifinal X ou Y".
 - Feed Q1–Q4 agendado para 5/12 às 21h08 (IG 373182603/605/636/654, FB 373182604/606/638/655).
 - Reels de fim das oitavas: `videos/melhores-do-ano/resultado-4-12/` (44 s, capa 'Fim das oitavas: definidos os 8 das quartas').
+- Reels de fim das oitavas agendado para 5/12 às 21h11 no Instagram Reels (373182823) e Facebook Reels (373182824). TikTok ficou de fora: o mLabs diz que a conta tiktok_business não está conectada.
