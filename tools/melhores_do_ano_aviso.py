@@ -50,9 +50,54 @@ def story():
 </div><script>document.body.dataset.ok=1</script></body></html>"""
 
 
+def story_falsos(print_png):
+    """Aviso: votos de perfis falsos serão eliminados da contagem oficial (com print de exemplo)."""
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{m.css()}
+.s{{background:#0a0a0a}}
+.sombra-topo,.sombra-base{{display:none}}
+.véu{{position:absolute;inset:0;background:linear-gradient(rgba(8,20,52,.80),rgba(8,20,52,.72) 30%,#081534 55%,#060f28)}}
+.logo{{left:50%;transform:translateX(-50%);top:110px;width:200px}}
+.topo{{position:absolute;left:0;right:0;top:265px;text-align:center;z-index:2}}
+.fase{{font-weight:700;font-size:28px;letter-spacing:.3em;text-transform:uppercase}}
+.fase b{{color:{AMARELO};font-weight:800}}
+.tag{{position:absolute;left:0;right:0;top:350px;text-align:center;z-index:2}}
+.tag span{{display:inline-block;background:{AMARELO};color:#0a1a44;padding:10px 34px;font-weight:900;font-size:46px;
+  letter-spacing:.16em;text-transform:uppercase}}
+.tit{{position:absolute;left:70px;right:70px;top:465px;text-align:center;font-weight:800;font-size:68px;line-height:1.12;
+  text-transform:uppercase;z-index:2}}
+.tit span{{background:{m.AZUL};padding:2px 16px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.3}}
+.txt{{position:absolute;left:80px;right:80px;text-align:center;font-size:40px;line-height:1.34;font-weight:500;z-index:2}}
+.txt b{{font-weight:800;color:{AMARELO}}}
+.ex{{position:absolute;left:110px;right:110px;top:930px;z-index:2}}
+.ex .r{{font-weight:800;font-size:28px;letter-spacing:.2em;text-transform:uppercase;color:#ff5a5a;text-align:center;margin-bottom:12px}}
+.ex img{{width:100%;display:block;border-radius:22px;border:6px solid #ff3b3b;box-shadow:0 18px 40px rgba(0,0,0,.5)}}
+.selo{{position:absolute;right:-20px;top:20px;width:110px;height:110px;border-radius:55px;background:#ff3b3b;color:#fff;
+  font-weight:900;font-size:76px;line-height:110px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.5)}}
+.chama{{position:absolute;left:60px;right:60px;top:1640px;text-align:center;font-weight:800;font-size:40px;line-height:1.3;
+  text-transform:uppercase;letter-spacing:.04em;z-index:2}}
+.chama b{{color:{AMARELO}}}
+.siga{{top:1800px}}
+</style></head>
+<body><div class="s">
+<img class="fundo" src="{m.b64(m.fundo_camara(topo=-120), 'JPEG')}">
+<div class="véu"></div>
+<img class="logo" src="{m.b64(BASE/'assets'/'logo-folha-belford-roxo.png')}">
+<div class="topo"><div class="fase">Vereador do Ano · <b>Melhores do Ano</b></div></div>
+<div class="tag"><span>⚠ Atenção</span></div>
+<div class="tit"><span>Votos de perfis falsos serão eliminados</span></div>
+<div class="txt" style="top:770px">Pelas regras do Instagram, não é possível remover votos de uma enquete.</div>
+<div class="ex"><div class="r">Exemplo de perfil falso</div><div style="position:relative">
+  <img src="{m.b64(print_png)}"><div class="selo">✕</div></div></div>
+<div class="txt" style="top:1365px">Mas nossa equipe está <b>monitorando as votações em tempo real</b>. Votos de perfis parecidos com esse serão <b>ELIMINADOS</b> da contagem oficial.</div>
+<div class="chama">Resultado oficial<br><b>amanhã às 21h</b></div>
+<div class="siga">{m.IG}<span>Siga <b>@folhadebel</b> no Instagram</span></div>
+</div><script>document.body.dataset.ok=1</script></body></html>"""
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="stories/melhores-do-ano")
     a = ap.parse_args()
-    for f in m.render([("06-aviso-so-seguidores", story())], a.out):
+    exemplo = BASE.parent / "fotos" / "melhores-do-ano" / "exemplo-perfil-falso.png"
+    for f in m.render([("06-aviso-so-seguidores", story()), ("07-aviso-perfis-falsos", story_falsos(exemplo))], a.out):
         print(f)
