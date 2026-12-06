@@ -33,7 +33,8 @@ Regras da cena:
 - "crop" (w:h:x:y) recorta antes de encher a tela (tirar borda e marca d'água de outra página).
 - "cobrir" (vídeo de outro veículo): {"logo": [x, y, w, h], "baixo": y, "ate_fonte": seg} em pixels da tela
   final (1080x1920). Apaga a logo (delogo), borra tudo abaixo de y e põe degradê escuro por cima (onde
-  entra a nossa legenda). "ate_fonte" = segundo do vídeo original em que as marcas deles somem.
+  entra a nossa legenda). O degradê é azul-marinho da Folha; "cor": [r, g, b] troca. Use o mesmo "cobrir"
+  (com "baixo") em todas as cenas do vídeo para o degradê não aparecer e sumir no meio. "ate_fonte" = segundo do vídeo original em que as marcas deles somem.
 - "print": aparece por cima, com fundo escurecido e crédito, de "de_palavra" até "ate_palavra" + 1,6 s.
 
 Depois da base, chama reels.py (título, topo FOLHA, faixa FOLHADEBEL, assinatura) e cola a intro no fim.
@@ -160,14 +161,19 @@ def montar_print(p, pasta, n):
     saida = pasta / f"print{n}.png"; c.save(saida); return saida
 
 
-def degrade(y0, pasta):
-    """PNG com degradê escuro que começa 220 px acima de y0 e fica em 85% até o pé da tela."""
-    saida = pasta / f"degrade-{y0}.png"
+DEGRADE_COR = (8, 30, 90)   # azul-marinho da Folha (padrão; combina com o topo azul e a intro)
+DEGRADE_MAX = 0.9
+
+
+def degrade(y0, pasta, cor=DEGRADE_COR, amax=DEGRADE_MAX):
+    """PNG com degradê na cor da Folha que começa 220 px acima de y0 e fica em `amax` até o pé da tela."""
+    cor = tuple(cor)
+    saida = pasta / f"degrade-{y0}-{'-'.join(map(str, cor))}.png"
     if not saida.exists():
         from PIL import Image
         import numpy as np
-        a = np.clip((np.arange(H) - (y0 - 220)) / 260.0, 0, 1) * 0.85 * 255
-        rgba = np.zeros((H, W, 4), np.uint8); rgba[..., 3] = a.astype(np.uint8)[:, None]
+        a = np.clip((np.arange(H) - (y0 - 220)) / 260.0, 0, 1) * amax * 255
+        rgba = np.zeros((H, W, 4), np.uint8); rgba[..., :3] = cor; rgba[..., 3] = a.astype(np.uint8)[:, None]
         Image.fromarray(rgba, "RGBA").save(saida)
     return saida
 
@@ -261,7 +267,7 @@ def main():
                     y0 = int(cob["baixo"])
                     filtros.append(f"[{cur}]split[s{n}a][s{n}b];[s{n}b]crop={W}:{H - y0}:0:{y0},boxblur=28:3[s{n}c];"
                                    f"[s{n}a][s{n}c]overlay=0:{y0}{en}[k{n}]"); cur = f"k{n}"
-                    entradas += ["-loop", "1", "-t", f"{dur:.3f}", "-i", degrade(y0, tmp)]
+                    entradas += ["-loop", "1", "-t", f"{dur:.3f}", "-i", degrade(y0, tmp, cob.get("cor", DEGRADE_COR))]
                     i_g = sum(1 for x in entradas if x == "-i") - 1
                     filtros.append(f"[{cur}][{i_g}:v]overlay=0:0,format=yuv420p[v{n}]")
                 else:
