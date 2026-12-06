@@ -1,19 +1,20 @@
 {
  "tempos": {
   "Saiu a parcial": 0.0,
-  "Votos contados": 4.65,
-  "No primeiro duelo": 7.18,
-  "Ribeiro e Regina": 13.28,
-  "Dudino Meneses e André": 18.29,
-  "E Juninho do Pica-Pau": 24.05,
-  "Ainda dá tempo": 29.1,
-  "Só vale o voto": 30.94,
-  "Resultado oficial": 33.47,
-  "Vote e siga": 36.05
+  "Votos contados": 4.7,
+  "No primeiro duelo": 6.9,
+  "Ribeiro e Regina": 13.0,
+  "Dudino Meneses e André": 18.0,
+  "E Juninho do Pica-Pau": 23.7,
+  "Ainda dá tempo": 28.4,
+  "Atenção": 30.2,
+  "A última parcial": 42.2,
+  "Vote e siga": 47.0
  },
- "transcricao": "Saiu a parcial das quartas de final do Melhores do Ano da Folha de Bel! Votos contados até as onze e meia. No primeiro duelo, Sidney Canella lidera com cinquenta e cinco por cento contra quarenta e cinco de Telminho. Ribeiro e Regina do Valtinho tão colados: Ribeiro na frente com cinquenta e dois por cento. Dudino Meneses e André Feijão também brigam voto a voto: André Feijão tem cinquenta e dois por cento. E Juninho do Pica-Pau abre vantagem sobre Igo Menezes com sessenta e um por cento. Ainda dá tempo de virar! Só vale o voto de quem segue a Folha de Bel. Resultado oficial hoje às nove da noite. Vote e siga a Folha de Bel!",
+ "transcricao": "Saiu a parcial das quartas de final do Melhores do Ano da Folha de Bel! Votos contados até as onze e meia. No primeiro duelo, Sidney Canella lidera com cinquenta e cinco por cento, contra quarenta e cinco de Telminho. Ribeiro e Regina do Valtinho tão colados: Ribeiro na frente, com cinquenta e dois por cento. Dudino Meneses e André Feijão também brigam voto a voto: André Feijão tem cinquenta e dois por cento. E Juninho do Pica-Pau abre vantagem sobre Igo Menezes, com sessenta e um por cento. Ainda dá tempo de virar! Atenção: só vale o voto de quem segue a Folha de Bel. A votação tá sujeita a análise: nossa equipe interna confere voto a voto, e a contagem oficial vai anular os votos de perfis fake e de contas que não seguem a Folha de Bel. A última parcial sai hoje às cinco da tarde, e o resultado oficial, às nove da noite. Vote e siga a Folha de Bel!",
  "problemas": [
-  "\"tão colados\" falado em vez de \"estão colados\""
+  "\"estão colados\" pronunciado como \"tão colados\"",
+  "\"está sujeita\" pronunciado como \"tá sujeita\""
  ],
- "duracao": 38.101667
+ "duracao": 49.251667
 }

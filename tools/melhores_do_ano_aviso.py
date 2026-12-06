@@ -94,6 +94,18 @@ def story_falsos(print_png):
 </div><script>document.body.dataset.ok=1</script></body></html>"""
 
 
+def story_analise(chamada="Última parcial <b>hoje às 17h</b><br>Resultado oficial <b>às 21h</b>"):
+    """Aviso: votação sujeita a análise; votos fake ou de quem não segue serão anulados."""
+    h = story()
+    h = h.replace('<div class="tag"><span>Aviso importante</span></div>', '<div class="tag"><span>Votação em análise</span></div>')
+    h = h.replace(h[h.index('<div class="txt">'):h.index('<div class="siga">')],
+        '<div class="txt" style="top:1170px;font-size:41px">A votação está <b>sujeita a análise</b>. Nossa equipe interna confere '
+        '<b>voto a voto</b>, e a contagem oficial vai <b>anular</b> os votos de <b>perfis fake</b> e de contas que '
+        '<b>não seguem a Folha de Bel</b>.</div>\n'
+        f'<div class="chama" style="top:1500px">{chamada}</div>\n')
+    return h
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="stories/melhores-do-ano")

@@ -1,10 +1,46 @@
-{"cenas": [
- {"tipo": "titulo", "fundo": "camara", "kicker": "Melhores do Ano · Quartas de final", "titulo": "Parcial",
-  "sub": "Votos até 11h30", "sub_em": "Votos contados"},
- {"tipo": "arte", "de": "No primeiro duelo", "src": "stories/melhores-do-ano/parciais/parcial-quartas-6-12-11h30-q1.jpg"},
- {"tipo": "arte", "de": "Ribeiro e Regina", "src": "stories/melhores-do-ano/parciais/parcial-quartas-6-12-11h30-q2.jpg"},
- {"tipo": "arte", "de": "Dudino Meneses e André", "src": "stories/melhores-do-ano/parciais/parcial-quartas-6-12-11h30-q3.jpg"},
- {"tipo": "arte", "de": "E Juninho do Pica-Pau", "src": "stories/melhores-do-ano/parciais/parcial-quartas-6-12-11h30-q4.jpg"},
- {"tipo": "arte", "de": "Ainda dá tempo", "src": "stories/melhores-do-ano/parciais/parcial-quartas-6-12-11h30.jpg"},
- {"tipo": "fim", "de": "Vote e siga"}
-]}
+{
+ "cenas": [
+  {
+   "tipo": "titulo",
+   "fundo": "camara",
+   "kicker": "Melhores do Ano · Quartas de final",
+   "titulo": "Parcial",
+   "sub": "Votos até 11h30",
+   "sub_em": "Votos contados"
+  },
+  {
+   "tipo": "arte",
+   "de": "No primeiro duelo",
+   "src": "stories/melhores-do-ano/parciais/parcial-quartas-6-12-11h30-q1.jpg"
+  },
+  {
+   "tipo": "arte",
+   "de": "Ribeiro e Regina",
+   "src": "stories/melhores-do-ano/parciais/parcial-quartas-6-12-11h30-q2.jpg"
+  },
+  {
+   "tipo": "arte",
+   "de": "Dudino Meneses e André",
+   "src": "stories/melhores-do-ano/parciais/parcial-quartas-6-12-11h30-q3.jpg"
+  },
+  {
+   "tipo": "arte",
+   "de": "E Juninho do Pica-Pau",
+   "src": "stories/melhores-do-ano/parciais/parcial-quartas-6-12-11h30-q4.jpg"
+  },
+  {
+   "tipo": "arte",
+   "de": "Ainda dá tempo",
+   "src": "stories/melhores-do-ano/parciais/parcial-quartas-6-12-11h30.jpg"
+  },
+  {
+   "tipo": "arte",
+   "de": "Atenção",
+   "src": "stories/melhores-do-ano/08-aviso-votacao-em-analise.jpg"
+  },
+  {
+   "tipo": "fim",
+   "de": "Vote e siga"
+  }
+ ]
+}

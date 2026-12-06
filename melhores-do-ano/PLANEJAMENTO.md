@@ -248,3 +248,4 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 Q1 Telminho 497 x 616 Sidney Canella (45/55) · Q2 Ribeiro 507 x 465 Regina do Valtinho (52/48) ·
 Q3 Dudino Meneses 320 x 348 André Feijão (48/52) · Q4 Igo Menezes 185 x 291 Juninho do Pica-Pau (39/61).
 Vídeo: `videos/melhores-do-ano/parcial-6-12-11h30/story-parcial-11h30.mp4`; estático: `stories/melhores-do-ano/parciais/parcial-quartas-6-12-11h30.jpg`.
+Vídeo refeito com tela de aviso (`stories/melhores-do-ano/08-aviso-votacao-em-analise.jpg`): votação em análise, votos fake/não seguidores anulados. **Última parcial hoje às 17h**, resultado oficial às 21h.
