@@ -243,3 +243,8 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 - Reels de fim das oitavas: `videos/melhores-do-ano/resultado-4-12/` (44 s, capa 'Fim das oitavas: definidos os 8 das quartas').
 - Reels de fim das oitavas agendado para 5/12 às 21h11 no Instagram Reels (373182823) e Facebook Reels (373182824). TikTok ficou de fora: o mLabs diz que a conta tiktok_business não está conectada.
 - Parcial das quartas às 23h de 5/12 (Q1 323x389, Q2 247x299, Q3 199x215, Q4 119x161): `stories/melhores-do-ano/parciais/`, gerador `tools/melhores_do_ano_parcial.py`. Nova parcial 6/12 às 11h.
+
+### Parcial 6/12 11h30 (quartas)
+Q1 Telminho 497 x 616 Sidney Canella (45/55) · Q2 Ribeiro 507 x 465 Regina do Valtinho (52/48) ·
+Q3 Dudino Meneses 320 x 348 André Feijão (48/52) · Q4 Igo Menezes 185 x 291 Juninho do Pica-Pau (39/61).
+Vídeo: `videos/melhores-do-ano/parcial-6-12-11h30/story-parcial-11h30.mp4`; estático: `stories/melhores-do-ano/parciais/parcial-quartas-6-12-11h30.jpg`.

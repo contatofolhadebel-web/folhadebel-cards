@@ -34,7 +34,7 @@ def linha(cod, va, vb, pa=None, pb=None):
 </div>"""
 
 
-def story(duelos, hora, proxima):
+def story(duelos, hora, proxima, oficial="amanhã às 21h"):
     fase = FASE[duelos[0][0][0]][0]
     linhas = "".join(linha(*d) for d in duelos)
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{m.css()}
@@ -88,8 +88,8 @@ def story(duelos, hora, proxima):
 </div>
 <div class="lista">{linhas}</div>
 <div class="rodape">
-  <div class="prox">Nova parcial {html.escape(proxima)}</div>
-  <div class="of">Resultado oficial <b>amanhã às 21h</b></div>
+  {f'<div class="prox">Nova parcial {html.escape(proxima)}</div>' if proxima else ''}
+  <div class="of">Resultado oficial <b>{html.escape(oficial)}</b></div>
   <div class="obs">Parcial sujeita à remoção de votos inválidos.<br>Só vale o voto de quem segue a @folhadebel.</div>
 </div>
 <div class="siga">{m.IG}<span>Siga <b>@folhadebel</b> no Instagram</span></div>
@@ -158,12 +158,13 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--duelo", nargs="+", action="append", required=True, help="COD votosA votosB [pctA pctB]")
     ap.add_argument("--hora", required=True); ap.add_argument("--proxima", default="amanhã às 11h")
+    ap.add_argument("--oficial", default="amanhã às 21h")
     ap.add_argument("--out", required=True)
     ap.add_argument("--telas", action="store_true", help="também gera uma tela por duelo (para o vídeo)")
     a = ap.parse_args()
     ds = [(d[0], *map(int, d[1:])) for d in a.duelo]
     out = pathlib.Path(a.out)
-    pags = [(out.stem, story(ds, a.hora, a.proxima))]
+    pags = [(out.stem, story(ds, a.hora, a.proxima, a.oficial))]
     if a.telas:
         pags += [(f"{out.stem}-{d[0].lower()}", story_duelo(*d, hora=a.hora)) for d in ds]
     for f in m.render(pags, out.parent):
