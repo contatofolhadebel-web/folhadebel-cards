@@ -1,0 +1,11 @@
+{"cenas": [
+ {"tipo": "titulo", "fundo": "camara", "kicker": "Melhores do Ano · Quartas de final", "titulo": "Última parcial",
+  "sub": "Votos até 17h30", "sub_em": "Votos contados"},
+ {"tipo": "arte", "de": "No primeiro duelo", "src": "stories/melhores-do-ano/parciais/parcial-quartas-6-12-17h30-q1.jpg"},
+ {"tipo": "arte", "de": "Ribeiro segue", "src": "stories/melhores-do-ano/parciais/parcial-quartas-6-12-17h30-q2.jpg"},
+ {"tipo": "arte", "de": "E teve virada", "src": "stories/melhores-do-ano/parciais/parcial-quartas-6-12-17h30-q3.jpg"},
+ {"tipo": "arte", "de": "Juninho do Pica-Pau segue", "src": "stories/melhores-do-ano/parciais/parcial-quartas-6-12-17h30-q4.jpg"},
+ {"tipo": "arte", "de": "Ainda dá tempo", "src": "stories/melhores-do-ano/parciais/parcial-quartas-6-12-17h30.jpg"},
+ {"tipo": "arte", "de": "Atenção", "src": "stories/melhores-do-ano/08-aviso-votacao-em-analise-final.jpg"},
+ {"tipo": "fim", "de": "Vote e siga"}
+]}

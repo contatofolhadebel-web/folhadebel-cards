@@ -249,3 +249,8 @@ Q1 Telminho 497 x 616 Sidney Canella (45/55) · Q2 Ribeiro 507 x 465 Regina do V
 Q3 Dudino Meneses 320 x 348 André Feijão (48/52) · Q4 Igo Menezes 185 x 291 Juninho do Pica-Pau (39/61).
 Vídeo: `videos/melhores-do-ano/parcial-6-12-11h30/story-parcial-11h30.mp4`; estático: `stories/melhores-do-ano/parciais/parcial-quartas-6-12-11h30.jpg`.
 Vídeo refeito com tela de aviso (`stories/melhores-do-ano/08-aviso-votacao-em-analise.jpg`): votação em análise, votos fake/não seguidores anulados. **Última parcial hoje às 17h**, resultado oficial às 21h.
+
+### Última parcial 6/12 17h30 (quartas)
+Q1 Telminho 558 x 735 Sidney Canella (43/57) · Q2 Ribeiro 665 x 608 Regina do Valtinho (52/48) ·
+Q3 Dudino Meneses 556 x 419 André Feijão (57/43, virada) · Q4 Igo Menezes 220 x 354 Juninho do Pica-Pau (38/62).
+Vídeo: `videos/melhores-do-ano/parcial-6-12-17h30/story-parcial-17h30.mp4`. Veo não está disponível na chave do Gemini (Gemini Omni gera vídeo, mas bloqueia pessoa realista).
