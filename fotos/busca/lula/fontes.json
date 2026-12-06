@@ -1,0 +1,82 @@
+[
+  {
+    "n": 1,
+    "arquivo": "fotos/busca/lula/01.jpg",
+    "data": "2026-12-06",
+    "veiculo": "cnnbrasil.com.br",
+    "titulo": "Lula faz alerta sobre câncer de pele e uso de protetor após cirurgia | CNN Brasil",
+    "materia": "https://www.cnnbrasil.com.br/politica/apos-cirurgia-lula-alerta-sobre-cancer-de-pele-e-recomenda-uso-de-protetor/",
+    "foto_url": "https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2026/12/lula-janones-live.png?w=1004&h=630&crop=1",
+    "tamanho": "1004x630"
+  },
+  {
+    "n": 2,
+    "arquivo": "fotos/busca/lula/02.jpg",
+    "data": "2026-12-06",
+    "veiculo": "poder360.com.br",
+    "titulo": "Lula reconhece que ficou nervoso com a postura de países do Mercosul",
+    "materia": "https://www.poder360.com.br/poder-governo/lula-reconhece-que-se-irritou-com-postura-de-paises-no-mercosul/",
+    "foto_url": "https://static.poder360.com.br/uploads/2026/12/8D5820E0-EB61-48F2-946A-282F5314E49B-1200x675.png",
+    "tamanho": "1200x675"
+  },
+  {
+    "n": 3,
+    "arquivo": "fotos/busca/lula/03.jpg",
+    "data": "2026-12-06",
+    "veiculo": "poder360.com.br",
+    "titulo": "Lula chega a 170 dias fora do Brasil em quase 4 anos de mandato",
+    "materia": "https://www.poder360.com.br/poder-governo/lula-chega-a-170-dias-fora-do-brasil-em-quase-4-anos-de-mandato/",
+    "foto_url": "https://static.poder360.com.br/uploads/2026/12/lula-exterior-viagens-5-dez-2026-5-1200x675.png",
+    "tamanho": "1200x675"
+  },
+  {
+    "n": 4,
+    "arquivo": "fotos/busca/lula/04.jpg",
+    "data": "2026-12-06",
+    "veiculo": "acritica.net",
+    "titulo": "Lula afirma que o Brasil nunca esteve tão preparado para o El Niño e cita plano de R$ 1,335 bilhão",
+    "materia": "https://acritica.net/noticias/lula-diz-que-brasil-esta-preparado-para-enfrentar-el-nino-ms-monitora-riscos/",
+    "foto_url": "https://uploads.acritica.net/2026/12/maioridade-2.jpg",
+    "tamanho": "1170x700"
+  },
+  {
+    "n": 5,
+    "arquivo": "fotos/busca/lula/05.jpg",
+    "data": "2026-12-06",
+    "veiculo": "jornalgrandebahia.com.br",
+    "titulo": "Presidente Lula afirma estar livre de câncer de pele após cirurgias em São Paulo e prevê retorno à agenda",
+    "materia": "https://jornalgrandebahia.com.br/2026/12/presidente-lula-afirma-estar-livre-de-cancer-de-pele-apos-cirurgias-em-sao-paulo-e-preve-retorno-a-agenda/",
+    "foto_url": "https://jornalgrandebahia.com.br/wp-content/uploads/2026/12/Lula-livre-do-cancer-de-pele.jpg",
+    "tamanho": "1920x1080"
+  },
+  {
+    "n": 6,
+    "arquivo": "fotos/busca/lula/06.jpg",
+    "data": "2026-12-06",
+    "veiculo": "www1.folha.uol.com.br",
+    "titulo": "Lula acusa países da América Latina de serem puxa-sacos dos Estados Unidos",
+    "materia": "https://www1.folha.uol.com.br/mundo/2026/12/lula-acusa-paises-da-america-latina-de-serem-puxa-sacos-dos-estados-unidos.shtml",
+    "foto_url": "https://f.i.uol.com.br/fotografia/2026/12/06/17965807666b15a59e57b75_1796580766_3x2_rt.jpg",
+    "tamanho": "2400x1600"
+  },
+  {
+    "n": 7,
+    "arquivo": "fotos/busca/lula/07.jpg",
+    "data": "2026-12-06",
+    "veiculo": "g1.globo.com",
+    "titulo": "Lula diz que conversará com partidos aliados nesta semana para formar governo  | G1",
+    "materia": "https://g1.globo.com/politica/noticia/2026/12/06/lula-diz-que-conversara-com-partidos-aliados-nesta-semana-para-formar-governo.ghtml",
+    "foto_url": "https://s2-g1.glbimg.com/-xWCVNNZgP_g2SzGj5pxsrBW1qs=/1909x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/k/C/eB0iJ8S0iGOpXxUPvruQ/lula-janones.png",
+    "tamanho": "1909x1061"
+  },
+  {
+    "n": 8,
+    "arquivo": "fotos/busca/lula/08.jpg",
+    "data": "2026-12-06",
+    "veiculo": "eldia.com",
+    "titulo": "Lula da Silva se sometió a dos intervenciones médicas y volverá a sus actividades el lunes | El Dia",
+    "materia": "https://www.eldia.com/el-mundo/lula-da-silva-se-sometio-a-dos-intervenciones-medicas-en-san-pablo-y-volvera-a-sus-actividades-el-lunes-el-mundo_1796515384",
+    "foto_url": "https://cdn1.eldia.com/122026/1796515479427.webp?&cw=1200&ch=630",
+    "tamanho": "1200x630"
+  }
+]
