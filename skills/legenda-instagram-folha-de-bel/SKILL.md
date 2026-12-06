@@ -65,12 +65,13 @@ O tom segue o de grandes portais de notícia (G1, Terra, UOL, GloboNews, R7):
 ## 7. Modelo aprovado: ocorrência policial / reels autoral
 
 Aprovado em 06/12/2026 (tiroteio em Miguel Couto):
-- 1º parágrafo: o que, quando, quantos mortos e feridos, e o local exato (rua, bairro, região, cidade, "na Baixada Fluminense").
+- 1º parágrafo: o que, quando, quantos mortos e feridos, e o local exato (rua, bairro, região, cidade).
 - 2º: o que a polícia fez (batalhão, horário) e quem foi identificado (nome completo, idade, onde estava).
 - 3º: feridos, relato de moradores e o que os vídeos mostram.
 - 4º: o que circula em páginas da região, sempre como "páginas da região afirmam que..." + "A polícia não confirmou a informação." + "A Folha de Bel segue com o espaço aberto para manifestação da família."
 - 5º: o que ainda não se sabe e quem investiga (ex.: DHBF).
 - Fecho padrão e 4 hashtags (cidade, bairro, #BaixadaFluminense, #FolhaDeBel).
+- **Belford Roxo não leva "na Baixada Fluminense"**: o leitor da Folha já sabe. Só acrescentar "na Baixada Fluminense" quando o fato for em outra cidade da Baixada (ex.: "em Nova Iguaçu, na Baixada Fluminense").
 - **Não escrever "segundo o site X" no corpo.** O dado conferido na busca entra direto, e as fontes ficam só na resposta para o usuário. Continuar atribuindo o que é relato ("moradores relataram") e o que não foi confirmado.
 
 ## Manutenção
