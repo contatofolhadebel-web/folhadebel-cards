@@ -233,3 +233,10 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 - Card do resultado do O1 agendado no mLabs para 4/12 às 21h10 (IG 373123809, FB 373123810).
 - Feed O5–O8 reagendado para 4/12 às 21h12 (IG 373123909/920/933/953, FB 373123910/921/934/954).
 - Reels do dia 3 (versão Telminho) agendado para 4/12 às 21h15 (IG Reels 373124378, FB Reels 373124379, TikTok 373124380). Capa a trocar no mLabs.
+
+## Status em 5/12 (sábado)
+- Resultados de 4/12: O5 Dudino Meneses, O6 André Feijão, O7 Igo Menezes, O8 Juninho do Pica-Pau.
+- **Os 4 duelos das quartas entraram juntos hoje (5/12):** Q1 Telminho x Sidney Canella · Q2 Ribeiro x Regina do Valtinho · Q3 Dudino Meneses x André Feijão · Q4 Igo Menezes x Juninho do Pica-Pau. Resultado domingo (6) às 21h.
+- Semifinal: S1 = Q1 x Q2 · S2 = Q3 x Q4. Datas a confirmar (as quartas foram adiantadas em um dia).
+- Q1–Q4 em `DUELOS`; rodapé das quartas: "O vencedor enfrenta na semifinal X ou Y".
+- Feed Q1–Q4 agendado para 5/12 às 21h08 (IG 373182603/605/636/654, FB 373182604/606/638/655).

@@ -54,7 +54,12 @@ DUELOS = {
     "O6": ("4/12", "André Feijão", "Nuna", "Dudino Meneses ou Marcelo Irineu"),
     "O7": ("4/12", "Igo Menezes", "Teixeira do Carvão", "Markinho Gandra ou Juninho do Pica-Pau"),
     "O8": ("4/12", "Markinho Gandra", "Juninho do Pica-Pau", "Igo Menezes ou Teixeira do Carvão"),
+    "Q1": ("5/12", "Telminho", "Sidney Canella", "Ribeiro ou Regina do Valtinho"),
+    "Q2": ("5/12", "Ribeiro", "Regina do Valtinho", "Telminho ou Sidney Canella"),
+    "Q3": ("5/12", "Dudino Meneses", "André Feijão", "Igo Menezes ou Juninho do Pica-Pau"),
+    "Q4": ("5/12", "Igo Menezes", "Juninho do Pica-Pau", "Dudino Meneses ou André Feijão"),
 }
+PROXFASE = {"O": "nas quartas", "Q": "na semifinal", "S": "na final"}
 FASE = {"P": ("Preliminar", 9), "O": ("Oitavas de final", 8), "Q": ("Quartas de final", 4), "S": ("Semifinal", 2)}
 
 
@@ -94,7 +99,7 @@ def story(cod, guias=False, ia=False):
                 f'<div class="n"{tam}><span>{html.escape(n)}</span></div></div>')
     cabeca = "<br>" if prox.startswith("o vencedor") else "o cabeça de chave<br>"
     prox_txt = (f'O vencedor enfrenta {cabeca}<b>{html.escape(prox)}</b> nas oitavas'
-                if cod[0] == "P" else f'O vencedor enfrenta nas quartas<br><b>{html.escape(prox)}</b>')
+                if cod[0] == "P" else f'O vencedor enfrenta {PROXFASE[cod[0]]}<br><b>{html.escape(prox)}</b>')
     caixa = ('<div class="enq g">ENQUETE</div>' if guias else '<div class="enq"></div>')
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{m.css()}
 .s{{background:#0a0a0a}}
