@@ -240,3 +240,4 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 - Semifinal: S1 = Q1 x Q2 · S2 = Q3 x Q4. Datas a confirmar (as quartas foram adiantadas em um dia).
 - Q1–Q4 em `DUELOS`; rodapé das quartas: "O vencedor enfrenta na semifinal X ou Y".
 - Feed Q1–Q4 agendado para 5/12 às 21h08 (IG 373182603/605/636/654, FB 373182604/606/638/655).
+- Reels de fim das oitavas: `videos/melhores-do-ano/resultado-4-12/` (44 s, capa 'Fim das oitavas: definidos os 8 das quartas').

@@ -1,0 +1,20 @@
+{"cenas": [
+ {"tipo": "titulo", "fundo": "camara", "kicker": "Melhores do Ano · Oitavas", "titulo": "Fim das oitavas",
+  "sub": "Os vencedores", "sub_em": "Os vencedores de ontem"},
+ {"tipo": "retratos", "de": "Dudino Meneses (1ª vez)", "itens": [
+  {"nome": "Dudino Meneses", "rotulo": "Venceu o O5", "em": "Dudino Meneses (1ª vez)"},
+  {"nome": "André Feijão", "rotulo": "Venceu o O6", "em": "André Feijão (1ª vez)"},
+  {"nome": "Igo Menezes", "rotulo": "Venceu o O7", "em": "Igo Menezes (1ª vez)"},
+  {"nome": "Juninho do Pica-Pau", "rotulo": "Venceu o O8 · veio da preliminar", "em": "Juninho do Pica-Pau (1ª vez)"}]},
+ {"tipo": "grade", "de": "Juninho do Pica-Pau, que veio da preliminar+0.6", "kicker": "Os 8 classificados para as quartas",
+  "nomes": ["Telminho", "Sidney Canella", "Ribeiro", "Regina do Valtinho", "Dudino Meneses", "André Feijão", "Igo Menezes", "Juninho do Pica-Pau"]},
+ {"tipo": "titulo", "de": "E hoje começam as quartas", "fundo": "navy", "kicker": "Hoje · 5/12",
+  "titulo": "Quartas de final", "sub": "4 duelos", "sub_em": "E hoje começam as quartas+2"},
+ {"tipo": "duelos", "de": "Telminho contra Sidney Canella", "itens": [
+  {"cod": "Q1", "em": "Telminho contra Sidney Canella"}, {"cod": "Q2", "em": "Ribeiro contra Regina do Valtinho"},
+  {"cod": "Q3", "em": "Dudino Meneses contra André Feijão"}, {"cod": "Q4", "em": "Igo Menezes contra Juninho do Pica-Pau"}]},
+ {"tipo": "arte", "de": "Lembrando", "src": "stories/melhores-do-ano/06-aviso-so-seguidores.jpg"},
+ {"tipo": "stories", "de": "Os duelos já estão", "kicker": "Vote agora", "titulo": "Duelos de hoje nos stories",
+  "sub": "Enquete aberta por 24 horas", "codigos": ["Q1", "Q2", "Q3", "Q4"]},
+ {"tipo": "fim", "de": "Vote e siga"}
+]}
