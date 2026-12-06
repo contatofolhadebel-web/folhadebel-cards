@@ -96,13 +96,75 @@ def story(duelos, hora, proxima):
 </div><script>document.body.dataset.ok=1</script></body></html>"""
 
 
+def story_duelo(cod, va, vb, pa=None, pb=None, hora=""):
+    """Uma tela por duelo (para o vídeo da parcial): retratos grandes, porcentagens e votos."""
+    _, a, b, _ = DUELOS[cod]
+    tot = va + vb
+    pa = pa if pa is not None else round(100 * va / tot)
+    pb = pb if pb is not None else 100 - pa
+    la, lb = ("lider" if va > vb else ""), ("lider" if vb > va else "")
+    def lado(n, p, v, cls):
+        return (f'<div class="v {cls}"><img src="{m.b64(retrato_ia(n, 470, 600), "JPEG")}">'
+                f'<div class="n"><span>{html.escape(n)}</span></div>'
+                f'<div class="p">{p}%</div><div class="vt">{v} votos</div></div>')
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{m.css()}
+.s{{background:#0a0a0a}}
+.sombra-topo,.sombra-base{{display:none}}
+.véu{{position:absolute;inset:0;background:linear-gradient(rgba(8,20,52,.80),rgba(8,20,52,.70) 30%,#081534 55%,#060f28)}}
+.logo{{left:50%;transform:translateX(-50%);top:110px;width:200px}}
+.topo{{position:absolute;left:0;right:0;top:280px;text-align:center;z-index:2}}
+.fase{{font-weight:700;font-size:30px;letter-spacing:.3em;text-transform:uppercase}}
+.fase b{{color:{AMARELO};font-weight:800}}
+.cod{{display:inline-block;margin-top:24px;background:{AMARELO};color:#0a1a44;font-weight:900;font-size:40px;
+  letter-spacing:.14em;padding:6px 26px;border-radius:10px}}
+.duelo{{position:absolute;left:40px;right:40px;top:470px;display:flex;justify-content:space-between;z-index:2}}
+.v{{width:478px;display:flex;flex-direction:column;align-items:center}}
+.v img{{width:470px;height:600px;object-fit:cover;display:block;border:5px solid rgba(255,255,255,.5);
+  box-shadow:0 18px 40px rgba(0,0,0,.55)}}
+.v.lider img{{border-color:{AMARELO}}}
+.n{{margin-top:-34px;width:470px;white-space:nowrap;text-align:center;font-weight:800;font-size:36px;text-transform:uppercase}}
+.n span{{background:{m.AZUL};padding:4px 14px}}
+.p{{margin-top:34px;font-weight:900;font-size:150px;line-height:1;color:rgba(255,255,255,.75)}}
+.v.lider .p{{color:{AMARELO}}}
+.vt{{margin-top:10px;font-weight:600;font-size:40px;color:rgba(255,255,255,.8)}}
+.v.lider .vt{{color:#fff}}
+.x{{position:absolute;left:50%;top:700px;transform:translateX(-50%);width:132px;height:132px;border-radius:66px;
+  background:{AMARELO};color:#0a1a44;font-weight:900;font-size:74px;line-height:132px;text-align:center;z-index:3;
+  box-shadow:0 0 0 8px rgba(8,20,52,.9),0 14px 30px rgba(0,0,0,.5)}}
+.barra{{position:absolute;left:80px;right:80px;top:1500px;display:flex;height:48px;border-radius:24px;overflow:hidden;
+  background:rgba(255,255,255,.15);z-index:2}}
+.ba,.bb{{height:100%;background:rgba(255,255,255,.35)}}
+.bb{{flex:1}}
+.ba{{border-right:6px solid #081534}}
+.ba.lider,.bb.lider{{background:{AMARELO}}}
+.hora{{position:absolute;left:0;right:0;top:1600px;text-align:center;font-weight:700;font-size:34px;z-index:2}}
+.hora b{{color:{AMARELO}}}
+.siga{{top:1800px}}
+</style></head>
+<body><div class="s">
+<img class="fundo" src="{m.b64(m.fundo_camara(topo=-120), 'JPEG')}">
+<div class="véu"></div>
+<img class="logo" src="{m.b64(BASE/'assets'/'logo-folha-belford-roxo.png')}">
+<div class="topo"><div class="fase">Parcial · <b>{html.escape(FASE[cod[0]][0])}</b></div><div class="cod">{cod}</div></div>
+<div class="duelo">{lado(a, pa, va, la)}{lado(b, pb, vb, lb)}</div>
+<div class="x">X</div>
+<div class="barra"><div class="ba {la}" style="width:{100*va/tot:.1f}%"></div><div class="bb {lb}"></div></div>
+<div class="hora">Votos até <b>{html.escape(hora)}</b></div>
+<div class="siga">{m.IG}<span>Siga <b>@folhadebel</b> no Instagram</span></div>
+</div><script>document.body.dataset.ok=1</script></body></html>"""
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--duelo", nargs="+", action="append", required=True, help="COD votosA votosB [pctA pctB]")
     ap.add_argument("--hora", required=True); ap.add_argument("--proxima", default="amanhã às 11h")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--telas", action="store_true", help="também gera uma tela por duelo (para o vídeo)")
     a = ap.parse_args()
     ds = [(d[0], *map(int, d[1:])) for d in a.duelo]
     out = pathlib.Path(a.out)
-    for f in m.render([(out.stem, story(ds, a.hora, a.proxima))], out.parent):
+    pags = [(out.stem, story(ds, a.hora, a.proxima))]
+    if a.telas:
+        pags += [(f"{out.stem}-{d[0].lower()}", story_duelo(*d, hora=a.hora)) for d in ds]
+    for f in m.render(pags, out.parent):
         print(f)
