@@ -18,3 +18,14 @@ com o seletor (AskUserQuestion), opções "Eu envio a foto" e "Pode buscar":
 
 A chave do Gemini é segredo de rede do ambiente "Folha" (header `x-goog-api-key`).
 Modelo de texto atual: `gemini-3.8-flash` (o `gemini-2.5-flash` não está mais disponível).
+
+## Reels autoral (comando "autoral")
+Quando o usuário escrever **"autoral"** (ou "matéria autoral", "reels autoral", "com narração nossa")
+junto com vídeos e fotos de um fato, seguir a seção "Reels AUTORAL" de `skills/fluxo-folha-de-bel/SKILL.md`:
+roteiro em tabela para aprovar, busca para conferir números e nomes, narração com a voz Fernando
+(ElevenLabs `eleven_v3`, carioca), legenda na tela palavra por palavra (Montserrat), trilha do
+ElevenLabs Music, print de outra página com crédito e intro no fim. A montagem é feita por
+`skills/fluxo-folha-de-bel/scripts/autoral.py roteiro.json` (modelo em `autoral-exemplo.json`).
+
+A pasta `skills/` guarda a versão atual das skills `fluxo-folha-de-bel` e `legenda-instagram-folha-de-bel`
+(é a fonte para reenviar no claude.ai quando mudar). A chave do ElevenLabs entra pelo proxy do ambiente.

@@ -1,0 +1,64 @@
+{
+  "nome": "tiroteio-miguel-couto",
+  "titulo": "INTENSO TIROTEIO EM/MIGUEL COUTO (NOVA IGUAÇU)/*DEIXA 3 MORTOS",
+  "voz": "jyRzzBWbHll8EUfOjmhe",
+  "pronuncia": {},
+  "musica_volume": 0.22,
+  "intro_no_fim": true,
+  "cenas": [
+    {
+      "tipo": "video",
+      "arquivo": "tiros.mp4",
+      "de": 0,
+      "ate": 3
+    },
+    {
+      "tipo": "video",
+      "arquivo": "tiros.mp4",
+      "de": 3,
+      "fala": "Moradores de Miguel Couto, em Nova Iguaçu, viveram momentos de pânico na tarde deste sábado, 5 de dezembro, com um intenso tiroteio."
+    },
+    {
+      "tipo": "foto",
+      "arquivo": "carro.jpg",
+      "fala": "Um carro ficou com o para-brisa marcado de tiros."
+    },
+    {
+      "tipo": "video",
+      "arquivo": "moto.mp4",
+      "de": 0,
+      "fala": "Após os disparos, moradores se aglomeraram nas ruas do bairro."
+    },
+    {
+      "tipo": "video",
+      "arquivo": "flagrante.mp4",
+      "de": 0,
+      "ate": 6,
+      "crop": "620:790:48:105",
+      "volume": 1.3
+    },
+    {
+      "tipo": "video",
+      "arquivo": "tiros.mp4",
+      "de": 11.3,
+      "fala": "Três pessoas morreram e uma ficou ferida. Um dos mortos foi identificado como Michel Assis de Souza, de 35 anos. Páginas da região apontam que ele teria envolvimento com o crime. A motivação ainda é desconhecida.",
+      "print": {
+        "arquivo": "print.jpg",
+        "recorte": [
+          0,
+          300,
+          1290,
+          1722
+        ],
+        "credito": "Reprodução: Instagram @diariobaixadaoficial",
+        "de_palavra": "identificado",
+        "ate_palavra": "crime."
+      }
+    },
+    {
+      "tipo": "foto",
+      "arquivo": "carro.jpg",
+      "fala": "A Folha de Bel segue acompanhando o caso."
+    }
+  ]
+}
