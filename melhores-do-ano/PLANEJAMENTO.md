@@ -242,3 +242,4 @@ Marcação no Instagram via mLabs: até 20 pessoas por post (people-tag), só no
 - Feed Q1–Q4 agendado para 5/12 às 21h08 (IG 373182603/605/636/654, FB 373182604/606/638/655).
 - Reels de fim das oitavas: `videos/melhores-do-ano/resultado-4-12/` (44 s, capa 'Fim das oitavas: definidos os 8 das quartas').
 - Reels de fim das oitavas agendado para 5/12 às 21h11 no Instagram Reels (373182823) e Facebook Reels (373182824). TikTok ficou de fora: o mLabs diz que a conta tiktok_business não está conectada.
+- Parcial das quartas às 23h de 5/12 (Q1 323x389, Q2 247x299, Q3 199x215, Q4 119x161): `stories/melhores-do-ano/parciais/`, gerador `tools/melhores_do_ano_parcial.py`. Nova parcial 6/12 às 11h.
