@@ -260,3 +260,4 @@ Vídeo: `videos/melhores-do-ano/parcial-6-12-17h30/story-parcial-17h30.mp4`. Veo
 - **Semifinal, um duelo por dia:** S1 Sidney Canella x Ribeiro entra hoje (6/12), resultado 7/12 às 21h. S2 Dudino Meneses x Juninho do Pica-Pau entra 7/12, resultado 8/12 às 21h. Final: data a confirmar.
 - S1 e S2 em `DUELOS`. Story `stories/melhores-do-ano/duelos/s1-ia.jpg`, card `cards/melhores-do-ano/s1-ia.jpg`.
 - Reels de fim das quartas: `videos/melhores-do-ano/resultado-6-12/` (capa 'Fim das quartas: definidos os 4 semifinalistas').
+- Agendados para 6/12 às 21h17: feed S1 (IG 373228790, FB 373228791) e reels de fim das quartas (IG Reels 373228798, FB Reels 373228799). TikTok segue desconectado.
