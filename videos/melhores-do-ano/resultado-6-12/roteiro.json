@@ -1,0 +1,17 @@
+{"cenas": [
+ {"tipo": "titulo", "fundo": "camara", "kicker": "Melhores do Ano · Quartas", "titulo": "Fim das quartas",
+  "sub": "Os semifinalistas", "sub_em": "Os quatro semifinalistas"},
+ {"tipo": "retratos", "de": "Sidney Canella (1ª vez)", "itens": [
+  {"nome": "Sidney Canella", "rotulo": "Venceu o Q1", "em": "Sidney Canella (1ª vez)"},
+  {"nome": "Ribeiro", "rotulo": "Venceu o Q2", "em": "Ribeiro (1ª vez)"},
+  {"nome": "Dudino Meneses", "rotulo": "Venceu o Q3", "em": "Dudino Meneses (1ª vez)"},
+  {"nome": "Juninho do Pica-Pau", "rotulo": "Venceu o Q4", "em": "Juninho do Pica-Pau (1ª vez)"}]},
+ {"tipo": "titulo", "de": "E hoje começa", "fundo": "navy", "kicker": "Hoje · 6/12",
+  "titulo": "Semifinal", "sub": "Um duelo por dia", "sub_em": "E hoje começa+1.2"},
+ {"tipo": "duelos", "de": "O primeiro duelo", "itens": [
+  {"cod": "S1", "em": "O primeiro duelo"}, {"cod": "S2", "em": "Amanhã tem"}]},
+ {"tipo": "arte", "de": "Lembrando", "src": "stories/melhores-do-ano/06-aviso-so-seguidores.jpg"},
+ {"tipo": "stories", "de": "O duelo já está", "kicker": "Vote agora", "titulo": "Semifinal nos stories",
+  "sub": "Enquete aberta por 24 horas", "codigos": ["S1"]},
+ {"tipo": "fim", "de": "Vote e siga"}
+]}

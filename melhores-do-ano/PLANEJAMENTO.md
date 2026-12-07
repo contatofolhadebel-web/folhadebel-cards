@@ -254,3 +254,9 @@ Vídeo refeito com tela de aviso (`stories/melhores-do-ano/08-aviso-votacao-em-a
 Q1 Telminho 558 x 735 Sidney Canella (43/57) · Q2 Ribeiro 665 x 608 Regina do Valtinho (52/48) ·
 Q3 Dudino Meneses 556 x 419 André Feijão (57/43, virada) · Q4 Igo Menezes 220 x 354 Juninho do Pica-Pau (38/62).
 Vídeo: `videos/melhores-do-ano/parcial-6-12-17h30/story-parcial-17h30.mp4`. Veo não está disponível na chave do Gemini (Gemini Omni gera vídeo, mas bloqueia pessoa realista).
+
+## Status em 6/12 (domingo)
+- Resultados das quartas: Q1 Sidney Canella, Q2 Ribeiro, Q3 Dudino Meneses (virou à tarde), Q4 Juninho do Pica-Pau.
+- **Semifinal, um duelo por dia:** S1 Sidney Canella x Ribeiro entra hoje (6/12), resultado 7/12 às 21h. S2 Dudino Meneses x Juninho do Pica-Pau entra 7/12, resultado 8/12 às 21h. Final: data a confirmar.
+- S1 e S2 em `DUELOS`. Story `stories/melhores-do-ano/duelos/s1-ia.jpg`, card `cards/melhores-do-ano/s1-ia.jpg`.
+- Reels de fim das quartas: `videos/melhores-do-ano/resultado-6-12/` (capa 'Fim das quartas: definidos os 4 semifinalistas').
