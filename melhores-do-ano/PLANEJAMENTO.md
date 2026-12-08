@@ -261,3 +261,8 @@ Vídeo: `videos/melhores-do-ano/parcial-6-12-17h30/story-parcial-17h30.mp4`. Veo
 - S1 e S2 em `DUELOS`. Story `stories/melhores-do-ano/duelos/s1-ia.jpg`, card `cards/melhores-do-ano/s1-ia.jpg`.
 - Reels de fim das quartas: `videos/melhores-do-ano/resultado-6-12/` (capa 'Fim das quartas: definidos os 4 semifinalistas').
 - Agendados para 6/12 às 21h17: feed S1 (IG 373228790, FB 373228791) e reels de fim das quartas (IG Reels 373228798, FB Reels 373228799). TikTok segue desconectado.
+
+## Status em 7/12 (segunda)
+- **S1: Ribeiro venceu Sidney Canella de virada e é o primeiro finalista.** Trajetória: cabeça de chave → O3 x Amigo Binho → Q2 x Regina do Valtinho → S1 x Sidney Canella.
+- S2 Dudino Meneses x Juninho do Pica-Pau entra hoje (7/12); o vencedor enfrenta Ribeiro na final. Resultado 8/12 às 21h. Data da final: a confirmar.
+- Story `stories/melhores-do-ano/duelos/s2-ia.jpg`, card `cards/melhores-do-ano/s2-ia.jpg`, reels `videos/melhores-do-ano/resultado-7-12/` (capa 'Ribeiro é o primeiro finalista').

@@ -1,0 +1,17 @@
+{"cenas": [
+ {"tipo": "titulo", "fundo": "camara", "kicker": "Melhores do Ano · Semifinal", "titulo": "Primeiro finalista",
+  "sub": "De virada", "sub_em": "E foi de virada"},
+ {"tipo": "retratos", "de": "Cabeça de chave", "itens": [
+  {"nome": "Ribeiro", "rotulo": "Cabeça de chave", "em": "Cabeça de chave"}]},
+ {"tipo": "duelos", "de": "estreou nas oitavas", "itens": [
+  {"cod": "O3", "em": "estreou nas oitavas"}, {"cod": "Q2", "em": "Nas quartas"}, {"cod": "S1", "em": "E na semifinal"}]},
+ {"tipo": "retratos", "de": "Agora falta saber", "itens": [
+  {"nome": "Ribeiro", "rotulo": "Primeiro finalista", "em": "Agora falta saber"}]},
+ {"tipo": "titulo", "de": "Hoje tem a segunda", "fundo": "navy", "kicker": "Hoje · 7/12",
+  "titulo": "Semifinal 2", "sub": "Quem enfrenta Ribeiro?", "sub_em": "Hoje tem a segunda+0.6"},
+ {"tipo": "duelos", "de": "Dudino Meneses contra", "itens": [{"cod": "S2", "em": "Dudino Meneses contra"}]},
+ {"tipo": "arte", "de": "Lembrando", "src": "stories/melhores-do-ano/06-aviso-so-seguidores.jpg"},
+ {"tipo": "stories", "de": "O duelo já está", "kicker": "Vote agora", "titulo": "Semifinal nos stories",
+  "sub": "Enquete aberta por 24 horas", "codigos": ["S2"]},
+ {"tipo": "fim", "de": "Vote e siga"}
+]}

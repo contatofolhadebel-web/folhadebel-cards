@@ -59,7 +59,7 @@ DUELOS = {
     "Q3": ("5/12", "Dudino Meneses", "André Feijão", "Igo Menezes ou Juninho do Pica-Pau"),
     "Q4": ("5/12", "Igo Menezes", "Juninho do Pica-Pau", "Dudino Meneses ou André Feijão"),
     "S1": ("6/12", "Sidney Canella", "Ribeiro", "Dudino Meneses ou Juninho do Pica-Pau"),
-    "S2": ("7/12", "Dudino Meneses", "Juninho do Pica-Pau", "Sidney Canella ou Ribeiro"),
+    "S2": ("7/12", "Dudino Meneses", "Juninho do Pica-Pau", "Ribeiro"),
 }
 PROXFASE = {"O": "nas quartas", "Q": "na semifinal", "S": "na final"}
 FASE = {"P": ("Preliminar", 9), "O": ("Oitavas de final", 8), "Q": ("Quartas de final", 4), "S": ("Semifinal", 2)}
