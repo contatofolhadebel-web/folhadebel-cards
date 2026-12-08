@@ -1,0 +1,52 @@
+[
+  {
+    "n": 1,
+    "arquivo": "fotos/busca/portico-de-belford-roxo/01.jpg",
+    "data": "2026-08-11",
+    "veiculo": "portal.duquedecaxias.rj.gov.br",
+    "titulo": "MURALHA DIGITAL É INSTALADA NO LIMITE DE DUQUE DE CAXIAS COM BELFORD ROXO",
+    "materia": "https://portal.duquedecaxias.rj.gov.br/noticia/muralha-digital-e-instalada-no-limite-de-duque-de-caxias-com-belford-roxo-7196",
+    "foto_url": "https://portal-pmdc.s3.us-east-2.amazonaws.com/fotos_noticias/sLcgqfpJS5P0T37Gvu33NzeVW4k6s4O23qApdbTI.jpg",
+    "tamanho": "6000x4000"
+  },
+  {
+    "n": 2,
+    "arquivo": "fotos/busca/portico-de-belford-roxo/02.jpg",
+    "data": "2026-08-08",
+    "veiculo": "odia.ig.com.br",
+    "titulo": "Muralha Digital é instalada no limite de Caxias com Belford Roxo | Duque de Caxias | O Dia",
+    "materia": "https://odia.ig.com.br/duque-de-caxias/2026/08/7288212-muralha-digital-e-instalada-no-limite-de-caxias-com-belford-roxo.html",
+    "foto_url": "https://odia.ig.com.br/_midias/jpg/2026/08/08/1200x1920/1_whatsapp_image_2026_08_08_at_10_44_42-39208070.jpeg",
+    "tamanho": "1200x1920"
+  },
+  {
+    "n": 3,
+    "arquivo": "fotos/busca/portico-de-belford-roxo/03.jpg",
+    "data": "2026-01-13",
+    "veiculo": "odia.ig.com.br",
+    "titulo": "Bairro Andrade Araújo ganha novo pórtico eletrônico com câmeras de segurança | Belford Roxo | O Dia",
+    "materia": "https://odia.ig.com.br/belford-roxo/2026/01/7191367-bairro-andrade-araujo-ganha-novo-portico-eletronico-com-cameras-de-seguranca.html",
+    "foto_url": "https://odia.ig.com.br/_midias/jpg/2026/01/10/1200x750/1_2_po__rtico_andrade_de_araujo_jeovani_campos-37880268.jpg",
+    "tamanho": "1200x750"
+  },
+  {
+    "n": 4,
+    "arquivo": "fotos/busca/portico-de-belford-roxo/04.jpg",
+    "data": "2025-09-03",
+    "veiculo": "temporealrj.com",
+    "titulo": "Novo pórtico de Belford Roxo, nas cores de Márcio Canella, é inaugurado - Tempo Real",
+    "materia": "https://temporealrj.com/novo-portico-de-belford-roxo-nas-cores-de-marcio-canella-e-inaugurado/",
+    "foto_url": "https://temporealrj.com/wp-content/uploads/2025/09/Imagem-do-WhatsApp-de-2025-09-03-as-10.41.02_393da1c1-e1756906907107.jpg",
+    "tamanho": "600x654"
+  },
+  {
+    "n": 5,
+    "arquivo": "fotos/busca/portico-de-belford-roxo/05.jpg",
+    "data": "2025-08-25",
+    "veiculo": "g1.globo.com",
+    "titulo": "Pórtico de Belford Roxo: prefeitura fará a 3ª troca em 32 anos | G1",
+    "materia": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2025/08/25/belford-roxo-novo-portico-trocas.ghtml",
+    "foto_url": "https://s2-g1.glbimg.com/Y__lKe6BISGimFVZKvPflsxY75E=/1280x0/filters:format(jpeg)/https://s03.video.glbimg.com/x720/13871982.jpg",
+    "tamanho": "1280x720"
+  }
+]
