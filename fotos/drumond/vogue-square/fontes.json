@@ -1,0 +1,52 @@
+[
+  {
+    "n": 1,
+    "arquivo": "fotos/drumond/vogue-square/01.jpg",
+    "data": "2026-12-03",
+    "veiculo": "agendaculturalriodejaneiro.com",
+    "titulo": "Estudantes de moda apresentam desfile gratuito no Vogue Square, na Barra - Agenda Cultural Rio de Janeiro",
+    "materia": "https://agendaculturalriodejaneiro.com/events/estudantes-de-moda-apresentam-desfile-gratuito-no-vogue-square-na-barra/",
+    "foto_url": "https://agendaculturalriodejaneiro.com/wp-content/uploads/2021/11/gabriel-rissi-JoJuM-n20zo-unsplash-e1636655168259.jpg",
+    "tamanho": "1250x703"
+  },
+  {
+    "n": 2,
+    "arquivo": "fotos/drumond/vogue-square/02.jpg",
+    "data": "2023-12-27",
+    "veiculo": "barralegal.com.br",
+    "titulo": "O melhor Réveillon da Barra da Tijuca (RJ) no Vogue Square Fashion Hotel - Revista Barra Legal",
+    "materia": "https://www.barralegal.com.br/barra-recreio-zona-oeste/o-melhor-reveillon-da-barra-da-tijuca-rj-no-vogue-square-fashion-hotel",
+    "foto_url": "https://www.barralegal.com.br/wp-content/uploads/2023/12/vogue.jpg",
+    "tamanho": "1095x755"
+  },
+  {
+    "n": 3,
+    "arquivo": "fotos/drumond/vogue-square/03.jpg",
+    "data": "2023-10-27",
+    "veiculo": "invexo.com.br",
+    "titulo": "Conheça o Shopping Vogue Square na Barra da Tijuca | Notícias Invexo",
+    "materia": "https://invexo.com.br/blog/web-stories/vogue-square-barra-da-tijuca/",
+    "foto_url": "https://invexo.com.br/blog/wp-content/uploads/2023/10/cropped-vogue-vogue-square-na-barra-da-tijuca-rio-de-janeiro2.jpg",
+    "tamanho": "640x853"
+  },
+  {
+    "n": 4,
+    "arquivo": "fotos/drumond/vogue-square/04.jpg",
+    "data": "",
+    "veiculo": "agendaopen.com",
+    "titulo": "Espaço para até 950 pessoas| Centro de Convenções em Rio de Janeiro, Barra da Tijuca | Agenda Open",
+    "materia": "https://www.agendaopen.com/espaco/hotel/brasil-rio-de-janeiro/vogue-square-fashion-hotel/centro-de-conven%C3%A7%C3%B5es",
+    "foto_url": "https://agenda-open-site.s3.sa-east-1.amazonaws.com/uploads/755cd3f83deee144c3fe301d234f88ca_3.jpg",
+    "tamanho": "1280x853"
+  },
+  {
+    "n": 5,
+    "arquivo": "fotos/drumond/vogue-square/05.jpg",
+    "data": "",
+    "veiculo": "squaredesignhotel.com.br",
+    "titulo": "Eventos | Square Design Hotel",
+    "materia": "https://www.squaredesignhotel.com.br/eventos",
+    "foto_url": "https://static.wixstatic.com/media/e9eb75_09febfa6183f45548f86756282d38288~mv2.jpg/v1/fill/w_2500,h_1875,al_c/e9eb75_09febfa6183f45548f86756282d38288~mv2.jpg",
+    "tamanho": "2500x1875"
+  }
+]
