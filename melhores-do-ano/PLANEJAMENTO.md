@@ -266,3 +266,4 @@ Vídeo: `videos/melhores-do-ano/parcial-6-12-17h30/story-parcial-17h30.mp4`. Veo
 - **S1: Ribeiro venceu Sidney Canella de virada e é o primeiro finalista.** Trajetória: cabeça de chave → O3 x Amigo Binho → Q2 x Regina do Valtinho → S1 x Sidney Canella.
 - S2 Dudino Meneses x Juninho do Pica-Pau entra hoje (7/12); o vencedor enfrenta Ribeiro na final. Resultado 8/12 às 21h. Data da final: a confirmar.
 - Story `stories/melhores-do-ano/duelos/s2-ia.jpg`, card `cards/melhores-do-ano/s2-ia.jpg`, reels `videos/melhores-do-ano/resultado-7-12/` (capa 'Ribeiro é o primeiro finalista').
+- Agendados para 7/12 às 21h20: feed S2 (IG 373440538, FB 373440539) e reels 'Ribeiro primeiro finalista' (IG Reels 373440556, FB Reels 373440557).
