@@ -43,7 +43,7 @@ def card(cod, out, ia=False):
             foto = IA / f"{s}.png" if ia else PASTA / "original" / f"{s}.jpg"
             enquadrar.coluna(foto, rostos[s], out=col)
             cols.append(col)
-        return card_feed.gerar(cols, TITULO, BASE / "fonts", out, tag="Melhores do Ano",
+        return card_feed.gerar(cols, TITULO, BASE / "fonts", out, tag="Grande final · Melhores do Ano" if cod[0] == "F" else "Melhores do Ano",
                                foco_x=(0.5, 0.5), foco_y=(0.5, 0.5), duelo=(a, b),
                                cta="Vote agora nos stories", degrade="forte")
 

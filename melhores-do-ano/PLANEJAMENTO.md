@@ -267,3 +267,9 @@ Vídeo: `videos/melhores-do-ano/parcial-6-12-17h30/story-parcial-17h30.mp4`. Veo
 - S2 Dudino Meneses x Juninho do Pica-Pau entra hoje (7/12); o vencedor enfrenta Ribeiro na final. Resultado 8/12 às 21h. Data da final: a confirmar.
 - Story `stories/melhores-do-ano/duelos/s2-ia.jpg`, card `cards/melhores-do-ano/s2-ia.jpg`, reels `videos/melhores-do-ano/resultado-7-12/` (capa 'Ribeiro é o primeiro finalista').
 - Agendados para 7/12 às 21h20: feed S2 (IG 373440538, FB 373440539) e reels 'Ribeiro primeiro finalista' (IG Reels 373440556, FB Reels 373440557).
+
+## Status em 8/12 (terça) · GRANDE FINAL
+- **S2: Dudino Meneses venceu Juninho do Pica-Pau e é o segundo finalista.** Trajetória: cabeça de chave → O5 x Marcelo Irineu → Q3 x André Feijão (de virada) → S2 x Juninho do Pica-Pau.
+- **Final (F1): Ribeiro x Dudino Meneses**, enquete aberta hoje (8/12), campeão revelado 9/12 às 21h.
+- `F1` em `DUELOS` (fase "Grande final"; story com "Quem é o campeão? Vote!" e "O vencedor é o Vereador do Ano 2026"; card com tag "Grande final · Melhores do Ano").
+- Story `stories/melhores-do-ano/duelos/f1-ia.jpg`, card `cards/melhores-do-ano/f1-ia.jpg`, reels `videos/melhores-do-ano/resultado-8-12/` (capa 'Ribeiro x Dudino Meneses: a grande final').

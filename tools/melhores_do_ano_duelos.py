@@ -60,9 +60,10 @@ DUELOS = {
     "Q4": ("5/12", "Igo Menezes", "Juninho do Pica-Pau", "Dudino Meneses ou André Feijão"),
     "S1": ("6/12", "Sidney Canella", "Ribeiro", "Dudino Meneses ou Juninho do Pica-Pau"),
     "S2": ("7/12", "Dudino Meneses", "Juninho do Pica-Pau", "Ribeiro"),
+    "F1": ("8/12", "Ribeiro", "Dudino Meneses", "Vereador do Ano 2026"),
 }
 PROXFASE = {"O": "nas quartas", "Q": "na semifinal", "S": "na final"}
-FASE = {"P": ("Preliminar", 9), "O": ("Oitavas de final", 8), "Q": ("Quartas de final", 4), "S": ("Semifinal", 2)}
+FASE = {"P": ("Preliminar", 9), "O": ("Oitavas de final", 8), "Q": ("Quartas de final", 4), "S": ("Semifinal", 2), "F": ("Grande final", 1)}
 
 
 def retrato(nome, w=470, h=600):
@@ -101,7 +102,8 @@ def story(cod, guias=False, ia=False):
                 f'<div class="n"{tam}><span>{html.escape(n)}</span></div></div>')
     cabeca = "<br>" if prox.startswith("o vencedor") else "o cabeça de chave<br>"
     prox_txt = (f'O vencedor enfrenta {cabeca}<b>{html.escape(prox)}</b> nas oitavas'
-                if cod[0] == "P" else f'O vencedor enfrenta {PROXFASE[cod[0]]}<br><b>{html.escape(prox)}</b>')
+                if cod[0] == "P" else f'O vencedor é o<br><b>{html.escape(prox)}</b>' if cod[0] == "F"
+                else f'O vencedor enfrenta {PROXFASE[cod[0]]}<br><b>{html.escape(prox)}</b>')
     caixa = ('<div class="enq g">ENQUETE</div>' if guias else '<div class="enq"></div>')
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{m.css()}
 .s{{background:#0a0a0a}}
@@ -145,7 +147,7 @@ def story(cod, guias=False, ia=False):
 </div>
 <div class="duelo">{lado(a)}{lado(b)}</div>
 <div class="x">X</div>
-<div class="chama">Quem avança? <b>Vote!</b></div>
+<div class="chama">{"Quem é o campeão?" if cod[0] == "F" else "Quem avança?"} <b>Vote!</b></div>
 {caixa}
 <div class="rodape">{prox_txt}<small>Enquete aberta por 24h · resultado amanhã às 21h</small></div>
 <div class="siga">{m.IG}<span>Siga <b>@folhadebel</b> no Instagram</span></div>

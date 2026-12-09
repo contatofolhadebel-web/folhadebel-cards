@@ -1,0 +1,19 @@
+{"cenas": [
+ {"tipo": "titulo", "fundo": "camara", "kicker": "Melhores do Ano · Semifinal", "titulo": "Segundo finalista",
+  "sub": "Final definida", "sub_em": "Dudino Meneses venceu"},
+ {"tipo": "retratos", "de": "Dudino Meneses venceu", "itens": [
+  {"nome": "Dudino Meneses", "rotulo": "Segundo finalista", "em": "Dudino Meneses venceu"}]},
+ {"tipo": "retratos", "de": "Cabeça de chave", "itens": [
+  {"nome": "Dudino Meneses", "rotulo": "Cabeça de chave", "em": "Cabeça de chave"}]},
+ {"tipo": "duelos", "de": "estreou nas oitavas", "itens": [
+  {"cod": "O5", "em": "estreou nas oitavas"}, {"cod": "Q3", "em": "Nas quartas"}, {"cod": "S2", "em": "E na semifinal"}]},
+ {"tipo": "retratos", "de": "Do outro lado", "itens": [
+  {"nome": "Ribeiro", "rotulo": "Primeiro finalista", "em": "Do outro lado"}]},
+ {"tipo": "titulo", "de": "É hoje", "fundo": "navy", "kicker": "Hoje · 8/12",
+  "titulo": "Grande final", "sub": "Quem é o Vereador do Ano?", "sub_em": "É hoje+0.8"},
+ {"tipo": "duelos", "de": "Quem vai ser", "itens": [{"cod": "F1", "em": "Quem vai ser"}]},
+ {"tipo": "arte", "de": "Lembrando", "src": "stories/melhores-do-ano/06-aviso-so-seguidores.jpg"},
+ {"tipo": "stories", "de": "A enquete já está", "kicker": "Vote agora", "titulo": "A final nos stories",
+  "sub": "Enquete aberta por 24 horas", "codigos": ["F1"]},
+ {"tipo": "fim", "de": "Vote e siga"}
+]}
