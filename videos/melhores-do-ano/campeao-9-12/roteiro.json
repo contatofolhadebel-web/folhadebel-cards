@@ -1,0 +1,11 @@
+{"cenas": [
+ {"tipo": "titulo", "fundo": "camara", "kicker": "Melhores do Ano 2026", "titulo": "Temos um campeão",
+  "sub": "Vereador do Ano", "sub_em": "Ribeiro é o Vereador"},
+ {"tipo": "arte", "de": "Ribeiro é o Vereador+1.2", "src": "stories/melhores-do-ano/campeao-ribeiro.jpg"},
+ {"tipo": "duelos", "de": "estreou nas oitavas", "itens": [
+  {"cod": "O3", "em": "estreou nas oitavas"}, {"cod": "Q2", "em": "Nas quartas"},
+  {"cod": "S1", "em": "Na semifinal"}, {"cod": "F1", "em": "E na grande final"}]},
+ {"tipo": "titulo", "de": "E tem mais", "fundo": "navy", "kicker": "Em breve na Folha de Bel",
+  "titulo": "Entrevista exclusiva", "sub": "Como é ser o Vereador do Ano", "sub_em": "contando como foi"},
+ {"tipo": "fim", "de": "Obrigado a todos"}
+]}

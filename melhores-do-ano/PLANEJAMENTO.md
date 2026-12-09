@@ -274,3 +274,8 @@ Vídeo: `videos/melhores-do-ano/parcial-6-12-17h30/story-parcial-17h30.mp4`. Veo
 - `F1` em `DUELOS` (fase "Grande final"; story com "Quem é o campeão? Vote!" e "O vencedor é o Vereador do Ano 2026"; card com tag "Grande final · Melhores do Ano").
 - Story `stories/melhores-do-ano/duelos/f1-ia.jpg`, card `cards/melhores-do-ano/f1-ia.jpg`, reels `videos/melhores-do-ano/resultado-8-12/` (capa 'Ribeiro x Dudino Meneses: a grande final').
 - Agendados para 8/12 às 21h27: feed F1 (IG 373623467, FB 373623468) e reels da grande final (IG Reels 373623494, FB Reels 373623495).
+
+## Status em 9/12 (quarta) · CAMPEÃO
+- **Ribeiro venceu Dudino Meneses na final e é o Vereador do Ano 2026.** Trajetória: cabeça de chave → O3 Amigo Binho → Q2 Regina do Valtinho → S1 Sidney Canella (de virada) → F1 Dudino Meneses.
+- Arte do campeão com troféu (Gemini, versão A): `fotos/melhores-do-ano/campeao/ribeiro-campeao-a.png` (B e C e o painel na mesma pasta).
+- Card `cards/melhores-do-ano/campeao-ribeiro.jpg`, story `stories/melhores-do-ano/campeao-ribeiro.jpg` (gerador `tools/melhores_do_ano_campeao.py`), reels `videos/melhores-do-ano/campeao-9-12/` (anuncia entrevista exclusiva do campeão com a Folha; capa 'Ribeiro é o Vereador do Ano de 2026').
