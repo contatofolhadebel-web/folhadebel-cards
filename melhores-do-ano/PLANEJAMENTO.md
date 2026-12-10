@@ -281,3 +281,8 @@ Vídeo: `videos/melhores-do-ano/parcial-6-12-17h30/story-parcial-17h30.mp4`. Veo
 - Card `cards/melhores-do-ano/campeao-ribeiro.jpg`, story `stories/melhores-do-ano/campeao-ribeiro.jpg` (gerador `tools/melhores_do_ano_campeao.py`), reels `videos/melhores-do-ano/campeao-9-12/` (anuncia entrevista exclusiva do campeão com a Folha; capa 'Ribeiro é o Vereador do Ano de 2026').
 - Pronúncia: Belford Roxo = 'Belfôr Roxo' (O fechado). Na narração, escrever 'Belfôr Roxo' no texto e reforçar no estilo.
 - Agendados para 9/12 às 21h30: card do campeão (IG 373815416, FB 373815417) e reels do campeão (IG Reels 373815419, FB Reels 373815420). Capa enviada no agendamento (videoObjects.imageId), mas o mLabs não confirma a capa na leitura.
+
+### 9/12 · Post de marca (21h40)
+- Carrossel: capa no layout do card (arte IA de Belford Roxo à noite, `fotos/marca/arte-br-1.png`), "+6 mil seguidores em 72h", "+15 mil interações nos stories", "Obrigado, Belford Roxo".
+- Arquivos em `cards/marca/2026-12-09/` (script `tools/carrossel_marca.py`).
+- Agendado 21h40: IG 373815790, FB 373815791.
