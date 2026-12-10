@@ -286,3 +286,7 @@ Vídeo: `videos/melhores-do-ano/parcial-6-12-17h30/story-parcial-17h30.mp4`. Veo
 - Carrossel: capa no layout do card (arte IA de Belford Roxo à noite, `fotos/marca/arte-br-1.png`), "+6 mil seguidores em 72h", "+15 mil interações nos stories", "Obrigado, Belford Roxo".
 - Arquivos em `cards/marca/2026-12-09/` (script `tools/carrossel_marca.py`).
 - Agendado 21h40: IG 373815790, FB 373815791.
+
+## Próxima edição: Secretário(a) do Ano
+- Votação popular começa segunda, 14/12, nos stories.
+- Anúncio (card cadeira vazia, `cards/melhores-do-ano/secretario/anuncio-2.jpg`, arte IA `fotos/marca/secretario-2.png`) agendado 9/12 22h: IG 373815915, FB 373815916.
