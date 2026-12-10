@@ -279,3 +279,4 @@ Vídeo: `videos/melhores-do-ano/parcial-6-12-17h30/story-parcial-17h30.mp4`. Veo
 - **Ribeiro venceu Dudino Meneses na final e é o Vereador do Ano 2026.** Trajetória: cabeça de chave → O3 Amigo Binho → Q2 Regina do Valtinho → S1 Sidney Canella (de virada) → F1 Dudino Meneses.
 - Arte do campeão com troféu (Gemini, versão A): `fotos/melhores-do-ano/campeao/ribeiro-campeao-a.png` (B e C e o painel na mesma pasta).
 - Card `cards/melhores-do-ano/campeao-ribeiro.jpg`, story `stories/melhores-do-ano/campeao-ribeiro.jpg` (gerador `tools/melhores_do_ano_campeao.py`), reels `videos/melhores-do-ano/campeao-9-12/` (anuncia entrevista exclusiva do campeão com a Folha; capa 'Ribeiro é o Vereador do Ano de 2026').
+- Pronúncia: Belford Roxo = 'Belfôr Roxo' (O fechado). Na narração, escrever 'Belfôr Roxo' no texto e reforçar no estilo.
