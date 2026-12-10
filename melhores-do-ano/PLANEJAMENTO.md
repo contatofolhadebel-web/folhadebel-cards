@@ -280,3 +280,4 @@ Vídeo: `videos/melhores-do-ano/parcial-6-12-17h30/story-parcial-17h30.mp4`. Veo
 - Arte do campeão com troféu (Gemini, versão A): `fotos/melhores-do-ano/campeao/ribeiro-campeao-a.png` (B e C e o painel na mesma pasta).
 - Card `cards/melhores-do-ano/campeao-ribeiro.jpg`, story `stories/melhores-do-ano/campeao-ribeiro.jpg` (gerador `tools/melhores_do_ano_campeao.py`), reels `videos/melhores-do-ano/campeao-9-12/` (anuncia entrevista exclusiva do campeão com a Folha; capa 'Ribeiro é o Vereador do Ano de 2026').
 - Pronúncia: Belford Roxo = 'Belfôr Roxo' (O fechado). Na narração, escrever 'Belfôr Roxo' no texto e reforçar no estilo.
+- Agendados para 9/12 às 21h30: card do campeão (IG 373815416, FB 373815417) e reels do campeão (IG Reels 373815419, FB Reels 373815420). Capa enviada no agendamento (videoObjects.imageId), mas o mLabs não confirma a capa na leitura.
