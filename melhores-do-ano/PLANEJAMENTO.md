@@ -290,3 +290,7 @@ Vídeo: `videos/melhores-do-ano/parcial-6-12-17h30/story-parcial-17h30.mp4`. Veo
 ## Próxima edição: Secretário(a) do Ano
 - Votação popular começa segunda, 14/12, nos stories.
 - Anúncio (card cadeira vazia, `cards/melhores-do-ano/secretario/anuncio-2.jpg`, arte IA `fotos/marca/secretario-2.png`) agendado 9/12 22h: IG 373815915, FB 373815916.
+
+### 9/12 · Placar da final
+- Final: **Ribeiro 1.106 votos (56%) x Dudino Meneses 868 (44%)**. Print em `cards/melhores-do-ano/campeao-votos/print-final.jpg`.
+- Card do campeão com o print em círculo (`campeao-votos.jpg`) agendado 21h35: IG 373816110, FB 373816111.
